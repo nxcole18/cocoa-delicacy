@@ -9,6 +9,5 @@ d3.csv('data/raw_chocolate.csv').then(data => {
         .slice(0, 10);  // Top 10 countries
 
     // Create bar chart instance
-    const barChart = new Barchart({ parentElement: '#barchart' }, countryCounts);
-    barChart.updateVis();
+    const barChart = new Barchart({ parentElement: '#vis' }, countryCounts);
 });
