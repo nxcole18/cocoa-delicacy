@@ -64,9 +64,19 @@ class Barchart {
         vis.chart.append('text')
         .attr('class', 'y-axis-title')
         .attr('x', -45)
-        .attr('y', -10)
+        .attr('y', -5)
         .style('text-anchor', 'start')
         .text('Bean Origin')
+        .style('font-size', '16px')
+        .style('font-weight', 'bold');
+
+        // Append chart title
+        vis.chart.append('text')
+        .attr('class', 'chart-title')
+        .attr('x', 20)
+        .attr('y', -30)
+        .style('text-anchor', 'start')
+        .text('Popularity of Bean Origins by Company Region')
         .style('font-size', '16px')
         .style('font-weight', 'bold');
 
