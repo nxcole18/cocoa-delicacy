@@ -51,6 +51,25 @@ class Barchart {
         vis.yAxisG = vis.chart.append('g')
             .attr('class', 'axis y-axis');
 
+        // Append axis titles
+        vis.chart.append('text')
+        .attr('class', 'x-axis-title')
+        .attr('x', vis.width - 35)
+        .attr('y', vis.height + 30)
+        .style('text-anchor', 'start')
+        .text('Count')
+        .style('font-size', '14px')
+        .style('font-weight', 'bold');
+
+        vis.chart.append('text')
+        .attr('class', 'y-axis-title')
+        .attr('x', -45)
+        .attr('y', -10)
+        .style('text-anchor', 'start')
+        .text('Bean Origin')
+        .style('font-size', '16px')
+        .style('font-weight', 'bold');
+
         vis.updateVis();
     }
 
@@ -130,9 +149,9 @@ class Barchart {
         // Add a default option
         dropdown.append('option')
             .attr('value', '')
-            .text('Select a continent');
+            .text('World');
 
-        const continents = ["Aisa", "North America", "Oceania"]
+        const continents = ["Aisa", "North America", "Oceania", "South America", "Africa", "Europe"]
         continents.forEach(continent => {
             dropdown.append('option')
                 .attr('value', continent)
