@@ -87,7 +87,7 @@ class GeoMap {
         .data(vis.companyCoords)
       .join('circle')
         .attr('class', 'geo-company-symbol')
-        .attr('r', 6)  
+        .attr('r', 4)  
         .attr('cx', d => vis.projection([d.lon, d.lat])[0])  
         .attr('cy', d => vis.projection([d.lon, d.lat])[1])
         .attr('fill', 'blue');  
@@ -101,5 +101,38 @@ class GeoMap {
         .attr('cx', d => vis.projection([d.lon, d.lat])[0])  
         .attr('cy', d => vis.projection([d.lon, d.lat])[1])
         .attr('fill', 'green');  
+
+    // Tooltip event listeners for companies
+    geoCompanySymbols
+        .on('mousemove', (event, d) => {
+            d3.select('#tooltip')
+                .style('display', 'block')
+                .style('left', `${event.pageX + vis.config.tooltipPadding}px`)
+                .style('top', `${event.pageY + vis.config.tooltipPadding}px`)
+                .html(`
+                    <div class="tooltip-title">${d.company}</div>
+                    <div>Company Location: ${d.company}</div>
+                `);
+        })
+        .on('mouseleave', () => {
+            d3.select('#tooltip').style('display', 'none');
+        });
+
+    // Tooltip event listeners for bean origins
+    geoBeanSymbols
+      .on('mousemove', (event, d) => {
+          d3.select('#tooltip')
+              .style('display', 'block')
+              .style('left', `${event.pageX + vis.config.tooltipPadding}px`)
+              .style('top', `${event.pageY + vis.config.tooltipPadding}px`)
+              .html(`
+                  <div class="tooltip-title">${d.origin}</div>
+                  <div>Company Location: ${d.origin}</div>
+              `);
+      })
+      .on('mouseleave', () => {
+          d3.select('#tooltip').style('display', 'none');
+      });  
+
   }
 }
