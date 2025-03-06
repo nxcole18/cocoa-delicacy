@@ -5,21 +5,34 @@
 
 Promise.all([
     d3.json('data/world-110m.json'),
-    d3.csv('data/world_wonders.csv'),
-    d3.csv('data/raw_chocolate.csv'),
-  ]).then(([map, wonders, chocolate]) => {
+    d3.csv('data/processed_chocolate.csv'),
+  ]).then(([map, chocolate]) => {
     // Count occurrences of each country
     const countryCounts = d3.rollups(chocolate, v => v.length, d => d.country_of_bean_origin)
         .map(d => ({ country: d[0], count: d[1] }))
         .sort((a, b) => d3.descending(a.count, b.count))
         .slice(0, 10);  // Top 10 countries
 
-    wonders.forEach(d => {
-      d.visitors = +d.visitors;
-    })
+    // Get company coords
+    const companyCoords = chocolate
+    // TODO: waiting for data preprocessing to exclude na rows 
+    .filter(d => d.company_coordinates && d.company_coordinates !== '#N/A')
+    .map(d => {
+        const [lon, lat] = d.company_coordinates.split(',').map(coord => parseFloat(coord));
+        return { company: d.company_location, lon, lat };  // Ensure lat and lon are separate
+    });
+
+    // Get bean coords
+    const beanCoords = chocolate
+    // TODO: waiting for data preprocessing to exclude na rows 
+    .filter(d => d.bean_coordinates && d.bean_coordinates !== '#N/A')
+    .map(d => {
+        const [lon, lat] = d.bean_coordinates.split(',').map(coord => parseFloat(coord));
+        return { origin: d.country_of_bean_origin, lon, lat };  // Ensure lat and lon are separate
+    });
   
     // Create the geo map
-    const geoMap = new GeoMap({ parentElement: '#map'}, map, wonders);
+    const geoMap = new GeoMap({ parentElement: '#map'}, map, companyCoords, beanCoords);
 
     // Create bar chart 
     const barChart = new Barchart({ parentElement: '#vis' }, countryCounts);

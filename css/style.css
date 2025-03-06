@@ -16,3 +16,13 @@
     flex: 3;
     min-width: 300px;
 }
+
+.geo-path {
+    fill: #cfdecd;
+}
+
+.geo-boundary-path {
+    stroke: #fff;
+    fill: none;
+    stroke-width: 0.4;
+}
