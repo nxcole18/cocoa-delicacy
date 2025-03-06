@@ -1,0 +1,18 @@
+.container {
+    display: flex;
+    gap: 15px; 
+    align-items: flex-start; 
+    height: 100%; 
+}
+
+/* Map gets 70% of the width */
+#map {
+    flex: 7;
+    min-width: 600px;
+}
+
+/* Bar chart gets 30% of the width */
+#vis {
+    flex: 3;
+    min-width: 300px;
+}

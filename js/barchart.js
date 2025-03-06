@@ -10,8 +10,8 @@ class Barchart {
     constructor(_config, _data) {
         this.config = {
           parentElement: _config.parentElement,
-          containerWidth: 500,
-          containerHeight: 500,
+          containerWidth: 400,
+          containerHeight: 300,
           margin: {top: 50, right: 50, bottom: 50, left: 100},
         }
         this.data = _data;
