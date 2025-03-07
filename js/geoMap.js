@@ -7,7 +7,7 @@ class GeoMap {
    * @param {Object}
    * @param {Array}
    */
-  constructor(_config, _geoData, _companyCoords, _beanCoords) {
+  constructor(_config, _geoData, _companyCoords, _beanCoords, _companyBeanMap) {
     this.config = {
       parentElement: _config.parentElement,
       containerWidth: _config.containerWidth || 800,
@@ -18,6 +18,7 @@ class GeoMap {
     this.geoData = _geoData;
     this.companyCoords = _companyCoords;
     this.beanCoords = _beanCoords;
+    this.companyBeanMap = _companyBeanMap;
     this.initVis();
   }
   

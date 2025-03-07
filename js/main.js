@@ -26,9 +26,31 @@ Promise.all([
         const [lat, lon] = d.bean_coordinates.split(',').map(coord => parseFloat(coord));
         return { origin_location: d.country_of_bean_origin, lat, lon };  // Ensure lat and lon are separate
     });
-  
+
+    // Build the company and bean connection map, without duplicates
+    // Integrated code from chatgpt
+    const seen = new Set();
+    const companyBeanMap = [];
+    chocolate.forEach(d => {
+        const [companyLat, companyLon] = d.company_coordinates.split(',').map(parseFloat);
+        const [beanLat, beanLon] = d.bean_coordinates.split(',').map(parseFloat);
+        
+        const key = `${d.company_manufacturer}-${d.country_of_bean_origin}`;
+        
+        if (!seen.has(key)) {
+            seen.add(key);
+            companyBeanMap.push({
+                company: d.company_manufacturer,
+                companyLocation: d.company_location,
+                beanOrigin: d.country_of_bean_origin,
+                source: [companyLon, companyLat], 
+                target: [beanLon, beanLat]
+            });
+        }
+    });
+    
     // Create the geo map
-    const geoMap = new GeoMap({ parentElement: '#map'}, map, companyCoords, beanCoords);
+    const geoMap = new GeoMap({ parentElement: '#map'}, map, companyCoords, beanCoords, companyBeanMap);
 
     // Create bar chart 
     const barChart = new Barchart({ parentElement: '#vis' }, countryCounts);
