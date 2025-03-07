@@ -1,13 +1,31 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>D3 Project Starter Template</title>
+    <title>Cocoa Delicacy</title>
     <meta charset="UTF-8">
     <link rel="icon" href="data:;base64,iVBORwOKGO=" />
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>    
     <!-- Add HTML content, SVG drawing area, ... -->
+    <!-- The scroll functionality of this file (the div block below with class="container" and its structure
+     references https://www.youtube.com/watch?v=KAG5wNPdoTw -->
+    <div class="dashboard-container">
+        <div class="dashboard" id="landing-page">
+            <p>The landing page</p>
+            <a href="#dashboard1">To dashboard 1</a>
+        </div>
+        <div class="dashboard" id="dashboard1">
+            <p>Dashboard one with View 1, 2, and 3</p>
+            <a href="#dashboard2">To dashboard 2</a>
+            <!-- add the d3 elements here -->
+        </div>
+        <div class="dashboard" id="dashboard2">
+            <p>Dashboard two with View 4, 5</p>
+            <a href="#landing-page">To top</a>
+            <!-- add the d3 elements here -->
+        </div>
+    </div>
     
     <!-- D3 bundle -->
     <script src="js/d3.v6.min.js"></script>
