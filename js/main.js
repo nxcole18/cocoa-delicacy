@@ -15,19 +15,13 @@ Promise.all([
 
     // Get company coords
     const companyCoords = chocolate
-    // TODO: waiting for data preprocessing to exclude na rows 
-    .filter(d => d.company_coordinates && d.company_coordinates !== '#N/A')
     .map(d => {
         const [lat, lon] = d.company_coordinates.split(',').map(coord => parseFloat(coord));
         return { company: d.company_location, lat, lon };  // Ensure lat and lon are separate
     });
 
-    console.log(companyCoords);
-
     // Get bean coords
     const beanCoords = chocolate
-    // TODO: waiting for data preprocessing to exclude na rows 
-    .filter(d => d.bean_coordinates && d.bean_coordinates !== '#N/A')
     .map(d => {
         const [lat, lon] = d.bean_coordinates.split(',').map(coord => parseFloat(coord));
         return { origin: d.country_of_bean_origin, lat, lon };  // Ensure lat and lon are separate
