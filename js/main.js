@@ -17,14 +17,14 @@ Promise.all([
     const companyCoords = chocolate
     .map(d => {
         const [lat, lon] = d.company_coordinates.split(',').map(coord => parseFloat(coord));
-        return { company: d.company_location, lat, lon };  // Ensure lat and lon are separate
+        return { company_name: d.company_manufacturer, company_location: d.company_location, lat, lon };  // Ensure lat and lon are separate
     });
 
     // Get bean coords
     const beanCoords = chocolate
     .map(d => {
         const [lat, lon] = d.bean_coordinates.split(',').map(coord => parseFloat(coord));
-        return { origin: d.country_of_bean_origin, lat, lon };  // Ensure lat and lon are separate
+        return { origin_location: d.country_of_bean_origin, lat, lon };  // Ensure lat and lon are separate
     });
   
     // Create the geo map

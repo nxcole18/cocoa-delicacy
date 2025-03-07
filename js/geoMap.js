@@ -110,8 +110,8 @@ class GeoMap {
                 .style('left', `${event.pageX + vis.config.tooltipPadding}px`)
                 .style('top', `${event.pageY + vis.config.tooltipPadding}px`)
                 .html(`
-                    <div class="tooltip-title">${d.company}</div>
-                    <div>Company Location: ${d.company}</div>
+                    <div class="tooltip-title">Manufacturer: ${d.company_name}</div>
+                    <div>Located in: ${d.company_location}</div>
                 `);
         })
         .on('mouseleave', () => {
@@ -126,8 +126,7 @@ class GeoMap {
               .style('left', `${event.pageX + vis.config.tooltipPadding}px`)
               .style('top', `${event.pageY + vis.config.tooltipPadding}px`)
               .html(`
-                  <div class="tooltip-title">${d.origin}</div>
-                  <div>Company Location: ${d.origin}</div>
+                  <div class="tooltip-title">Bean Origin: ${d.origin_location}</div>
               `);
       })
       .on('mouseleave', () => {
