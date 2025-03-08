@@ -38,6 +38,7 @@ export function processChocolateData(chocolate) {
 }
 
 export function getTopBeanOriginCountries(chocolate, topN = 10) {
+    // code partially adapted from chatgpt
     return d3.rollups(chocolate, v => v.length, d => d.country_of_bean_origin)
         .map(d => ({ country: d[0], count: d[1] }))
         .sort((a, b) => d3.descending(a.count, b.count))
