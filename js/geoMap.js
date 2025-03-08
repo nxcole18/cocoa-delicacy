@@ -1,5 +1,7 @@
 // Code adpated from tutorial 6:
 // https://codesandbox.io/p/sandbox/github/UBC-InfoVis/2021-436V-examples/tree/master/d3-symbol-map?file=%2Fdata%2Fworld_wonders.csv%3A8%2C47
+// main.js
+// import { continentMap } from "./continentMap";
 class GeoMap {
 
   /**
@@ -18,6 +20,7 @@ class GeoMap {
     this.geoData = _geoData;
     this.companyBeanMap = _companyBeanMap;
     this.filteredMap = _companyBeanMap;
+    this.selectedContinent = null;
     this.initVis();
   }
   
@@ -73,6 +76,7 @@ class GeoMap {
       vis.filteredMap = vis.companyBeanMap.filter(d => d.companyContinent === continent);
     }
 
+    vis.selectedContinent = continent;
     vis.renderVis();
   }
 
@@ -85,13 +89,15 @@ class GeoMap {
       .join('path')
         .attr('class', 'geo-path')
         .attr('d', vis.geoPath)
-        .attr('fill', (d) => {
-          // Highlight countries in the selected continent
-          if (vis.selectedContinent && d.properties.continent === vis.selectedContinent) {
-              return 'orange';  
-          }
-          return '#ccc';  // Default color for countries not in the selected continent
-      });
+      //   .attr('fill', (d) => {
+      //     // Highlight countries in the selected continent
+      //     // if the country is in the selected continent, return orange
+      //     console.log(d.properties.name, continentMap[d.properties.name]);
+      //     if (continentMap[d.properties.name] === vis.selectedContinent) {
+      //         return 'orange';  
+      //     }
+      //     return '#ccc';  // Default color for countries not in the selected continent
+      // });
 
     // Append country borders
     const geoBoundaryPath = vis.chart.selectAll('.geo-boundary-path')

@@ -2,7 +2,6 @@
 // https://codesandbox.io/p/sandbox/github/UBC-InfoVis/2021-436V-examples/tree/master/d3-symbol-map?file=%2Fdata%2Fworld_wonders.csv%3A8%2C47
 // https://codesandbox.io/p/sandbox/github/UBC-InfoVis/2021-436V-examples/tree/master/d3-static-bar-chart?file=%2Fjs%2Fmain.js%3A8%2C26
 // Integrated code from chatgpt for data processing 
-
 Promise.all([
     d3.json('data/countries-50m.json'),
     d3.csv('data/processed_chocolate.csv'),
@@ -14,12 +13,14 @@ Promise.all([
         .slice(0, 10);  // Top 10 countries
 
     // Add continent information to the country features
-    // const countriesWithContinent = topojson.feature(vis.geoData, vis.geoData.objects.countries).features.map(country => {
-    //     // Map countries to continents based on your dataset or a predefined mapping
-    //     country.properties.continent = getContinentByCountry(country.properties.name); // This is a placeholder function
+    // const mapWithContinent = topojson.feature(map, map.objects.countries).features.map(country => {
+    //     // Get the continent of the country using continentMap
+    //     const continent = continentMap[country.properties.name];
+    //     // Add a new property 'continent' to country.properties
+    //     country.properties.continent = continent ? continent : "Unknown";  // Default to "Unknown" if no continent is found
     //     return country;
     // });
-
+    
     const seen = new Set();
     const companyBeanMap = [];
     const continentCenters = {

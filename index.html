@@ -11,18 +11,20 @@
     <!-- The scroll functionality of this file (the div block below with class="container" and its structure
      references https://www.youtube.com/watch?v=KAG5wNPdoTw -->
     <div class="container">
-        <div id="vis"></div>
+        <div id="vis-container">
+            <div id="vis"></div>
+            <select id="continent-select">
+                <option value="World">World</option>
+                <option value="Africa">Africa</option>
+                <option value="Asia">Asia</option>
+                <option value="Europe">Europe</option>
+                <option value="North America">North America</option>
+                <option value="South America">South America</option>
+                <option value="Oceania">Oceania</option>
+            </select>
+        </div>
         <div id="map"></div>
         <div id="tooltip"></div>
-        <select id="continent-select">
-            <option value="World">World</option>
-            <option value="Africa">Africa</option>
-            <option value="Asia">Asia</option>
-            <option value="Europe">Europe</option>
-            <option value="North America">North America</option>
-            <option value="South America">South America</option>
-            <option value="Oceania">Oceania</option>
-        </select>
     </div>
 
     <!-- D3 bundle -->
