@@ -10,21 +10,37 @@
     <!-- Add HTML content, SVG drawing area, ... -->
     <!-- The scroll functionality of this file (the div block below with class="container" and its structure
      references https://www.youtube.com/watch?v=KAG5wNPdoTw -->
-    <div class="container">
-        <div id="vis-container">
-            <div id="vis"></div>
-            <select id="continent-select">
-                <option value="World">World</option>
-                <option value="Africa">Africa</option>
-                <option value="Asia">Asia</option>
-                <option value="Europe">Europe</option>
-                <option value="North America">North America</option>
-                <option value="South America">South America</option>
-                <option value="Oceania">Oceania</option>
-            </select>
+     <div class="dashboard-container">
+        <div class="dashboard" id="landing-page">
+            <p>The landing page</p>
+            <a href="#dashboard1">To dashboard 1</a>
         </div>
-        <div id="map"></div>
-        <div id="tooltip"></div>
+        <div class="dashboard" id="dashboard1">
+            <p>Dashboard one with View 1, 2</p>
+            <a href="#dashboard2">To dashboard 2</a>
+            <!-- add the d3 elements here -->   
+            <div class="container">
+                <div id="vis-container">
+                    <div id="vis"></div>
+                    <select id="continent-select">
+                        <option value="World">World</option>
+                        <option value="Africa">Africa</option>
+                        <option value="Asia">Asia</option>
+                        <option value="Europe">Europe</option>
+                        <option value="North America">North America</option>
+                        <option value="South America">South America</option>
+                        <option value="Oceania">Oceania</option>
+                    </select>
+                </div>
+                <div id="map"></div>
+                <div id="tooltip"></div>
+            </div>
+        </div>
+        <div class="dashboard" id="dashboard2">
+            <p>Dashboard two with View 4, 5</p>
+            <a href="#landing-page">To top</a>
+            <!-- add the d3 elements here -->
+        </div>
     </div>
 
     <!-- D3 bundle -->
