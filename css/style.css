@@ -36,3 +36,28 @@ references https://www.youtube.com/watch?v=KAG5wNPdoTw */
       background-color: #4d2e07;
       color: whitesmoke;
 }
+
+#dashboard3 {
+      /* align-items: normal; */
+      background-color: burlywood;
+}
+
+
+/* BELOW are added for dashboard 3 */
+
+.vertical-container {
+      /* vertical-align: left;
+      display: flex; */
+}
+    
+.margin-bottom {
+      /* margin-right: 5px; */
+      margin-bottom: 10px;
+}
+
+svg {
+/* https://developer.mozilla.org/en-US/docs/Web/CSS/border */
+      border: thin solid lightgrey;
+}
+
+/* END of css added for dashboard 3 */

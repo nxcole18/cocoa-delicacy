@@ -11,19 +11,36 @@
     <!-- The scroll functionality of this file (the div block below with class="container" and its structure
      references https://www.youtube.com/watch?v=KAG5wNPdoTw -->
     <div class="dashboard-container">
+
         <div class="dashboard" id="landing-page">
             <p>The landing page</p>
             <a href="#dashboard1">To dashboard 1</a>
         </div>
+
         <div class="dashboard" id="dashboard1">
             <p>Dashboard one with View 1, 2, and 3</p>
             <a href="#dashboard2">To dashboard 2</a>
             <!-- add the d3 elements here -->
         </div>
+
         <div class="dashboard" id="dashboard2">
-            <p>Dashboard two with View 4, 5</p>
-            <a href="#landing-page">To top</a>
+            <p>Dashboard two with View 3</p>
+            <a href="#dashboard3">To dashboard 3</a>
             <!-- add the d3 elements here -->
+        </div>
+
+        <div class="dashboard" id="dashboard3">
+            <!-- <p>Dashboard three with View 4, 5</p>
+            <a href="#landing-page">To top</a> -->
+            <!-- add the d3 elements here -->
+
+            <div><svg id="wordcloud"></svg></div>
+            <div class="vertical-container">
+                <div class="margin-bottom"><svg class="radarchart" id="radarchart1"></svg></div>
+                <div class="margin-bottom"><svg class="radarchart" id="radarchart2"></svg></div>
+                <!-- <div class="margin-right"><svg class="radarchart" id="radarchart3"></svg></div> -->
+                <div><svg class="radarchart" id="radarchart3"></svg></div>
+            </div>
 
         </div>
     </div>
