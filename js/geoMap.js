@@ -17,6 +17,7 @@ class GeoMap {
     }
     this.geoData = _geoData;
     this.companyBeanMap = _companyBeanMap;
+    this.filteredMap = _companyBeanMap;
     this.initVis();
   }
   
@@ -63,6 +64,13 @@ class GeoMap {
     vis.renderVis();
   }
 
+  filterByContinent(continent) {
+    let vis = this;
+    // Filter the companyBeanMap by the selected continent
+    vis.filteredMap = vis.companyBeanMap.filter(d => d.companyContinent === continent);
+    // Re-render the map with the filtered data
+    vis.renderVis();
+  }
 
   renderVis() {
     let vis = this;
@@ -83,7 +91,7 @@ class GeoMap {
 
     // Append companies
     const geoCompanySymbols = vis.chart.selectAll('.geo-company-symbol')
-        .data(vis.companyBeanMap)
+        .data(vis.filteredMap)
       .join('circle')
         .attr('class', 'geo-company-symbol')
         .attr('r', 4)  
@@ -93,7 +101,7 @@ class GeoMap {
 
     // Append bean origin locations
     const geoBeanSymbols = vis.chart.selectAll('.geo-bean-symbol')
-        .data(vis.companyBeanMap)
+        .data(vis.filteredMap)
       .join('circle')
         .attr('class', 'geo-bean-symbol')
         .attr('r', 4)  
@@ -132,17 +140,38 @@ class GeoMap {
       });  
 
       // Add lines between companies and bean origins
-    vis.chart.selectAll("line")
-      .data(vis.companyBeanMap)
-      .enter()
-      .append("line")
-      .attr("x1", d => vis.projection(d.source)[0])
-      .attr("y1", d => vis.projection(d.source)[1])
-      .attr("x2", d => vis.projection(d.target)[0])
-      .attr("y2", d => vis.projection(d.target)[1])
-      .attr("stroke", "brown") 
-      .attr("stroke-width", 1)
-      .attr("opacity", 0.5);
+    // vis.chart.selectAll("line")
+    //   .data(vis.filteredMap)
+    //   .enter()
+    //   .append("line")
+    //   .attr("x1", d => vis.projection(d.source)[0])
+    //   .attr("y1", d => vis.projection(d.source)[1])
+    //   .attr("x2", d => vis.projection(d.target)[0])
+    //   .attr("y2", d => vis.projection(d.target)[1])
+    //   .attr("stroke", "brown") 
+    //   .attr("stroke-width", 1)
+    //   .attr("opacity", 0.5);
+
+    // Append or update lines between companies and bean origins
+    // Integrated code from chatgpt
+    const geoCompanyBeanLines = vis.chart.selectAll('line')
+    .data(vis.filteredMap) // Bind filtered data to lines
+    .join(
+        (enter) => enter.append('line')  // Append new lines for new data points
+            .attr('x1', d => vis.projection(d.source)[0])
+            .attr('y1', d => vis.projection(d.source)[1])
+            .attr('x2', d => vis.projection(d.target)[0])
+            .attr('y2', d => vis.projection(d.target)[1])
+            .attr('stroke', 'brown') 
+            .attr('stroke-width', 1)
+            .attr('opacity', 0.5),
+        (update) => update  // Update the existing lines
+            .attr('x1', d => vis.projection(d.source)[0])
+            .attr('y1', d => vis.projection(d.source)[1])
+            .attr('x2', d => vis.projection(d.target)[0])
+            .attr('y2', d => vis.projection(d.target)[1]),
+        (exit) => exit.remove()  // Remove any lines for removed data
+    );
 
   }
 }
