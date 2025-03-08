@@ -50,12 +50,14 @@ Promise.all([
     
     // Create the geo map
     const geoMap = new GeoMap({ parentElement: '#map'}, map, companyBeanMap);
-    document.getElementById('continent-select').addEventListener('change', (event) => {
-        const selectedContinent = event.target.value;
-        geoMap.filterByContinent(selectedContinent);
-    });
 
     // Create bar chart 
     const barChart = new Barchart({ parentElement: '#vis' }, countryCounts);
+
+    document.getElementById('continent-select').addEventListener('change', (event) => {
+        const selectedContinent = event.target.value;
+        barChart.filterByContinent(selectedContinent);
+        geoMap.filterByContinent(selectedContinent);
+    });
   })
   .catch(error => console.error(error));

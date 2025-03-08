@@ -99,8 +99,14 @@ class Barchart {
 
         // Render chart and filter UI
         vis.renderVis();
-        vis.renderFilter();
+        // vis.renderFilter();
     }
+
+    filterByContinent(continent) {
+        let vis = this;
+        console.log(continent);
+        vis.renderVis();
+      }
 
     /**
      * Render bar chart visualization
@@ -133,46 +139,46 @@ class Barchart {
         vis.yAxisG.call(vis.yAxis);
     }
 
-    /**
-     * Render interactive filter buttons below the chart
-     */
-    renderFilter() {
-        let vis = this;
+    // /**
+    //  * Render interactive filter buttons below the chart
+    //  */
+    // renderFilter() {
+    //     let vis = this;
 
-        // Append filter container
-        vis.filterContainer = vis.svg.append('g')
-        .attr('class', 'filter-container')
-        .attr('transform', `translate(${vis.config.margin.left + 100}, ${vis.config.containerHeight - vis.config.margin.bottom + 30})`);
+    //     // Append filter container
+    //     vis.filterContainer = vis.svg.append('g')
+    //     .attr('class', 'filter-container')
+    //     .attr('transform', `translate(${vis.config.margin.left + 100}, ${vis.config.containerHeight - vis.config.margin.bottom + 30})`);
 
-        // Remove any existing filter buttons to avoid duplicates
-        vis.filterContainer.selectAll('.filter-button').remove();
+    //     // Remove any existing filter buttons to avoid duplicates
+    //     vis.filterContainer.selectAll('.filter-button').remove();
 
-        // Code integrated from chatgpt for the dropdown
-        // Create the dropdown menu
-        const dropdown = vis.filterContainer.append('foreignObject')
-        .attr('width', 200)
-        .attr('height', 60)
-        .append('xhtml:select')
-        .attr('class', 'continent-dropdown')
-        .style('cursor', 'pointer');
+    //     // Code integrated from chatgpt for the dropdown
+    //     // Create the dropdown menu
+    //     const dropdown = vis.filterContainer.append('foreignObject')
+    //     .attr('width', 200)
+    //     .attr('height', 60)
+    //     .append('xhtml:select')
+    //     .attr('class', 'continent-dropdown')
+    //     .style('cursor', 'pointer');
 
-        // Add a default option
-        dropdown.append('option')
-            .attr('value', '')
-            .text('World');
+    //     // Add a default option
+    //     dropdown.append('option')
+    //         .attr('value', '')
+    //         .text('World');
 
-        const continents = ["Aisa", "North America", "Oceania", "South America", "Africa", "Europe"]
-        continents.forEach(continent => {
-            dropdown.append('option')
-                .attr('value', continent)
-                .text(continent);
-        });
+    //     const continents = ["Aisa", "North America", "Oceania", "South America", "Africa", "Europe"]
+    //     continents.forEach(continent => {
+    //         dropdown.append('option')
+    //             .attr('value', continent)
+    //             .text(continent);
+    //     });
 
-        // Log out selected continent for now
-        dropdown.on('change', function() {
-            const selectedContinent = d3.select(this).property('value');
-            console.log('You selected', selectedContinent);
-        });
-    }
+    //     // Log out selected continent for now
+    //     dropdown.on('change', function() {
+    //         const selectedContinent = d3.select(this).property('value');
+    //         console.log('You selected', selectedContinent);
+    //     });
+    // }
 
 }
