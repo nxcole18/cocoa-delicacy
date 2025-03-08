@@ -42,6 +42,7 @@ references https://www.youtube.com/watch?v=KAG5wNPdoTw */
     gap: 70px; 
     align-items: flex-start; 
     height: 100%; 
+    margin-top: 180px;
 }
 
 /* Map gets 70% of the width */
