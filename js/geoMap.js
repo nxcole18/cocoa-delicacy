@@ -158,24 +158,44 @@ class GeoMap {
 
     // Append or update lines between companies and bean origins
     // Integrated code from chatgpt
-    const geoCompanyBeanLines = vis.chart.selectAll('line')
-    .data(vis.filteredMap) // Bind filtered data to lines
-    .join(
-        (enter) => enter.append('line')  // Append new lines for new data points
-            .attr('x1', d => vis.projection(d.source)[0])
-            .attr('y1', d => vis.projection(d.source)[1])
-            .attr('x2', d => vis.projection(d.target)[0])
-            .attr('y2', d => vis.projection(d.target)[1])
-            .attr('stroke', 'brown') 
-            .attr('stroke-width', 1)
-            .attr('opacity', 0.5),
-        (update) => update  // Update the existing lines
-            .attr('x1', d => vis.projection(d.source)[0])
-            .attr('y1', d => vis.projection(d.source)[1])
-            .attr('x2', d => vis.projection(d.target)[0])
-            .attr('y2', d => vis.projection(d.target)[1]),
-        (exit) => exit.remove()  // Remove any lines for removed data
-    );
+    // const geoCompanyBeanLines = vis.chart.selectAll('line')
+    // .data(vis.filteredMap) // Bind filtered data to lines
+    // .join(
+    //     (enter) => enter.append('line')  // Append new lines for new data points
+    //         .attr('x1', d => vis.projection(d.source)[0])
+    //         .attr('y1', d => vis.projection(d.source)[1])
+    //         .attr('x2', d => vis.projection(d.target)[0])
+    //         .attr('y2', d => vis.projection(d.target)[1])
+    //         .attr('stroke', 'brown') 
+    //         .attr('stroke-width', 1)
+    //         .attr('opacity', 0.5),
+    //     (update) => update  // Update the existing lines
+    //         .attr('x1', d => vis.projection(d.source)[0])
+    //         .attr('y1', d => vis.projection(d.source)[1])
+    //         .attr('x2', d => vis.projection(d.target)[0])
+    //         .attr('y2', d => vis.projection(d.target)[1]),
+    //     (exit) => exit.remove()  // Remove any lines for removed data
+    // );
+
+    const geoCompanyBeanLines = vis.chart.selectAll('.geo-line')
+      .data(vis.filteredMap)
+      .join('path')
+      .attr('class', 'geo-line')
+      .attr('fill', 'none')
+      .attr('stroke', 'brown')
+      .attr('stroke-width', 1.5)
+      .attr('opacity', 0.5)
+      // curved line integrated code from chatgpt
+      .attr('d', d => {
+          const [x1, y1] = vis.projection(d.source);
+          const [x2, y2] = vis.projection(d.target);
+          
+          // Compute control point for smooth curve
+          const cx = (x1 + x2) / 2; // Midpoint x
+          const cy = Math.min(y1, y2) - 20; // Move curve upwards
+
+          return `M ${x1},${y1} Q ${cx},${cy} ${x2},${y2}`;
+      });
 
   }
 }
