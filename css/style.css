@@ -67,6 +67,10 @@ references https://www.youtube.com/watch?v=KAG5wNPdoTw */
     min-width: 300px;
 }
 
+.bar {
+    fill: #65463e;
+}
+
 /* Dropdown styling */
 #continent-select {
     margin-top: 5px;
@@ -75,9 +79,9 @@ references https://www.youtube.com/watch?v=KAG5wNPdoTw */
     width: 200px;
 }
 
-/* Tooltip and geo css copied from tutorial 6 */
+/* Tooltip and geo css adapted from tutorial 6 */
 .geo-path {
-    fill: #dedccd;
+    fill: #C9BEB1;
 }
 
 .geo-boundary-path {

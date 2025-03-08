@@ -105,6 +105,7 @@ class GeoMap {
         .attr('d', vis.geoPath);
 
     // Append companies
+    // TODO: add stickers
     const geoCompanySymbols = vis.chart.selectAll('.geo-company-symbol')
         .data(vis.filteredMap)
       .join('circle')
@@ -115,6 +116,7 @@ class GeoMap {
         .attr('fill', 'blue');  
 
     // Append bean origin locations
+    // TODO: add stickers
     const geoBeanSymbols = vis.chart.selectAll('.geo-bean-symbol')
         .data(vis.filteredMap)
       .join('circle')
@@ -159,7 +161,7 @@ class GeoMap {
       .join('path')
       .attr('class', 'geo-line')
       .attr('fill', 'none')
-      .attr('stroke', 'brown')
+      .attr('stroke', '#65463E')
       .attr('stroke-width', 1.5)
       .attr('opacity', 0.5)
       // curved line integrated code from chatgpt

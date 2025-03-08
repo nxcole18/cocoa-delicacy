@@ -124,7 +124,6 @@ class Barchart {
             .attr('y', d => vis.yScale(d.country))
             .attr('width', d => vis.xScale(d.count))
             .attr('height', vis.yScale.bandwidth())
-            .attr('fill', 'steelblue');
 
         bars.merge(barsEnter)
             .transition()
