@@ -7,7 +7,7 @@ class GeoMap {
    * @param {Object}
    * @param {Array}
    */
-  constructor(_config, _geoData, _companyCoords, _beanCoords, _companyBeanMap) {
+  constructor(_config, _geoData, _companyBeanMap) {
     this.config = {
       parentElement: _config.parentElement,
       containerWidth: _config.containerWidth || 800,
@@ -16,8 +16,6 @@ class GeoMap {
       tooltipPadding: 10
     }
     this.geoData = _geoData;
-    this.companyCoords = _companyCoords;
-    this.beanCoords = _beanCoords;
     this.companyBeanMap = _companyBeanMap;
     this.initVis();
   }
@@ -85,22 +83,22 @@ class GeoMap {
 
     // Append companies
     const geoCompanySymbols = vis.chart.selectAll('.geo-company-symbol')
-        .data(vis.companyCoords)
+        .data(vis.companyBeanMap)
       .join('circle')
         .attr('class', 'geo-company-symbol')
         .attr('r', 4)  
-        .attr('cx', d => vis.projection([d.lon, d.lat])[0])  
-        .attr('cy', d => vis.projection([d.lon, d.lat])[1])
+        .attr('cx', d => vis.projection(d.source)[0])  
+        .attr('cy', d => vis.projection(d.source)[1])
         .attr('fill', 'blue');  
 
     // Append bean origin locations
     const geoBeanSymbols = vis.chart.selectAll('.geo-bean-symbol')
-        .data(vis.beanCoords)
+        .data(vis.companyBeanMap)
       .join('circle')
         .attr('class', 'geo-bean-symbol')
         .attr('r', 4)  
-        .attr('cx', d => vis.projection([d.lon, d.lat])[0])  
-        .attr('cy', d => vis.projection([d.lon, d.lat])[1])
+        .attr('cx', d => vis.projection(d.target)[0])
+        .attr('cy', d => vis.projection(d.target)[1])
         .attr('fill', 'green');  
 
     // Tooltip event listeners for companies
@@ -111,8 +109,7 @@ class GeoMap {
                 .style('left', `${event.pageX + vis.config.tooltipPadding}px`)
                 .style('top', `${event.pageY + vis.config.tooltipPadding}px`)
                 .html(`
-                    <div class="tooltip-title">Manufacturer: ${d.company_name}</div>
-                    <div>Located in: ${d.company_location}</div>
+                    <div class="tooltip-title">Importer location: ${d.companyLocation}</div>
                 `);
         })
         .on('mouseleave', () => {
@@ -127,7 +124,7 @@ class GeoMap {
               .style('left', `${event.pageX + vis.config.tooltipPadding}px`)
               .style('top', `${event.pageY + vis.config.tooltipPadding}px`)
               .html(`
-                  <div class="tooltip-title">Bean Origin: ${d.origin_location}</div>
+                  <div class="tooltip-title">Bean Origin: ${d.beanOrigin}</div>
               `);
       })
       .on('mouseleave', () => {

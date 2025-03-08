@@ -13,23 +13,23 @@ Promise.all([
         .sort((a, b) => d3.descending(a.count, b.count))
         .slice(0, 10);  // Top 10 countries
 
-    // Get company coords
-    const companyCoordsWithDuplicates = chocolate
-    .map(d => {
-        const [lat, lon] = d.company_coordinates.split(',').map(coord => parseFloat(coord));
-        return { company_location: d.company_location, lat, lon };  // Ensure lat and lon are separate
-    });
-    // Remove duplicates
-    const companyCoords = Array.from(new Map(companyCoordsWithDuplicates.map(item => [item.company_location, item])).values());
+    // // Get company coords
+    // const companyCoordsWithDuplicates = chocolate
+    // .map(d => {
+    //     const [lat, lon] = d.company_coordinates.split(',').map(coord => parseFloat(coord));
+    //     return { company_location: d.company_location, lat, lon };  // Ensure lat and lon are separate
+    // });
+    // // Remove duplicates
+    // const companyCoords = Array.from(new Map(companyCoordsWithDuplicates.map(item => [item.company_location, item])).values());
 
-    // Get bean coords
-    const beanCoordsWithDuplicates = chocolate
-    .map(d => {
-        const [lat, lon] = d.bean_coordinates.split(',').map(coord => parseFloat(coord));
-        return { origin_location: d.country_of_bean_origin, lat, lon };  // Ensure lat and lon are separate
-    });
-    // Remove duplicates
-    const beanCoords = Array.from(new Map(beanCoordsWithDuplicates.map(item => [item.origin_location, item])).values());
+    // // Get bean coords
+    // const beanCoordsWithDuplicates = chocolate
+    // .map(d => {
+    //     const [lat, lon] = d.bean_coordinates.split(',').map(coord => parseFloat(coord));
+    //     return { origin_location: d.country_of_bean_origin, lat, lon };  // Ensure lat and lon are separate
+    // });
+    // // Remove duplicates
+    // const beanCoords = Array.from(new Map(beanCoordsWithDuplicates.map(item => [item.origin_location, item])).values());
 
     // Build the company and bean connection map, without duplicates
     // Integrated code from chatgpt
@@ -45,6 +45,7 @@ Promise.all([
             seen.add(key);
             companyBeanMap.push({
                 companyLocation: d.company_location,
+                companyContinent: d.company_continent,
                 beanOrigin: d.country_of_bean_origin,
                 source: [companyLon, companyLat], 
                 target: [beanLon, beanLat]
@@ -52,10 +53,10 @@ Promise.all([
         }
     });
 
-    console.log(companyBeanMap);
+    console.log(companyBeanMap)
     
     // Create the geo map
-    const geoMap = new GeoMap({ parentElement: '#map'}, map, companyCoords, beanCoords, companyBeanMap);
+    const geoMap = new GeoMap({ parentElement: '#map'}, map, companyBeanMap);
 
     // Create bar chart 
     const barChart = new Barchart({ parentElement: '#vis' }, countryCounts);
