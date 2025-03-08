@@ -51,6 +51,17 @@ class GeoMap {
 
     vis.geoPath = d3.geoPath().projection(vis.projection);
 
+    // Append map title
+    vis.chart.append('text')
+      .attr('class', 'map-title')
+      .attr('x', vis.width / 2) // Center horizontally
+      .attr('y', -5) // Move slightly above the map
+      .attr('dy', '1em') // Adjust vertical alignment
+      .style('text-anchor', 'middle') // Center text
+      .text('Chocolate Importer & Exporter Map')
+      .style('font-size', '16px')
+      .style('font-weight', 'bold');
+
     // vis.symbolScale = d3.scaleSqrt()
     //     .range([4, 25]);
 
@@ -87,15 +98,6 @@ class GeoMap {
       .join('path')
         .attr('class', 'geo-path')
         .attr('d', vis.geoPath)
-      //   .attr('fill', (d) => {
-      //     // Highlight countries in the selected continent
-      //     // if the country is in the selected continent, return orange
-      //     console.log(d.properties.name, continentMap[d.properties.name]);
-      //     if (continentMap[d.properties.name] === vis.selectedContinent) {
-      //         return 'orange';  
-      //     }
-      //     return '#ccc';  // Default color for countries not in the selected continent
-      // });
 
     // Append country borders
     const geoBoundaryPath = vis.chart.selectAll('.geo-boundary-path')
@@ -156,6 +158,7 @@ class GeoMap {
           d3.select('#tooltip').style('display', 'none');
       });  
 
+    // Referenced from: https://d3js.org/d3-geo/path
     const geoCompanyBeanLines = vis.chart.selectAll('.geo-line')
       .data(vis.filteredMap)
       .join('path')
