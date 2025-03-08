@@ -67,8 +67,12 @@ class GeoMap {
   filterByContinent(continent) {
     let vis = this;
     // Filter the companyBeanMap by the selected continent
-    vis.filteredMap = vis.companyBeanMap.filter(d => d.companyContinent === continent);
-    // Re-render the map with the filtered data
+    if (continent === "World"){
+      vis.filteredMap = vis.companyBeanMap;
+    } else {
+      vis.filteredMap = vis.companyBeanMap.filter(d => d.companyContinent === continent);
+    }
+
     vis.renderVis();
   }
 
@@ -80,7 +84,14 @@ class GeoMap {
         .data(topojson.feature(vis.geoData, vis.geoData.objects.countries).features)
       .join('path')
         .attr('class', 'geo-path')
-        .attr('d', vis.geoPath);
+        .attr('d', vis.geoPath)
+        .attr('fill', (d) => {
+          // Highlight countries in the selected continent
+          if (vis.selectedContinent && d.properties.continent === vis.selectedContinent) {
+              return 'orange';  
+          }
+          return '#ccc';  // Default color for countries not in the selected continent
+      });
 
     // Append country borders
     const geoBoundaryPath = vis.chart.selectAll('.geo-boundary-path')
@@ -94,7 +105,7 @@ class GeoMap {
         .data(vis.filteredMap)
       .join('circle')
         .attr('class', 'geo-company-symbol')
-        .attr('r', 4)  
+        .attr('r', 8)  
         .attr('cx', d => vis.projection(d.source)[0])  
         .attr('cy', d => vis.projection(d.source)[1])
         .attr('fill', 'blue');  
@@ -138,19 +149,6 @@ class GeoMap {
       .on('mouseleave', () => {
           d3.select('#tooltip').style('display', 'none');
       });  
-
-      // Add lines between companies and bean origins
-    // vis.chart.selectAll("line")
-    //   .data(vis.filteredMap)
-    //   .enter()
-    //   .append("line")
-    //   .attr("x1", d => vis.projection(d.source)[0])
-    //   .attr("y1", d => vis.projection(d.source)[1])
-    //   .attr("x2", d => vis.projection(d.target)[0])
-    //   .attr("y2", d => vis.projection(d.target)[1])
-    //   .attr("stroke", "brown") 
-    //   .attr("stroke-width", 1)
-    //   .attr("opacity", 0.5);
 
     // Append or update lines between companies and bean origins
     // Integrated code from chatgpt

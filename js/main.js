@@ -4,7 +4,7 @@
 // Integrated code from chatgpt for data processing 
 
 Promise.all([
-    d3.json('data/world-110m.json'),
+    d3.json('data/countries-50m.json'),
     d3.csv('data/processed_chocolate.csv'),
   ]).then(([map, chocolate]) => {
     // Count occurrences of each country
@@ -12,6 +12,13 @@ Promise.all([
         .map(d => ({ country: d[0], count: d[1] }))
         .sort((a, b) => d3.descending(a.count, b.count))
         .slice(0, 10);  // Top 10 countries
+
+    // Add continent information to the country features
+    // const countriesWithContinent = topojson.feature(vis.geoData, vis.geoData.objects.countries).features.map(country => {
+    //     // Map countries to continents based on your dataset or a predefined mapping
+    //     country.properties.continent = getContinentByCountry(country.properties.name); // This is a placeholder function
+    //     return country;
+    // });
 
     const seen = new Set();
     const companyBeanMap = [];
@@ -40,8 +47,6 @@ Promise.all([
             });
         }
     });
-
-    console.log(companyBeanMap)
     
     // Create the geo map
     const geoMap = new GeoMap({ parentElement: '#map'}, map, companyBeanMap);
