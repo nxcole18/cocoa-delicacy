@@ -37,31 +37,32 @@ references https://www.youtube.com/watch?v=KAG5wNPdoTw */
     color: whitesmoke;
 }
 
-.container {
+.barchart-map-container {
     display: flex;
     gap: 70px; 
     align-items: flex-start; 
     height: 100%; 
     margin-top: 180px;
+    margin-left: 200px;
 }
 
 /* Map gets 70% of the width */
 #map {
-    flex: 7;
+    flex: 8;
     min-width: 600px;
 }
 
 /* Bar chart and dropdown container */
-#vis-container {
+#barchart-container {
     display: flex;
     flex-direction: column;
     align-items: center;
-    flex: 3;
-    min-width: 300px;
+    flex: 2;
+    min-width: 100px;
 }
 
 /* Bar chart gets 30% of the width */
-#vis {
+#barchart {
     flex: 3;
     min-width: 300px;
 }

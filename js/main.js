@@ -15,7 +15,7 @@ Promise.all([
     const geoMap = new GeoMap({ parentElement: '#map'}, map, companyBeanMap);
 
     // Create bar chart 
-    const barChart = new Barchart({ parentElement: '#vis' }, originFrequency);
+    const barChart = new Barchart({ parentElement: '#barchart' }, originFrequency);
 
     // filter
     document.getElementById('continent-select').addEventListener('change', (event) => {
