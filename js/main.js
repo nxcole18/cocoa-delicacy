@@ -14,18 +14,22 @@ Promise.all([
         .slice(0, 10);  // Top 10 countries
 
     // Get company coords
-    const companyCoords = chocolate
+    const companyCoordsWithDuplicates = chocolate
     .map(d => {
         const [lat, lon] = d.company_coordinates.split(',').map(coord => parseFloat(coord));
-        return { company_name: d.company_manufacturer, company_location: d.company_location, lat, lon };  // Ensure lat and lon are separate
+        return { company_location: d.company_location, lat, lon };  // Ensure lat and lon are separate
     });
+    // Remove duplicates
+    const companyCoords = Array.from(new Map(companyCoordsWithDuplicates.map(item => [item.company_location, item])).values());
 
     // Get bean coords
-    const beanCoords = chocolate
+    const beanCoordsWithDuplicates = chocolate
     .map(d => {
         const [lat, lon] = d.bean_coordinates.split(',').map(coord => parseFloat(coord));
         return { origin_location: d.country_of_bean_origin, lat, lon };  // Ensure lat and lon are separate
     });
+    // Remove duplicates
+    const beanCoords = Array.from(new Map(beanCoordsWithDuplicates.map(item => [item.origin_location, item])).values());
 
     // Build the company and bean connection map, without duplicates
     // Integrated code from chatgpt
@@ -35,12 +39,11 @@ Promise.all([
         const [companyLat, companyLon] = d.company_coordinates.split(',').map(parseFloat);
         const [beanLat, beanLon] = d.bean_coordinates.split(',').map(parseFloat);
         
-        const key = `${d.company_manufacturer}-${d.country_of_bean_origin}`;
+        const key = `${d.company_location}-${d.country_of_bean_origin}`;
         
         if (!seen.has(key)) {
             seen.add(key);
             companyBeanMap.push({
-                company: d.company_manufacturer,
                 companyLocation: d.company_location,
                 beanOrigin: d.country_of_bean_origin,
                 source: [companyLon, companyLat], 
@@ -48,6 +51,8 @@ Promise.all([
             });
         }
     });
+
+    console.log(companyBeanMap);
     
     // Create the geo map
     const geoMap = new GeoMap({ parentElement: '#map'}, map, companyCoords, beanCoords, companyBeanMap);

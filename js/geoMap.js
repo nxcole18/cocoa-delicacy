@@ -134,5 +134,18 @@ class GeoMap {
           d3.select('#tooltip').style('display', 'none');
       });  
 
+      // Add lines between companies and bean origins
+    vis.chart.selectAll("line")
+      .data(vis.companyBeanMap)
+      .enter()
+      .append("line")
+      .attr("x1", d => vis.projection(d.source)[0])
+      .attr("y1", d => vis.projection(d.source)[1])
+      .attr("x2", d => vis.projection(d.target)[0])
+      .attr("y2", d => vis.projection(d.target)[1])
+      .attr("stroke", "brown") 
+      .attr("stroke-width", 1)
+      .attr("opacity", 0.5);
+
   }
 }
