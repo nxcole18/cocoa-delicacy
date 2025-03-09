@@ -10,7 +10,7 @@ class CirclePackedChart {
         this.parentElement = document.querySelector(_config.parentElement);
         this.config = {
             parentElement: _config.parentElement,
-            containerWidth: this.parentElement.clientWidth, // TODO the width is too narrow
+            containerWidth: this.parentElement.clientWidth,
             containerHeight: this.parentElement.clientHeight,
             tooltipPadding: 15,
             svgPadding: 20,
@@ -19,7 +19,7 @@ class CirclePackedChart {
             legendHeight: 8,
             legendRadius: 5,
             legendPadding: 5,
-            colorscale: ["#8c2d04", "#ec7014", "#fec44f", "#ffffe5"],
+            colorscale: ["#ffffe5", "#fec44f", "#ec7014", "#8c2d04"],
         };
         this.data = _data;
 
@@ -39,16 +39,18 @@ class CirclePackedChart {
             .attr("viewBox", `0 0 ${vis.width} ${vis.height - 50}`) // cordinate system 
             .attr('width', vis.width)
             .attr('height', vis.height);
-        
+
         // title 
         vis.svg.append("text")
-        .attr("x", 30)       
-                .attr("y", vis.config.margin.top + 20) // adjust vertical position
-                .attr("text-anchor", "start")  // center text alignment
-                .style("font-size", "40px")
-                .style("font-weight", "bold")
-                .text("Where is your chololate company");
-        
+            .attr("x", 30)
+            .attr("y", vis.config.margin.top + 50)
+            .attr("text-anchor", "start")
+            .attr("class", "dashboard2-title")
+            .style("font-size", "35px")
+            .style("font-weight", "bold")
+            .style("fill", "#ffffe5")
+            .text("Chololate Companies and Their Bars");
+
         vis.updateVis();
         vis.renderLegend();
     }
@@ -163,7 +165,7 @@ class CirclePackedChart {
     renderLegend() {
         let vis = this;
 
-        // use of getting number from color scale and use of invertExtent  is search through chatgpt4.0
+        // use of getting number from color scale and use of invertExtent is search through chatgpt4.0
         vis.legendQuatData = vis.colorScale.range().map(color => {
             return {
                 color: color,
@@ -180,7 +182,7 @@ class CirclePackedChart {
             .attr('class', 'legend-group')
             .attr('width', vis.config.legendWidth)
             .attr('height', vis.config.legendHeight * 4)
-            .style('color', 'white')
+            .style('fill', 'white')
             .attr("transform", `translate(${vis.width - vis.config.legendWidth - 100}, 20)`);
 
         // Create a group for each legend element
@@ -203,13 +205,12 @@ class CirclePackedChart {
             .attr("dy", 5)
             .style("font", "15px sans-serif")
             .text(d => d.label);
-        
+
         // add title to the group 
         vis.legendgroup.append("text")
             .attr("x", 0) // position relative to the legend group; adjust as needed
             .attr("y", -10) // position above the legend items
             .attr('class', 'legent-group-title')
-
             .attr("text-anchor", "start")
             .style("font", "16px sans-serif")
             .style("font-weight", "bold")
