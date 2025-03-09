@@ -7,14 +7,16 @@ class CirclePackedChart {
      * @param {Array}
      */
     constructor(_config, _data) {
+        // ask chatgpt4.0 about how to get the size of parent ellement 
         this.parentElement = document.querySelector(_config.parentElement);
+        this.boundingBox = this.parentElement.getBoundingClientRect();
         this.config = {
             parentElement: _config.parentElement,
-            containerWidth: this.parentElement.clientWidth,
-            containerHeight: this.parentElement.clientHeight,
+            containerWidth: this.boundingBox.width,
+            containerHeight: this.boundingBox.height,
             tooltipPadding: 15,
             svgPadding: 20,
-            margin: { top: 0, right: 15, bottom: 10, left: 15 },
+            margin: { top: 30, right: 15, bottom: 10, left: 15 },
             legendWidth: 50,
             legendHeight: 8,
             legendRadius: 5,
@@ -36,20 +38,20 @@ class CirclePackedChart {
 
         // initialize svg elemement chart area 
         vis.svg = d3.select(vis.config.parentElement).append('svg')
-            .attr("viewBox", `0 0 ${vis.width} ${vis.height - 50}`) // cordinate system 
+            .attr("viewBox", `0 0 ${vis.width} ${vis.height -50}`) // cordinate system 
             .attr('width', vis.width)
             .attr('height', vis.height);
 
         // title 
         vis.svg.append("text")
             .attr("x", 30)
-            .attr("y", vis.config.margin.top + 50)
+            .attr("y", vis.config.margin.top)
             .attr("text-anchor", "start")
             .attr("class", "dashboard2-title")
-            .style("font-size", "35px")
+            .style("font-size", "30px")
             .style("font-weight", "bold")
             .style("fill", "#ffffe5")
-            .text("Chololate Companies and Their Bars");
+            .text("Chololate Companies and Bars")
 
         vis.updateVis();
         vis.renderLegend();
@@ -112,8 +114,8 @@ class CirclePackedChart {
         // Copyright 2021-2023 Observable, Inc.
         vis.packFunction = data => d3.pack()
             .size([vis.width, vis.height])
-            .radius(() => 1.5)
-            .padding(3)(d3.hierarchy(data));
+            .radius(() => 1.4)
+            .padding(2.5)(d3.hierarchy(data));
 
         vis.rootNode = vis.packFunction(vis.hierarchyData);
         // get the max depth of hierarchyData
