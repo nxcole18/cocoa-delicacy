@@ -2,43 +2,109 @@
 #landing-page, #dashboard1, and #dashboard2)
 references https://www.youtube.com/watch?v=KAG5wNPdoTw */
 .dashboard-container {
-      width: 100%;
-      height: 100vh;
-      overflow-y: scroll;
-      scroll-snap-type: y mandatory;
-      
-      /* The following line references https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-behavior */
-      scroll-behavior: smooth;
+    width: 100%;
+    height: 100vh;
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+    
+    /* The following line references https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-behavior */
+    scroll-behavior: smooth;
 }
 
 .dashboard {
-      width: 100%;
-      height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 50px;
-      scroll-snap-align: start;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+    scroll-snap-align: start;
 }
 
 #landing-page {
-      /* Colour picked from https://www.color-hex.com/color-palette/5253 */
-      background-color: #903b0d; 
+    /* Colour picked from https://www.color-hex.com/color-palette/5253 */
+    background-color: #903b0d; 
 }
 
 #dashboard1 {
-      /* Colour picked from https://www.color-hex.com/color-palette/5253 */
-      background-color: #a97b4c;
+    /* Colour picked from https://www.color-hex.com/color-palette/5253 */
+    background-color: #fefefe;
 }
 
 #dashboard2 {
-      /* Colour picked from https://www.color-hex.com/color-palette/5253 */
-      background-color: #4d2e07;
-      color: whitesmoke;
+    /* Colour picked from https://www.color-hex.com/color-palette/5253 */
+    background-color: #4d2e07;
+    color: whitesmoke;
 }
 
+.barchart-map-container {
+    display: flex;
+    gap: 70px; 
+    align-items: flex-start; 
+    height: 100%; 
+    margin-top: 180px;
+    margin-left: 200px;
+}
 
-.cont-lable{
-      text-shadow:  2px 2px 2px white;
+/* Map gets 70% of the width */
+#map {
+    flex: 8;
+    min-width: 600px;
+}
 
+/* Bar chart and dropdown container */
+#barchart-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 2;
+    min-width: 100px;
+}
+
+/* Bar chart gets 30% of the width */
+#barchart {
+    flex: 3;
+    min-width: 300px;
+}
+
+.bar {
+    fill: #65463e;
+}
+
+/* Dropdown styling */
+#continent-select {
+    margin-top: 5px;
+    padding: 5px;
+    font-size: 16px;
+    width: 200px;
+}
+
+/* Tooltip and geo css adapted from tutorial 6 */
+.geo-path {
+    fill: #C9BEB1;
+}
+
+.geo-boundary-path {
+    stroke: #fff;
+    fill: none;
+    stroke-width: 0.4;
+}
+
+#tooltip {
+    position: absolute;
+    display: none;
+    background: #fff;
+    box-shadow: 3px 3px 3px 0px rgb(92 92 92 / 0.5);
+    border: 1px solid #ddd;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 8px;
+    min-width: 160px;
+    color: #333;
+  }
+
+.tooltip-title {
+    color: #000;
+    font-size: 14px;
+    font-weight: 600;
 }
