@@ -17,6 +17,9 @@ Promise.all([
     // Create bar chart 
     const barChart = new Barchart({ parentElement: '#barchart' }, originFrequency);
 
+    // Creat circle packed chart
+    const circlePackedChart = new CirclePackedChart({ parentElement: '#dashboard2' }, chocolate)
+
     // filter
     document.getElementById('continent-select').addEventListener('change', (event) => {
         const selectedContinent = event.target.value;
