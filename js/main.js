@@ -4,43 +4,24 @@
 // import { processChocolateData, getTopBeanOriginCountries } from './barchartAndMapDataProcessing.js';
 
 Promise.all([
-      //     d3.json('data/countries-50m.json'),
       d3.csv('data/chocolate.csv'),
 ]).then(([chocolate]) => {
-      // Data processing for map and barchart
-      //     const companyBeanMap = processChocolateData(chocolate);
-      //     const originFrequency = getTopBeanOriginCountries(chocolate);
 
-      //     // Create the geo map
-      //     const geoMap = new GeoMap({ parentElement: '#map'}, map, companyBeanMap);
-
-      //     // Create bar chart 
-      //     const barChart = new Barchart({ parentElement: '#vis' }, originFrequency);
-
-      //     // filter
-      //     document.getElementById('continent-select').addEventListener('change', (event) => {
-      //         const selectedContinent = event.target.value;
-      //         barChart.filterByContinent(selectedContinent);
-      //         geoMap.filterByContinent(selectedContinent);
-      //     });
-
-      // console.log(chocolate[0]);
 
       // Dashboard 3 --------------
 
       // data processing
       // Convert columns to numerical values
-      // data.forEach(d => {
-      //       Object.keys(d).forEach(attr => {
-      //       if (attr == 'pcgdp') {
-      //             // float values
-      //             d[attr] = (d[attr] == 'NA') ? null : +d[attr]; // null or numerical values
-      //       } else if (attr != 'country' && attr != 'leader' && attr != 'gender') {
-      //             // integer values
-      //             d[attr] = +d[attr]; // to numerical values
-      //       }
-      //       });
-      // });
+      chocolate.forEach(d => {
+            Object.keys(d).forEach(attr => {
+            if (attr == 'cocoa_percent' || attr == 'number_of_ingredients' 
+                  || attr == 'contains_beans' || attr == 'contains_sugar' || attr == 'contains_sweetener' 
+                  || attr == 'contains_cocoa_butter' || attr == 'contains_vanilla' || attr == 'contains_salt' || attr == 'contains_lecithin') {
+                  // float or integer values for radar charts
+                  d[attr] = (d[attr] == 'NA') ? null : +d[attr];
+            }
+      });   
+      });
       // const db3Data = processDataForDB3(chocolate);
 
 

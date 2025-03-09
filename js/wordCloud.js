@@ -167,5 +167,6 @@ class WordCloud {
 
             // console.log(result);
             vis.words = result;
+            // [{text: "Word", size: num}...]
       }
 }
