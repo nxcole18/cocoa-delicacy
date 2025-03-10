@@ -38,6 +38,8 @@ Promise.all([
                   }
             });
       });
+      const mincocoa = d3.min(chocolate, d => d.cocoa_percent);
+      const maxcocoa = d3.max(chocolate, d => d.cocoa_percent);
       // const db3Data = processDataForDB3(chocolate);
 
 
@@ -46,9 +48,9 @@ Promise.all([
       wordCloud.updateVis();
 
       // Create radarCharts
-      const radar1 = new radarChart({ parentElement: '#radarchart1' }, chocolate.filter(d => d.most_memorable_characteristic == "sweet"), "sweet");
-      const radar2 = new radarChart({ parentElement: '#radarchart2' }, chocolate.filter(d => d.most_memorable_characteristic == "creamy"), "creamy");
-      const radar3 = new radarChart({ parentElement: '#radarchart3' }, chocolate.filter(d => d.most_memorable_characteristic == "fruity"), "fruity");
+      const radar1 = new radarChart({ parentElement: '#radarchart1' }, chocolate.filter(d => d.most_memorable_characteristic == "sweet"), "sweet", mincocoa, maxcocoa);
+      const radar2 = new radarChart({ parentElement: '#radarchart2' }, chocolate.filter(d => d.most_memorable_characteristic == "creamy"), "creamy", mincocoa, maxcocoa);
+      const radar3 = new radarChart({ parentElement: '#radarchart3' }, chocolate.filter(d => d.most_memorable_characteristic == "fruity"), "fruity", mincocoa, maxcocoa);
       radar1.updateVis();
       radar2.updateVis();
       radar3.updateVis();
