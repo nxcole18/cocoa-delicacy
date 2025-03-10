@@ -27,6 +27,8 @@ class radarChart {
             this.data = _data;
             this.counts = {};
             this.avgCocoa = [];
+            this.minCocoa = 0.332; // min divided by 2
+            this.maxCocoa = 0.735; // max average cocoa of a flavour
             this.updateCounts();
             this.initVis();
       }
@@ -63,6 +65,7 @@ class radarChart {
                   .domain([0, 10]) // LEFT as is
                   .range([0, vis.config.containerWidth / 2.5]);
             vis.ticks = [2, 4, 6, 8, 10]; // LEFT as is
+            
 
             console.log("end of initVis radar");
       }
@@ -99,7 +102,12 @@ class radarChart {
                               .attr("y", d => vis.config.containerHeight / 2 - this.radialScale(d))
                               .attr("font-size", 8)
                               .attr("fill", "#54422b") // dark brown
-                              .text(d => d.toString())
+                              .text(d => { 
+                                    // format labels to percentage
+                                    let x = d.toString();
+                                    x = x + "0%";
+                                    return x; 
+                              })
                   );
 
             vis.featureData = Object.keys(vis.counts).map((f, i) => {
@@ -139,6 +147,8 @@ class radarChart {
                   .x(d => d.x)
                   .y(d => d.y);
 
+            console.log("This flavour's avg cocoa is:", vis.avgCocoa[0]);
+
             // draw the path element
             const path = vis.svg.selectAll("path")
                   .data([vis.counts])
@@ -147,13 +157,17 @@ class radarChart {
                               .datum(d => vis.getPathCoordinates(d))
                               .attr("d", line)
                               .attr("stroke-width", 2)
-                              .attr("stroke", (_, i) => "darkorange")
-                              .attr("fill", (_, i) => "darkorange")
+                              .attr("stroke", (_, i) => "#4a351b")
+                              .attr("fill", (_, i) => "#4a351b")
                               .attr("stroke-opacity", 1)
-                              .attr("opacity", vis.avgCocoa[0] - 0.2)
+                              .attr("opacity", () => {
+                                    let scaledOpacity = 0;
+                                    scaledOpacity = (vis.avgCocoa[0] - vis.minCocoa) / (vis.maxCocoa - vis.minCocoa);
+                                    console.log("Its scaled cocoa is:", scaledOpacity);
+                                    return scaledOpacity;
+                              })
                   );
 
-            console.log(vis.avgCocoa);
             console.log("end of renderVis radar");
       }
 
@@ -173,8 +187,8 @@ class radarChart {
                   Lecithin: 0
             };
 
-            let avgCocoa = 0;
-            let avgCocoaCounter = 0;
+            let totalCocoa = 0;
+            let cocoaCounter = 0;
 
             vis.data.forEach(d => {
                   if (d.contains_beans) {
@@ -199,12 +213,14 @@ class radarChart {
                         counts['Lecithin'] += 1;
                   }
                   if (d.cocoa_percent != 0) {
-                        avgCocoa += d.cocoa_percent;
-                        avgCocoaCounter += 1;
+                        totalCocoa += d.cocoa_percent;
+                        cocoaCounter += 1;
                   }
             });
 
-            vis.avgCocoa.push(avgCocoa/avgCocoaCounter);
+            totalCocoa = totalCocoa/cocoaCounter;
+            vis.avgCocoa.push(totalCocoa);
+            
             vis.counts = counts; // {Beans: 79, Sugar: 78, Sweetener: 1, CocoaButter: 57, Vanilla: 9, …}
       }
 
@@ -221,8 +237,8 @@ class radarChart {
       // https://yangdanny97.github.io/blog/2019/03/01/D3-Spider-Chart
       angleToCoordinatePath(angle, value) {
             let vis = this;
-            let x = Math.cos(angle) * vis.radialScale(value) / 16.3; 
-            let y = Math.sin(angle) * vis.radialScale(value) / 16; 
+            let x = Math.cos(angle) * vis.radialScale(value) / 15.3; 
+            let y = Math.sin(angle) * vis.radialScale(value) / 15; 
             return { "x": vis.config.containerWidth / 2 + x, "y": vis.config.containerHeight / 2 - y };
       }
 
@@ -236,6 +252,7 @@ class radarChart {
                   let angle = (Math.PI / 2) + (2 * Math.PI * i / Object.keys(vis.counts).length);
                   coordinates.push(vis.angleToCoordinatePath(angle, data_point[ft_name]));
             }
+            //console.log(Object.keys(vis.counts));
             return coordinates;
       }
 }
