@@ -217,6 +217,7 @@ What was changed (degree of change of code): I referenced this document to learn
 URL: https://github.com/jasondavies/d3-cloud/blob/master/examples/node.js \
 What it was used for: To figure out the usage of .on("end") with the d3-cloud library \
 What was changed (degree of change of code): Minor changes. To create word cloud, I built on top of their code block
+
 Original code block:
 ```
 cloud().size([960, 500])
@@ -234,6 +235,7 @@ I changed the attributes (ex. size, words, paddings, etc.) so it suits our visua
 URL: https://observablehq.com/@contervis/clickable-word-cloud (for title) \
 What it was used for: To display a text with a specific font family. \
 What was changed (degree of change of code): Unchanged
+
 The code used:
 ```
     .attr("font-family", "Lucida Console, Courier, monospace")
@@ -242,6 +244,7 @@ The code used:
 URL: https://coreui.io/blog/how-to-get-unique-values-from-a-javascript-array/#handling-arrays-of-objects \
 What it was used for: To obtain unique values of most_memorable_characteristic from the data \
 What was changed (degree of change of code): Minor changes, changes in variable names
+
 Original code:
 ```
 const uniqueArray = array.filter((value, index, self) =>
@@ -263,7 +266,9 @@ let uniqueWordObjs = vis.data.filter((value, index, self) =>
 URL: https://stackoverflow.com/questions/45547504/counting-occurrences-of-particular-property-value-in-array-of-objects \
 What it was used for:  \
 What was changed (degree of change of code): Minor changes in variable names
+
 Original: `const count = array.filter((obj) => obj.id === id).length;`
+
 Changed code used in our program: `let count = vis.data.filter(d => d.most_memorable_characteristic === word).length;`
 
 
@@ -277,6 +282,7 @@ The implementation of radar chart in this source is adapted to the class `RadarC
 URL: https://observablehq.com/@contervis/clickable-word-cloud \
 What it was used for: To display chosen word at a corner of the box \
 What was changed (degree of change of code): Minor change in variable names
+
 Original code blocks:
 ```
 const displaySelection = svg.append("text")
@@ -303,6 +309,7 @@ vis.title = vis.svg.append("text")
 URL: https://github.com/UBC-InfoVis/2021-436V-tutorials/blob/570c22b4ca0d42a02869c8e79e0579cf021129e9/5_D3_tutorial/README.md
 What it was used for: To implement color scale \
 What was changed (degree of change of code): Minor changes, I changed the values of `.domain()` and `.range()` to make them suitable for our project.
+
 Original code block:
 ```
 const colorScale = d3.scaleLinear()
