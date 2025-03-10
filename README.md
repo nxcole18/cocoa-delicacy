@@ -1,6 +1,8 @@
-# D3 Project Starter Template
+# GO3: Cocoa Delicacy
+Cocoa Delicacy is an interactive visualization story that explores the creation of the globally renowned delicacy - chocolate. Chocolate around the world range in a multitude of aspects, from flavour profiles to bean origin and cocoa composition. With so many chocolate products on the market, it can be difficult for consumers and retailers to determine which chocolate to buy without first trying it. Cocoa Delicacy aims to alleviate this problem by recommending highly rated chocolate bars that cater to specific preferences, whether that’s for particular flavours, minimal ingredient lists, or other attributes. Users will also be able to view various trends among different chocolates and explore the impacts of ingredients on flavour profile and rating. 
 
-## Credits
+
+# Credits
 
 ### index.html
 URL: https://www.youtube.com/watch?v=KAG5wNPdoTw \
@@ -46,15 +48,17 @@ https://codesandbox.io/p/sandbox/github/UBC-InfoVis/2021-436V-examples/tree/mast
 What it was used for: General code structure of main.js \
 What was changed (degree of change of code): Only used the structure and implemented the actual data processing based on this project
 
+## Dashboard 1
+
 ### js/barchart.js
 
 URL:  https://codesandbox.io/p/sandbox/github/UBC-InfoVis/2021-436V-examples/tree/master/d3-static-bar-chart?file=%2Fjs%2Fbarchart.js%3A1%2C1-123%2C2 \
 What it was used for:  Template of the bar chart \
-What was changed (degree of change of code): Adapted to fit this project's data, title, color scheme, and interactivity.
+What was changed (degree of change of code): Adapted to fit this project's data, title, color scheme, and interactivity
 
 ### js/barchartAndMapDataProcessing.js
 
-Source:  ChatGPT \
+Source:  *ChatGPT* \
 What it was used for: Data processing of importer-exporter pairs and bean origins \
 What was changed (degree of change of code): Minor tweaks to fit this project's data
 
@@ -68,22 +72,25 @@ URL: https://d3js.org/d3-geo/path \
 What it was used for: Lines that connect between exporters and importers on the map \
 What was changed (degree of change of code): Unchanged
 
-Source: ChatGPT \
+Source: *ChatGPT* \
 What it was used for: Make the lines curved on the map \
 What was changed (degree of change of code): Minor tweaks to fit this project's data
 
+## Dashboard 2
+
 ### js/circlePackedChart.js
-Use of chatGPT 4o:
-  - in constructor, used chatGPT to learn about how to get the size of parent element using getBoundingClientRect()
-  - in renderLegend(), used chatGPT the search how to get the numeric domain range used to assign to each color in .scaleQuantize() and changed to legent title. The generated code (line 171 to 174) is directly used
-  - in renderLegend(), used to debug the position of lengend group title by copy the code block, the generated, debugged code is directly used (line 207 and 215)
+Source: *ChatGPT* \
+What it was used for:
+  - In constructor, used *ChatGPT* to learn how to get the size of parent element using getBoundingClientRect()
+  - In renderLegend(), used *ChatGPT* the search how to get the numeric domain range used to assign to each color in .scaleQuantize() and changed to legend title. The generated code (line 171 to 174) is directly used
+  - In renderLegend(), *ChatGPT* was used to debug the position of legend group title by copying the code block. The generated, debugged code is directly used (line 207 and 215)
 
 URL: https://observablehq.com/d/5685044cf69fabd4 \
-What it was used for: Changing the cvs data to hieracal format in updateVis() \
-What was changed (degree of change of code): The use of d3.group() and d3.hierarchy() and learned from the 2 website. But the algorithm is modified greatly to fit the nested hierarchical project in this project by using forEach loop \
+What it was used for: Changing the cvs data to hierarchical format in updateVis() \
+What was changed (degree of change of code): The use of d3.group() and d3.hierarchy() and learned from the website. The algorithm is modified greatly to fit the nested hierarchical structure in this project by using forEach loop \
 
 URL: https://observablehq.com/@d3/zoomable-circle-packing \
-What it was used for:  Used of d3.pack(); Lables on the circle in renderVis() \
+What it was used for: Used d3.pack(); Lables on the circle in renderVis() \
 What was changed (degree of change of code): 
 - Instead of using .sum() and .sort() to set the ratio radius and sequence of the circle circle. In the project .pack.radius() is used directly set the smallest circle's radius. 
 - The lable of the circle is modied by changing the binding data, condition for fill-opacity 
@@ -92,6 +99,9 @@ URL: https://colorbrewer2.org/#type=sequential&scheme=BuPu&n=9 \
 What it was used for:  Color scale for rating \
 What was changed (degree of change of code): NA
  
+
+## Dashboard 3
+
 ### js/wordCloud.js
 
 URL: https://observablehq.com/@contervis/clickable-word-cloud \
