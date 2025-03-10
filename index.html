@@ -1,18 +1,72 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>D3 Project Starter Template</title>
+    <title>Cocoa Delicacy</title>
     <meta charset="UTF-8">
     <link rel="icon" href="data:;base64,iVBORwOKGO=" />
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>    
     <!-- Add HTML content, SVG drawing area, ... -->
-    
+    <!-- The scroll functionality of this file (the div block below with class="dashboard-container" 
+     and its structure inside) references https://www.youtube.com/watch?v=KAG5wNPdoTw -->
+     <div class="dashboard-container">
+
+        <!-- Landing page -->
+        <div class="dashboard" id="landing-page">
+            <p>The landing page</p>
+            <a href="#dashboard1">To dashboard 1</a>
+        </div>
+
+        <!-- Dashboard 1 -->
+        <div class="dashboard" id="dashboard1">
+            <div class="barchart-map-container">
+                <div id="barchart-container">
+                    <div id="barchart"></div>
+                    <select id="continent-select">
+                        <option value="World">World</option>
+                        <option value="Africa">Africa</option>
+                        <option value="Asia">Asia</option>
+                        <option value="Europe">Europe</option>
+                        <option value="North America">North America</option>
+                        <option value="South America">South America</option>
+                        <option value="Oceania">Oceania</option>
+                    </select>
+                </div>
+                <div id="map"></div>
+                <div id="tooltip"></div>
+            </div>
+        </div>
+
+        <!-- Dashboard 2 -->
+        <div class="dashboard" id="dashboard2">
+        </div>
+
+        <!-- Dashboard 3 -->
+        <div class="dashboard" id="dashboard3">
+            <div><svg id="wordcloud"></svg></div>
+            <div class="vertical-container">
+                <div class="margin-bottom"><svg class="radarchart" id="radarchart1"></svg></div>
+                <div class="margin-bottom"><svg class="radarchart" id="radarchart2"></svg></div>
+                <div><svg class="radarchart" id="radarchart3"></svg></div>
+            </div>
+        </div>
+
+    </div>
+
     <!-- D3 bundle -->
     <script src="js/d3.v6.min.js"></script>
+    <!-- The following load references https://d3-graph-gallery.com/graph/wordcloud_size.html -->
+    <!-- Load d3-cloud -->
+    <script src="https://cdn.jsdelivr.net/gh/holtzy/D3-graph-gallery@master/LIB/d3.layout.cloud.js"></script>
 
     <!-- Our JS code -->
-    <script src="js/main.js"></script>
+    <script src="js/radarChart.js"></script>
+    <script src="js/wordCloud.js"></script>
+    <script src="js/circlePackedChart.js"></script>
+    <script src="js/topojson.v3.js"></script>
+    <script src="js/geoMap.js"></script>
+    <script src="js/barchart.js"></script>
+    <script type="module" src="./js/main.js"></script>
 </body>
 </html>
