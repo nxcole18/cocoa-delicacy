@@ -72,7 +72,6 @@ class radarChart {
                   .range(['#dba75b', '#3a170d']); // Colour picked from https://www.color-hex.com/color-palette/22298
             
             vis.updateVis();
-            // console.log("end of initVis radar");
       }
 
       updateVis() {
@@ -86,7 +85,6 @@ class radarChart {
             vis.colorScale.domain([vis.minCocoa, vis.maxCocoa]);
             
             vis.renderVis();
-            // console.log("end of updateVis radar");
       }
 
       renderVis() {
@@ -154,13 +152,10 @@ class radarChart {
                               .attr("y", d => d.label_coord.y - 2)
                               .text(d => d.name)
                   );
-            // console.log(vis.featureData);
 
             let line = d3.line()
                   .x(d => d.x)
                   .y(d => d.y);
-
-            // console.log("This flavour's avg cocoa is:", vis.avgCocoa, vis.flavour);
 
             // draw the path element
             const path = vis.svg.selectAll("path")
@@ -173,19 +168,8 @@ class radarChart {
                               // .attr("stroke", "#4a351b")
                               .attr("fill", vis.colorScale(vis.avgCocoa))
                               .attr("stroke-opacity", 1)
-                              .attr("opacity", () => {
-                                    let scaledOpacity = 0;
-                                    scaledOpacity = (vis.avgCocoa - vis.minCocoa) / (vis.maxCocoa - vis.minCocoa);
-                                    // console.log("Its scaled cocoa is:", scaledOpacity);
-                                    // return scaledOpacity;
-                                    return 0.9;
-                              })
+                              .attr("opacity", 0.9)
                   );
-
-            // console.log(vis.colorScale(vis.minCocoa), vis.minCocoa);
-            // console.log(vis.colorScale(vis.maxCocoa), vis.maxCocoa);
-            // console.log(vis.colorScale(vis.avgCocoa), vis.avgCocoa);
-            // console.log("end of renderVis radar");
       }
 
       updateCounts() {

@@ -53,12 +53,10 @@ class WordCloud {
 
             // References https://observablehq.com/@contervis/clickable-word-cloud
             vis.fontScale = d3.scaleSqrt()
-                  .domain([1, d3.max(this.words.map(d => d.size))])
+                  .domain([d3.min(this.words.map(d => d.size)), d3.max(this.words.map(d => d.size))])
                   .range([this.config.fontMin, this.config.fontMax]);
 
             vis.updateVis();
-
-            // console.log("end of initVis cloud");
       }
 
 
@@ -70,7 +68,6 @@ class WordCloud {
             vis.updateWords();
             vis.fontScale.domain([1, d3.max(this.words.map(d => d.size))])
             vis.renderVis();
-            // console.log("end of updateVis cloud");
       }
 
 
@@ -85,6 +82,7 @@ class WordCloud {
             // https://observablehq.com/@d3/word-cloud
             // https://observablehq.com/@contervis/clickable-word-cloud
             // https://using-d3js.com/07_01_word_clouds.html
+            // https://github.com/jasondavies/d3-cloud/blob/master/examples/node.js
             vis.layout = d3.layout.cloud()
                   .size([vis.config.width, vis.config.height])
                   .words(vis.words)
@@ -92,7 +90,6 @@ class WordCloud {
                   .rotate(() => 0)
                   .fontSize(d => vis.fontScale(d.size))
                   .on("end", words => {
-                        // console.log(words);
                         words.forEach(w => {
                               // format of a word object w is
                               // {
@@ -119,12 +116,11 @@ class WordCloud {
                                     .text(w.word)
                                     .attr("font-size", w.size)
                                     .attr("font", w.font)
-                                    .attr("font-family", "Lucida Console, Courier, monospace")
+                                    .attr("font-family", "Lucida Console, Courier, monospace") // References // This vis.title eferences https://observablehq.com/@contervis/clickable-word-cloud
                                     .attr("transform", `translate(${w.x + vis.config.width/2 - 10},${w.y + vis.config.height/2 + 10}) rotate(${w.rotate})`);
                         });
                   });
             vis.layout.start();
-            // console.log("end of renderVis cloud");
       }
 
       updateWords() {
@@ -144,8 +140,6 @@ class WordCloud {
                   ))
             );
             vis.uniqueWords = uniqueWordObjs.map(d => d.most_memorable_characteristic);
-            // console.log(`uniqueWords: ${vis.uniqueWords}`);
-            // console.log(typeof(vis.uniqueWords[0]));
 
             // count most memorable characteristics
             vis.uniqueWords.forEach(word => {
@@ -155,8 +149,6 @@ class WordCloud {
                   result.push({ word: word, size: count });
             });
 
-            // console.log(result);
             vis.words = result;
-            // [{text: "Word", size: num}...]
       }
 }
