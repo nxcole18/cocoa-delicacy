@@ -1,5 +1,5 @@
 /* The scroll functionality of this file (the css blcks for .dashboard-container, .dashboards, 
-#landing-page, #dashboard1, and #dashboard2)
+#landing-page, #dashboard1, #dashboard2, #dashboard3)
 references https://www.youtube.com/watch?v=KAG5wNPdoTw */
 .dashboard-container {
     width: 100%;
@@ -38,8 +38,8 @@ references https://www.youtube.com/watch?v=KAG5wNPdoTw */
 }
 
 #dashboard3 {
-      /* Colour picked from https://www.color-hex.com/color-palette/22298 */
-      background-color: #f6edce;
+    /* Colour picked from https://www.color-hex.com/color-palette/22298 */
+    background-color: #f6edce;
 }
 
 

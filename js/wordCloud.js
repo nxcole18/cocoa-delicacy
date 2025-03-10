@@ -91,7 +91,7 @@ class WordCloud {
                   .fontSize(d => vis.fontScale(d.size))
                   .on("end", words => {
                         words.forEach(w => {
-                              // format of a word object w is
+                              // format of a word object w here is
                               // {
                               //       "word": "muted",
                               //       "size": 12,

@@ -50,7 +50,7 @@ class radarChart {
             vis.chartArea = vis.svg.append('g')
                   .attr('transform', `translate(${vis.config.margin.left},${vis.config.margin.top})`);
 
-            // This vis.title eferences https://observablehq.com/@contervis/clickable-word-cloud
+            // This vis.title implementation references https://observablehq.com/@contervis/clickable-word-cloud
             vis.title = vis.svg.append("text")
                   .attr("font-family", "Lucida Console, Courier, monospace")
                   .attr("text-anchor", "start")
@@ -59,14 +59,15 @@ class radarChart {
                   .attr("y", 10)
                   .text(vis.flavour);
 
-            // The implementation of radial scale references
+            // The implementation of vis.radialScale and vis.ticks references
             // https://yangdanny97.github.io/blog/2019/03/01/D3-Spider-Chart
             vis.radialScale = d3.scaleLinear()
                   .domain([0, vis.data.length])
                   .range([0, vis.config.containerWidth/2 - 25]);
             vis.ticks = [vis.data.length/4, (vis.data.length/4)*2, (vis.data.length/4)*3, vis.data.length];
 
-            // References https://github.com/UBC-InfoVis/2021-436V-tutorials/blob/570c22b4ca0d42a02869c8e79e0579cf021129e9/5_D3_tutorial/README.md
+            // The vis.colorScale implementation eferences 
+            // https://github.com/UBC-InfoVis/2021-436V-tutorials/blob/570c22b4ca0d42a02869c8e79e0579cf021129e9/5_D3_tutorial/README.md
             vis.colorScale = d3.scaleLinear()
                   .domain([vis.minCocoa, vis.maxCocoa])
                   .range(['#dba75b', '#3a170d']); // Colour picked from https://www.color-hex.com/color-palette/22298
@@ -90,8 +91,9 @@ class radarChart {
       renderVis() {
             let vis = this;
 
-            // The following implementation of radar chart (circles, labels, featureData, lines, axisLabels, line, path) references
-            // https://yangdanny97.github.io/blog/2019/03/01/D3-Spider-Chart
+            // The following implementation of radar chart 
+            // including vis.circles, vis.labels, vis.featureData, vis.lines, vis.axisLabels, line, and path references
+            // the implementation in https://yangdanny97.github.io/blog/2019/03/01/D3-Spider-Chart
             vis.circles = vis.svg.selectAll("circle")
                   .data(vis.ticks)
                   .join(
