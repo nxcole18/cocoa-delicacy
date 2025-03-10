@@ -30,29 +30,42 @@ URL: https://www.color-hex.com/color-palette/22298 \
 What it was used for: To choose colours in hex value from the colour palette \
 What was changed (degree of change of code): N/A
 
+URL: https://codesandbox.io/p/sandbox/github/UBC-InfoVis/2021-436V-examples/tree/master/d3-symbol-map \
+What it was used for: Tooltip and map css \
+What was changed (degree of change of code): Minor changes in map color
+
 ### js/main.js
 
-URL:  \
-What it was used for:  \
-What was changed (degree of change of code): 
+URL:  https://codesandbox.io/p/sandbox/github/UBC-InfoVis/2021-436V-examples/tree/master/d3-static-bar-chart?file=%2Fjs%2Fmain.js \
+https://codesandbox.io/p/sandbox/github/UBC-InfoVis/2021-436V-examples/tree/master/d3-symbol-map?file=%2Fjs%2Fmain.js \
+What it was used for: General code structure of main.js \
+What was changed (degree of change of code): Only used the structure and implemented the actual data processing based on this project
 
 ### js/barchart.js
 
-URL:  \
-What it was used for:  \
-What was changed (degree of change of code): 
+URL:  https://codesandbox.io/p/sandbox/github/UBC-InfoVis/2021-436V-examples/tree/master/d3-static-bar-chart?file=%2Fjs%2Fbarchart.js%3A1%2C1-123%2C2 \
+What it was used for:  Template of the bar chart \
+What was changed (degree of change of code): Adapted to fit this project's data, title, color scheme, and interactivity.
 
 ### js/barchartAndMapDataProcessing.js
 
-URL:  \
-What it was used for:  \
-What was changed (degree of change of code): 
+URL:  ChatGPT \
+What it was used for:  Data processing of bean origins \
+What was changed (degree of change of code): Minor tweaks to fit this project's data
 
 ### js/geoMap.js
 
-URL:  \
-What it was used for:  \
-What was changed (degree of change of code): 
+URL: https://codesandbox.io/p/sandbox/github/UBC-InfoVis/2021-436V-examples/tree/master/d3-symbol-map?file=%2Fdata%2Fworld_wonders.csv%3A8%2C47 \
+What it was used for: Template of the geoMap \
+What was changed (degree of change of code): Adapted to fit this project's data, title, color scheme, and interactivity
+
+URL: https://d3js.org/d3-geo/path \
+What it was used for: Lines that connect between exporters and importers on the map \
+What was changed (degree of change of code): Unchanged
+
+URL: ChatGPT \
+What it was used for: Make the lines curved on the map \
+What was changed (degree of change of code): Minor tweaks to fit this project's data
 
 ### js/circlePackedChart.js
 Use of chatGPT 4o:
