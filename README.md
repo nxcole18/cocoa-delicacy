@@ -87,7 +87,7 @@ What it was used for:
 
 URL: https://observablehq.com/d/5685044cf69fabd4 \
 What it was used for: Changing the cvs data to hierarchical format in updateVis() \
-What was changed (degree of change of code): The use of d3.group() and d3.hierarchy() and learned from the website. The algorithm is modified greatly to fit the nested hierarchical structure in this project by using forEach loop \
+What was changed (degree of change of code): The use of d3.group() and d3.hierarchy() and learned from the website. The algorithm is modified greatly to fit the nested hierarchical structure in this project by using forEach loop 
 
 URL: https://observablehq.com/@d3/zoomable-circle-packing \
 What it was used for: Used d3.pack(); Lables on the circle in renderVis() \
