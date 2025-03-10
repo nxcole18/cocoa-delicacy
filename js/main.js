@@ -45,9 +45,10 @@ Promise.all([
       }
     });
   });
-  
+
   const mincocoa = d3.min(chocolate, d => d.cocoa_percent);
   const maxcocoa = d3.max(chocolate, d => d.cocoa_percent);
+  // TODO: take min and max averaged cocoa percents per flavour?
 
   // Create wordCloud
   const wordCloud = new WordCloud({ parentElement: '#wordcloud' }, chocolate);
