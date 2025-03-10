@@ -77,12 +77,12 @@ What it was used for: Changing the cvs data to hieracal format. \
 What was changed (degree of change of code): The use of d3.group() and d3.hierarchy() and learned from the 2 website. But the algorithm is modifed greatly to fit the nested hieracal project in this project by using forEach loop. 
 
 URL: https://observablehq.com/@d3/zoomable-circle-packing \
-What it was used for: \
-- Used of d3.pack() \
+What it was used for: 
+- Used of d3.pack() 
 - Lables on the circle \
-What was changed (degree of change of code): \
-- Instead of using .sum() and .sort() to set the ratio radius and sequence of the circle circle. In the project .pack.radius() is used directly set the smallest circle's radius. \
-- The lable of the circle is modied by changing the binding data, condition for fill-opacity \
+What was changed (degree of change of code): 
+- Instead of using .sum() and .sort() to set the ratio radius and sequence of the circle circle. In the project .pack.radius() is used directly set the smallest circle's radius. 
+- The lable of the circle is modied by changing the binding data, condition for fill-opacity 
 
 ### js/wordCloud.js
 
