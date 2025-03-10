@@ -50,7 +50,7 @@ What was changed (degree of change of code): Adapted to fit this project's data,
 ### js/barchartAndMapDataProcessing.js
 
 URL:  ChatGPT \
-What it was used for:  Data processing of bean origins \
+What it was used for: Data processing of importer-exporter pairs and bean origins \
 What was changed (degree of change of code): Minor tweaks to fit this project's data
 
 ### js/geoMap.js
