@@ -10,19 +10,10 @@ export function processChocolateData(chocolate) {
         "Oceania": [135, -25]
     };
 
-    // Add continent information to the country features
-    // const mapWithContinent = topojson.feature(map, map.objects.countries).features.map(country => {
-    //     // Get the continent of the country using continentMap
-    //     const continent = continentMap[country.properties.name];
-    //     // Add a new property 'continent' to country.properties
-    //     country.properties.continent = continent ? continent : "Unknown";  // Default to "Unknown" if no continent is found
-    //     return country;
-    // });
-
     chocolate.forEach(d => {
         const [beanLat, beanLon] = d.bean_coordinates.split(',').map(parseFloat);
         const key = `${d.company_continent}-${d.country_of_bean_origin}`;
-
+        // Integrated code from Chatgpt to remove duplicates 
         if (!seen.has(key)) {
             seen.add(key);
             companyBeanMap.push({

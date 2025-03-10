@@ -1,4 +1,4 @@
-// Code adapted from tutorial 2 and P1
+// Code adapted from tutorial 2
 // https://codesandbox.io/p/sandbox/github/UBC-InfoVis/2021-436V-examples/tree/master/d3-static-bar-chart?file=%2Fjs%2Fbarchart.js%3A1%2C1-123%2C2
 class Barchart {
 

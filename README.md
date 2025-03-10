@@ -1,1 +1,313 @@
 # D3 Project Starter Template
+
+## Credits
+
+### index.html
+URL: https://www.youtube.com/watch?v=KAG5wNPdoTw \
+What it was used for: Creating the scroll functionality \
+What was changed (degree of change of code): Minor changes
+- Changes in class names and ids of HTML elements
+- Replaced page/slide/dashboard contents to our own
+
+URL: https://d3-graph-gallery.com/graph/wordcloud_size.html \
+What it was used for: loading the d3-cloud library \
+What was changed (degree of change of code): Unchanged
+
+
+### css/style.css
+
+URL: https://www.youtube.com/watch?v=KAG5wNPdoTw \
+What it was used for: Creating the scroll functionality \
+What was changed (degree of change of code): Minor changes
+- Changes in class names and ids
+- Removed unapplicable elements like background
+- Added `scroll-behavior: smooth;` element to container css
+
+URL: https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-behavior \
+What it was used for: To allow smooth scroll \
+What was changed (degree of change of code): Unchanged, `scroll-behavior: smooth;`
+
+URL: https://www.color-hex.com/color-palette/5253 \
+What it was used for: To choose colours in hex value from the colour palette \
+What was changed (degree of change of code): Unchanged
+
+URL: https://www.color-hex.com/color-palette/22298 \
+What it was used for: To choose colours in hex value from the colour palette \
+What was changed (degree of change of code): Unchanged
+
+URL: https://codesandbox.io/p/sandbox/github/UBC-InfoVis/2021-436V-examples/tree/master/d3-symbol-map \
+What it was used for: Tooltip and map css \
+What was changed (degree of change of code): Minor changes in map color
+
+### js/main.js
+
+URL:  https://codesandbox.io/p/sandbox/github/UBC-InfoVis/2021-436V-examples/tree/master/d3-static-bar-chart?file=%2Fjs%2Fmain.js \
+https://codesandbox.io/p/sandbox/github/UBC-InfoVis/2021-436V-examples/tree/master/d3-symbol-map?file=%2Fjs%2Fmain.js \
+What it was used for: General code structure of main.js \
+What was changed (degree of change of code): Only used the structure and implemented the actual data processing based on this project
+
+### js/barchart.js
+
+URL:  https://codesandbox.io/p/sandbox/github/UBC-InfoVis/2021-436V-examples/tree/master/d3-static-bar-chart?file=%2Fjs%2Fbarchart.js%3A1%2C1-123%2C2 \
+What it was used for:  Template of the bar chart \
+What was changed (degree of change of code): Adapted to fit this project's data, title, color scheme, and interactivity.
+
+### js/barchartAndMapDataProcessing.js
+
+Source:  ChatGPT \
+What it was used for: Data processing of importer-exporter pairs and bean origins \
+What was changed (degree of change of code): Minor tweaks to fit this project's data
+
+### js/geoMap.js
+
+URL: https://codesandbox.io/p/sandbox/github/UBC-InfoVis/2021-436V-examples/tree/master/d3-symbol-map?file=%2Fdata%2Fworld_wonders.csv%3A8%2C47 \
+What it was used for: Template of the geoMap \
+What was changed (degree of change of code): Adapted to fit this project's data, title, color scheme, and interactivity
+
+URL: https://d3js.org/d3-geo/path \
+What it was used for: Lines that connect between exporters and importers on the map \
+What was changed (degree of change of code): Unchanged
+
+URL: ChatGPT \
+What it was used for: Make the lines curved on the map \
+What was changed (degree of change of code): Minor tweaks to fit this project's data
+
+### js/circlePackedChart.js
+Use of chatGPT 4o:
+  - in constructor, used chatGPT to learn about how to get the size of parent ellement using getBoundingClientRect()
+  - in renderLegend(), used chatGPT the search how to get the numeric domain range used to assign to each color in .scaleQuantize() and changed to legent title. The generated code (line 171 to 174) is directly used
+  - in renderLegend(), used to debug the position of lengend group title by copy the code block, the generated, debugged code is directly used (line 207 and 215)
+
+URL: https://observablehq.com/d/5685044cf69fabd4 \
+What it was used for: Changing the cvs data to hieracal format in updateVis() \
+What was changed (degree of change of code): The use of d3.group() and d3.hierarchy() and learned from the 2 website. But the algorithm is modifed greatly to fit the nested hieracal project in this project by using forEach loop \
+
+URL: https://observablehq.com/@d3/zoomable-circle-packing \
+What it was used for:  Used of d3.pack(); Lables on the circle in renderVis() \
+What was changed (degree of change of code): 
+- Instead of using .sum() and .sort() to set the ratio radius and sequence of the circle circle. In the project .pack.radius() is used directly set the smallest circle's radius. 
+- The lable of the circle is modied by changing the binding data, condition for fill-opacity 
+
+URL: https://colorbrewer2.org/#type=sequential&scheme=BuPu&n=9 \
+What it was used for:  Color scale for rating \
+What was changed (degree of change of code): NA
+ 
+### js/wordCloud.js
+
+URL: https://observablehq.com/@contervis/clickable-word-cloud \
+What it was used for: To implement the word cloud visualization \
+What was changed (degree of change of code): Minor changes, I utilized parts of this implementation as below
+
+To create scale for font size, I changed the variable name and the domain and range for d3.scaleSqrt() so it suits our visualization
+
+Original code block:
+```
+s = d3.scaleSqrt()
+      .domain([1, d3.max(data.map(d => d.value))])
+      .range([6, 82]);
+```
+Changed code block used in our program:
+```
+vis.fontScale = d3.scaleSqrt()
+      .domain([d3.min(this.words.map(d => d.size)), d3.max(this.words.map(d => d.size))])
+      .range([this.config.fontMin, this.config.fontMax]);
+```
+To create word cloud, I built on top of their code block
+
+Original code block:
+```
+  const cloud = d3.cloud()
+    .size([width, height])
+    .words(data.map(d => Object.create(d)))
+    .padding(1)
+    .rotate(() => 10)
+    .font(fontFamily)
+    .fontSize(d => s(d.value))
+    .on("word", ({size, x, y, rotate, text}) => {
+      svg.append("text")
+        .attr("font-size", size)
+        .attr("transform", `translate(${x},${y}) rotate(${rotate})`)
+        .text(text)
+        .classed("click-only-text", true)
+        .classed("word-default", true)
+        .on("mouseover", handleMouseOver)
+        .on("mouseout", handleMouseOut)
+        .on("click", handleClick);
+```
+I changed the attributes (ex. size, words, paddings, etc.) so it suits our visualization. Please see the `js/wordCloud.js renderVis()` for the code built on top of it.
+
+URL: https://d3-graph-gallery.com/graph/wordcloud_size.html \
+What it was used for: To implement the word cloud visualization \
+What was changed (degree of change of code): Minor changes. To create word cloud, I built on top of their code block
+
+Original code block:
+```
+// Constructs a new cloud layout instance. It run an algorithm to find the position of words that suits your requirements
+// Wordcloud features that are different from one word to the other must be here
+var layout = d3.layout.cloud()
+  .size([width, height])
+  .words(myWords.map(function(d) { return {text: d.word, size:d.size}; }))
+  .padding(5)        //space between words
+  .rotate(function() { return ~~(Math.random() * 2) * 90; })
+  .fontSize(function(d) { return d.size; })      // font size of words
+  .on("end", draw);
+layout.start();
+```
+I changed the attributes (ex. size, words, paddings, etc.) so it suits our visualization. I also replaced the `draw` function to our own function. Please see the `js/wordCloud.js renderVis()` for the code built on top of it.
+
+URL: https://observablehq.com/@d3/word-cloud \
+What it was used for: To implement the word cloud visualization \
+What was changed (degree of change of code): To create word cloud, I built on top of their code block
+
+Original code block:
+```
+// Constructs a new cloud layout instance. It run an algorithm to find the position of words that suits your requirements
+// Wordcloud features that are different from one word to the other must be here
+var layout = d3.layout.cloud()
+  .size([width, height])
+  .words(myWords.map(function(d) { return {text: d.word, size:d.size}; }))
+  .padding(5)        //space between words
+  .rotate(function() { return ~~(Math.random() * 2) * 90; })
+  .fontSize(function(d) { return d.size; })      // font size of words
+  .on("end", draw);
+layout.start();
+```
+I changed the attributes (ex. size, words, paddings, etc.) so it suits our visualization. I also replaced the `draw` function to our own function. Please see the `js/wordCloud.js renderVis()` for the code built on top of it.
+
+URL: https://observablehq.com/@contervis/clickable-word-cloud \
+What it was used for: To implement the word cloud visualization \
+What was changed (degree of change of code): Minor changes. To create word cloud, I built on top of their code block
+
+Original code block:
+```
+const cloud = d3Cloud()
+      .size([width - marginLeft - marginRight, height - marginTop - marginBottom])
+      .words(data)
+      .padding(padding)
+      .rotate(rotate)
+      .font(fontFamily)
+      .fontSize(d => Math.sqrt(d.size) * fontScale)
+      .on("word", ({size, x, y, rotate, text}) => {
+        g.append("text")
+            .datum(text)
+            .attr("font-size", size)
+            .attr("fill", fill)
+            .attr("transform", `translate(${x},${y}) rotate(${rotate})`)
+            .text(text);
+      });
+
+cloud.start();
+```
+I changed the attributes (ex. size, words, paddings, etc.) so it suits our visualization. Please see the `js/wordCloud.js renderVis()` for the code built on top of it.
+
+URL: https://using-d3js.com/07_01_word_clouds.html \
+What it was used for: To implement the word cloud visualization \
+What was changed (degree of change of code): I referenced this document to learn and understand more about the d3-cloud library.
+
+URL: https://github.com/jasondavies/d3-cloud/blob/master/examples/node.js \
+What it was used for: To figure out the usage of .on("end") with the d3-cloud library \
+What was changed (degree of change of code): Minor changes. To create word cloud, I built on top of their code block
+Original code block:
+```
+cloud().size([960, 500])
+    .canvas(() => createCanvas(1, 1))
+    .words(words)
+    .padding(5)
+    .rotate(() => Math.floor(Math.random() * 2) * 90)
+    .font("Impact")
+    .fontSize(d => d.size)
+    .on("end", words => console.log(JSON.stringify(words)))
+    .start();
+```
+I changed the attributes (ex. size, words, paddings, etc.) so it suits our visualization. Please see the `js/wordCloud.js renderVis()` for the code built on top of it.
+
+URL: https://observablehq.com/@contervis/clickable-word-cloud (for title) \
+What it was used for: To display a text with a specific font family. \
+What was changed (degree of change of code): Unchanged
+The code used:
+```
+    .attr("font-family", "Lucida Console, Courier, monospace")
+```
+
+URL: https://coreui.io/blog/how-to-get-unique-values-from-a-javascript-array/#handling-arrays-of-objects \
+What it was used for: To obtain unique values of most_memorable_characteristic from the data \
+What was changed (degree of change of code): Minor changes, changes in variable names
+Original code:
+```
+const uniqueArray = array.filter((value, index, self) =>
+    index === self.findIndex((t) => (
+        t.age === value.age
+    ))
+)
+```
+Changed code used in our program:
+```
+let uniqueWordObjs = vis.data.filter((value, index, self) =>
+      index === self.findIndex((t) => (
+            t.most_memorable_characteristic === value.most_memorable_characteristic
+      ))
+);
+```
+
+
+URL: https://stackoverflow.com/questions/45547504/counting-occurrences-of-particular-property-value-in-array-of-objects \
+What it was used for:  \
+What was changed (degree of change of code): Minor changes in variable names
+Original: `const count = array.filter((obj) => obj.id === id).length;`
+Changed code used in our program: `let count = vis.data.filter(d => d.most_memorable_characteristic === word).length;`
+
+
+### js/radarChart.js
+
+URL: https://yangdanny97.github.io/blog/2019/03/01/D3-Spider-Chart \
+What it was used for: To build radar chart implementation \
+What was changed (degree of change of code): 
+The implementation of radar chart in this source is adapted to the class `RadarChart in js/radarChart.js`. The places that the source code blockes are utilized are specified in the class implementation as comments. I made changes in variable names and attributes of elements and scales to fit into our visualization.
+
+URL: https://observablehq.com/@contervis/clickable-word-cloud \
+What it was used for: To display chosen word at a corner of the box \
+What was changed (degree of change of code): Minor change in variable names
+Original code blocks:
+```
+const displaySelection = svg.append("text")
+      .attr("font-family", "Lucida Console, Courier, monospace")
+      .attr("text-anchor", "start")
+      .attr("alignment-baseline", "hanging")
+      .attr("x", 10)
+      .attr("y", 10);
+```
+```
+displaySelection.text(`selection="${e.text()}"`);
+```
+Changed code used in our prject:
+```
+vis.title = vis.svg.append("text")
+      .attr("font-family", "Lucida Console, Courier, monospace")
+      .attr("text-anchor", "start")
+      .attr("alignment-baseline", "hanging")
+      .attr("x", 10)
+      .attr("y", 10)
+      .text(vis.flavour);
+```
+
+URL: https://github.com/UBC-InfoVis/2021-436V-tutorials/blob/570c22b4ca0d42a02869c8e79e0579cf021129e9/5_D3_tutorial/README.md
+What it was used for: To implement color scale \
+What was changed (degree of change of code): Minor changes, I changed the values of `.domain()` and `.range()` to make them suitable for our project.
+Original code block:
+```
+const colorScale = d3.scaleLinear()
+      .range(['#cfe2f2', '#0d306b'])
+      .domain(popDensityExtent)
+      .interpolate(d3.interpolateHcl);
+```
+Changed code used in our project:
+```
+vis.colorScale = d3.scaleLinear()
+      .domain([vis.minCocoa, vis.maxCocoa])
+      .range(['#dba75b', '#3a170d']); // Colour picked from https://www.color-hex.com/color-palette/22298
+```
+
+URL: https://www.color-hex.com/color-palette/22298 \
+What it was used for: To choose colours in hex value from the colour palette \
+What was changed (degree of change of code): Unchanged
+
