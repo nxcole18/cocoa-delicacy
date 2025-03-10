@@ -13,8 +13,8 @@ class radarChart {
       constructor(_config, _data, _flavour, _mincocoa, _maxcocoa) {
             this.config = {
                   parentElement: _config.parentElement,
-                  containerWidth: 200,
-                  containerHeight: 200,
+                  containerWidth: 250,
+                  containerHeight: 250,
                   margin: {
                         top: 30,
                         right: 5,

@@ -51,7 +51,7 @@ class CirclePackedChart {
             .style("font-size", "30px")
             .style("font-weight", "bold")
             .style("fill", "#ffffe5")
-            .text("Chololate Companies and Bars")
+            .text("Chocolate Companies and Bars")
 
         vis.updateVis();
         vis.renderLegend();
