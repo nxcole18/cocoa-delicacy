@@ -59,14 +59,19 @@ class radarChart {
                   .attr("y", 10)
                   .text(vis.flavour);
 
-            // The implementation of radar chart references
+            // The implementation of radial scale references
             // https://yangdanny97.github.io/blog/2019/03/01/D3-Spider-Chart
             vis.radialScale = d3.scaleLinear()
                   .domain([0, vis.data.length])
                   .range([0, vis.config.containerWidth/2 - 25]);
             vis.ticks = [vis.data.length/4, (vis.data.length/4)*2, (vis.data.length/4)*3, vis.data.length];
+
+            // References https://github.com/UBC-InfoVis/2021-436V-tutorials/blob/570c22b4ca0d42a02869c8e79e0579cf021129e9/5_D3_tutorial/README.md
+            vis.colorScale = d3.scaleLinear()
+                  .domain([vis.minCocoa, vis.maxCocoa])
+                  .range(['#dba75b', '#3a170d']); // Colour picked from https://www.color-hex.com/color-palette/22298
             
-            console.log("end of initVis radar");
+            // console.log("end of initVis radar");
       }
 
       updateVis() {
@@ -76,17 +81,19 @@ class radarChart {
             // https://yangdanny97.github.io/blog/2019/03/01/D3-Spider-Chart
             vis.radialScale.domain([0, vis.data.length]);
             vis.ticks = [vis.data.length/4, (vis.data.length/4)*2, (vis.data.length/4)*3, vis.data.length];
+
+            vis.colorScale.domain([vis.minCocoa, vis.maxCocoa]);
             
             vis.renderVis();
-            console.log("end of updateVis radar");
+            // console.log("end of updateVis radar");
       }
 
       renderVis() {
             let vis = this;
 
-            // The following implementation of radar chart references
+            // The following implementation of radar chart (circles, labels, featureData, lines, axisLabels, line, path) references
             // https://yangdanny97.github.io/blog/2019/03/01/D3-Spider-Chart
-            const circles = vis.svg.selectAll("circle")
+            vis.circles = vis.svg.selectAll("circle")
                   .data(vis.ticks)
                   .join(
                         enter => enter.append("circle")
@@ -97,7 +104,7 @@ class radarChart {
                               .attr("r", d => vis.radialScale(d))
                   );
 
-            const labels = vis.svg.selectAll(".ticklabel")
+            vis.labels = vis.svg.selectAll(".ticklabel")
                   .data([25, 50, 75, 100])
                   .join(
                         enter => enter.append("text")
@@ -120,12 +127,12 @@ class radarChart {
                         "name": f,
                         "angle": angle,
                         "line_coord": vis.angleToCoordinate(angle, vis.data.length), 
-                        "label_coord": vis.angleToCoordinate(angle, vis.data.length+12) 
+                        "label_coord": vis.angleToCoordinate(angle, vis.data.length + 12) // TODO test with all flavours
                   };
             });
 
             // draw axis line
-            const lines = vis.svg.selectAll("line")
+            vis.lines = vis.svg.selectAll("line")
                   .data(vis.featureData)
                   .join(
                         enter => enter.append("line")
@@ -137,7 +144,7 @@ class radarChart {
                   );
 
             // draw axis label
-            const axisLabels = vis.svg.selectAll(".axislabel")
+            vis.axisLabels = vis.svg.selectAll(".axislabel")
                   .data(vis.featureData) // [{name: 'Beans', angle: x, line_coord: {…}, label_coord: {…}} ...]
                   .join(
                         enter => enter.append("text")
@@ -146,12 +153,13 @@ class radarChart {
                               .attr("y", d => d.label_coord.y - 2)
                               .text(d => d.name)
                   );
+            // console.log(vis.featureData);
 
             let line = d3.line()
                   .x(d => d.x)
                   .y(d => d.y);
 
-            console.log("This flavour's avg cocoa is:", vis.avgCocoa);
+            // console.log("This flavour's avg cocoa is:", vis.avgCocoa, vis.flavour);
 
             // draw the path element
             const path = vis.svg.selectAll("path")
@@ -160,19 +168,23 @@ class radarChart {
                         enter => enter.append("path")
                               .datum(d => vis.getPathCoordinates(d))
                               .attr("d", line)
-                              .attr("stroke-width", 2)
-                              .attr("stroke", (_, i) => "#4a351b")
-                              .attr("fill", (_, i) => "#4a351b")
+                              // .attr("stroke-width", 2)
+                              // .attr("stroke", "#4a351b")
+                              .attr("fill", vis.colorScale(vis.avgCocoa))
                               .attr("stroke-opacity", 1)
                               .attr("opacity", () => {
                                     let scaledOpacity = 0;
                                     scaledOpacity = (vis.avgCocoa - vis.minCocoa) / (vis.maxCocoa - vis.minCocoa);
                                     console.log("Its scaled cocoa is:", scaledOpacity);
-                                    return scaledOpacity;
+                                    // return scaledOpacity;
+                                    return 0.9;
                               })
                   );
 
-            console.log("end of renderVis radar");
+            // console.log(vis.colorScale(vis.minCocoa), vis.minCocoa);
+            // console.log(vis.colorScale(vis.maxCocoa), vis.maxCocoa);
+            // console.log(vis.colorScale(vis.avgCocoa), vis.avgCocoa);
+            // console.log("end of renderVis radar");
       }
 
       updateCounts() {
@@ -222,7 +234,7 @@ class radarChart {
                   }
             });
 
-            vis.avgCocoa = totalCocoa/cocoaCounter;
+            vis.avgCocoa = totalCocoa / cocoaCounter;
             vis.counts = counts; // {Beans: 79, Sugar: 78, Sweetener: 1, CocoaButter: 57, Vanilla: 9, …}
       }
 

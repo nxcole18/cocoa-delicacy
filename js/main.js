@@ -39,7 +39,9 @@ Promise.all([
             });
       });
       const mincocoa = d3.min(chocolate, d => d.cocoa_percent);
+      // const maxcocoa = 0.92;
       const maxcocoa = d3.max(chocolate, d => d.cocoa_percent);
+      // console.log(chocolate.map(d => d.cocoa_percent));
       // const db3Data = processDataForDB3(chocolate);
 
 
