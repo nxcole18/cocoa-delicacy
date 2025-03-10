@@ -70,16 +70,15 @@ What was changed (degree of change of code): Minor tweaks to fit this project's 
 ### js/circlePackedChart.js
 Use of chatGPT 4o:
   - in constructor, used chatGPT to learn about how to get the size of parent ellement using getBoundingClientRect()
-  - in renderLegend(), used chatGPT the search how to get the numeric domain range used to assign to each color in .scaleQuantize() and changed to legent title. The generated code (line 171 to 177) 
+  - in renderLegend(), used chatGPT the search how to get the numeric domain range used to assign to each color in .scaleQuantize() and changed to legent title. The generated code (line 171 to 177)
+  - in renderLegend(), used to debug the position of lengend group title by copy the code snapit, the generated code is directly used (line 212 and 219)
 
 URL: https://observablehq.com/d/5685044cf69fabd4 \
 What it was used for: Changing the cvs data to hieracal format. \
 What was changed (degree of change of code): The use of d3.group() and d3.hierarchy() and learned from the 2 website. But the algorithm is modifed greatly to fit the nested hieracal project in this project by using forEach loop. 
 
 URL: https://observablehq.com/@d3/zoomable-circle-packing \
-What it was used for: 
-- Used of d3.pack() 
-- Lables on the circle \
+What it was used for:  Used of d3.pack(); Lables on the circle
 What was changed (degree of change of code): 
 - Instead of using .sum() and .sort() to set the ratio radius and sequence of the circle circle. In the project .pack.radius() is used directly set the smallest circle's radius. 
 - The lable of the circle is modied by changing the binding data, condition for fill-opacity 
