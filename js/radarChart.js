@@ -71,6 +71,7 @@ class radarChart {
                   .domain([vis.minCocoa, vis.maxCocoa])
                   .range(['#dba75b', '#3a170d']); // Colour picked from https://www.color-hex.com/color-palette/22298
             
+            vis.updateVis();
             // console.log("end of initVis radar");
       }
 
@@ -175,7 +176,7 @@ class radarChart {
                               .attr("opacity", () => {
                                     let scaledOpacity = 0;
                                     scaledOpacity = (vis.avgCocoa - vis.minCocoa) / (vis.maxCocoa - vis.minCocoa);
-                                    console.log("Its scaled cocoa is:", scaledOpacity);
+                                    // console.log("Its scaled cocoa is:", scaledOpacity);
                                     // return scaledOpacity;
                                     return 0.9;
                               })

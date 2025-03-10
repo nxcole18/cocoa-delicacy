@@ -47,14 +47,10 @@ Promise.all([
 
       // Create wordCloud
       const wordCloud = new WordCloud({ parentElement: '#wordcloud' }, chocolate);
-      wordCloud.updateVis();
 
       // Create radarCharts
       const radar1 = new radarChart({ parentElement: '#radarchart1' }, chocolate.filter(d => d.most_memorable_characteristic == "sweet"), "sweet", mincocoa, maxcocoa);
       const radar2 = new radarChart({ parentElement: '#radarchart2' }, chocolate.filter(d => d.most_memorable_characteristic == "creamy"), "creamy", mincocoa, maxcocoa);
       const radar3 = new radarChart({ parentElement: '#radarchart3' }, chocolate.filter(d => d.most_memorable_characteristic == "fruity"), "fruity", mincocoa, maxcocoa);
-      radar1.updateVis();
-      radar2.updateVis();
-      radar3.updateVis();
 })
       .catch(error => console.error(error));

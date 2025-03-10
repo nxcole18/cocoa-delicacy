@@ -24,6 +24,7 @@ class WordCloud {
             this.data = _data;
             this.uniqueWords = [];
             this.words = [];
+            this.updateWords();
             this.initVis();
       }
 
@@ -49,25 +50,36 @@ class WordCloud {
                   .attr('transform', `translate(${vis.config.margin.left},${vis.config.margin.top})`)
                   .attr("text-anchor", "middle");;
 
-            // References https://observablehq.com/@contervis/clickable-word-cloud
-            // vis.displaySelection = vis.svg.append("text")
-            //       .attr("font-family", "Lucida Console, Courier, monospace")
-            //       .attr("text-anchor", "start")
-            //       .attr("alignment-baseline", "hanging")
-            //       .attr("x", 10)
-            //       .attr("y", 10)
-            //       .text("Default");
-
-            /**
-             * Initialize word data
-             */
-            vis.updateWords();
 
             // References https://observablehq.com/@contervis/clickable-word-cloud
             vis.fontScale = d3.scaleSqrt()
                   .domain([1, d3.max(this.words.map(d => d.size))])
                   .range([this.config.fontMin, this.config.fontMax]);
 
+            vis.updateVis();
+
+            // console.log("end of initVis cloud");
+      }
+
+
+      updateVis() {
+            /**
+             * Prepare data and scales
+             */
+            let vis = this;
+            vis.updateWords();
+            vis.fontScale.domain([1, d3.max(this.words.map(d => d.size))])
+            vis.renderVis();
+            // console.log("end of updateVis cloud");
+      }
+
+
+      renderVis() {
+            /**
+             * Bind data to visual elements
+             */
+            let vis = this;
+                        
             // The following cloud implementation references
             // https://d3-graph-gallery.com/graph/wordcloud_size.html
             // https://observablehq.com/@d3/word-cloud
@@ -80,9 +92,9 @@ class WordCloud {
                   .rotate(() => 0)
                   .fontSize(d => vis.fontScale(d.size))
                   .on("end", words => {
-                        console.log(words);
+                        // console.log(words);
                         words.forEach(w => {
-                              // format of a word object here
+                              // format of a word object w is
                               // {
                               //       "word": "muted",
                               //       "size": 12,
@@ -112,29 +124,7 @@ class WordCloud {
                         });
                   });
             vis.layout.start();
-
-            console.log("end of initVis cloud");
-      }
-
-
-      updateVis() {
-            /**
-             * Prepare data and scales
-             */
-            let vis = this;
-            vis.renderVis();
-            console.log("end of updateVis cloud");
-      }
-
-
-      renderVis() {
-            /**
-             * Bind data to visual elements
-             */
-            let vis = this;
-
-
-            console.log("end of renderVis cloud");
+            // console.log("end of renderVis cloud");
       }
 
       updateWords() {
