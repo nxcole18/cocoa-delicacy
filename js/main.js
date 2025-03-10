@@ -45,6 +45,7 @@ Promise.all([
       }
     });
   });
+  
   const mincocoa = d3.min(chocolate, d => d.cocoa_percent);
   const maxcocoa = d3.max(chocolate, d => d.cocoa_percent);
 

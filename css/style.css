@@ -45,19 +45,13 @@ references https://www.youtube.com/watch?v=KAG5wNPdoTw */
 
 
 /* BELOW are added for dashboard 3 */
-
-.vertical-container {
-      /* vertical-align: left;
-      display: flex; */
-}
     
 .margin-bottom {
-      /* margin-right: 5px; */
       margin-bottom: 10px;
 }
 
 svg {
-/* https://developer.mozilla.org/en-US/docs/Web/CSS/border */
+      /* https://developer.mozilla.org/en-US/docs/Web/CSS/border */
       border: thin solid lightgrey;
 }
 
