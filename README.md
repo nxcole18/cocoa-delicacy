@@ -1,4 +1,4 @@
-# GO3: Cocoa Delicacy
+# G03: Cocoa Delicacy
 Cocoa Delicacy is an interactive visualization story that explores the creation of the globally renowned delicacy - chocolate. Chocolate around the world range in a multitude of aspects, from flavour profiles to bean origin and cocoa composition. With so many chocolate products on the market, it can be difficult for consumers and retailers to determine which chocolate to buy without first trying it. Cocoa Delicacy aims to alleviate this problem by recommending highly rated chocolate bars that cater to specific preferences, whether that’s for particular flavours, minimal ingredient lists, or other attributes. Users will also be able to view various trends among different chocolates and explore the impacts of ingredients on flavour profile and rating. 
 
 
