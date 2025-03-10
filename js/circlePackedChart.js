@@ -59,8 +59,8 @@ class CirclePackedChart {
     updateVis() {
         let vis = this;
         // create hierarchy in data
-        // company_continent -> company_location ->specific_bean_origin_or_bar_name
-        // modified from tutorial: https://medium.com/nightingale/making-hierarchy-layouts-with-d3-hierarchy-fdb36d0a9c56  and https://observablehq.com/d/5685044cf69fabd4
+        // company_continent -> company_location -> company maunfacture -> specific_bean_origin_or_bar_name
+        // modified from tutorial: https://observablehq.com/d/5685044cf69fabd4
         vis.hierarchyData = { name: "DefaultView", children: [] };
 
         // group data into nested groups
@@ -109,7 +109,6 @@ class CirclePackedChart {
     }
     renderVis() {
         let vis = this;
-
         // use of pack() menthod modifed from https://observablehq.com/@d3/zoomable-circle-packing 
         // Copyright 2021-2023 Observable, Inc.
         vis.packFunction = data => d3.pack()
@@ -167,18 +166,15 @@ class CirclePackedChart {
     renderLegend() {
         let vis = this;
 
-        // use of getting number from color scale and use of invertExtent is search through chatgpt4.0
+        // use of getting number from color scale and use of invertExtent() generated through chatgpt4o
         vis.legendQuatData = vis.colorScale.range().map(color => {
             return {
                 color: color,
                 label: vis.colorScale.invertExtent(color).map(d => d.toFixed(1)).join(" - ")
             };
         });
-
-        console.log(vis.legendQuatData)
-
-        // modifed from https://codesandbox.io/p/sandbox/github/UBC-InfoVis/436V-materials/tree/main/case-studies/case-study_drought?file=%2Fjs%2FtimelineHeatmap.js
-
+        // for debug 
+        // console.log(vis.legendQuatData)
         vis.legendgroup = vis.svg
             .append("g")
             .attr('class', 'legend-group')
@@ -208,19 +204,15 @@ class CirclePackedChart {
             .style("font", "15px sans-serif")
             .text(d => d.label);
 
-        // add title to the group 
+        // add title to the group, used Chatgpt 4o to debug the position of the title 
         vis.legendgroup.append("text")
-            .attr("x", 0) // position relative to the legend group; adjust as needed
+            .attr("x", 0) // position relative to the legend group
             .attr("y", -10) // position above the legend items
             .attr('class', 'legent-group-title')
             .attr("text-anchor", "start")
             .style("font", "16px sans-serif")
             .style("font-weight", "bold")
             .text("Ratings");
-
-
-
     }
-
 
 }
