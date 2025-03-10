@@ -68,19 +68,19 @@ URL: https://d3js.org/d3-geo/path \
 What it was used for: Lines that connect between exporters and importers on the map \
 What was changed (degree of change of code): Unchanged
 
-URL: ChatGPT \
+Source: ChatGPT \
 What it was used for: Make the lines curved on the map \
 What was changed (degree of change of code): Minor tweaks to fit this project's data
 
 ### js/circlePackedChart.js
 Use of chatGPT 4o:
-  - in constructor, used chatGPT to learn about how to get the size of parent ellement using getBoundingClientRect()
+  - in constructor, used chatGPT to learn about how to get the size of parent element using getBoundingClientRect()
   - in renderLegend(), used chatGPT the search how to get the numeric domain range used to assign to each color in .scaleQuantize() and changed to legent title. The generated code (line 171 to 174) is directly used
   - in renderLegend(), used to debug the position of lengend group title by copy the code block, the generated, debugged code is directly used (line 207 and 215)
 
 URL: https://observablehq.com/d/5685044cf69fabd4 \
 What it was used for: Changing the cvs data to hieracal format in updateVis() \
-What was changed (degree of change of code): The use of d3.group() and d3.hierarchy() and learned from the 2 website. But the algorithm is modifed greatly to fit the nested hieracal project in this project by using forEach loop \
+What was changed (degree of change of code): The use of d3.group() and d3.hierarchy() and learned from the 2 website. But the algorithm is modified greatly to fit the nested hierarchical project in this project by using forEach loop \
 
 URL: https://observablehq.com/@d3/zoomable-circle-packing \
 What it was used for:  Used of d3.pack(); Lables on the circle in renderVis() \
@@ -207,6 +207,7 @@ What was changed (degree of change of code): I referenced this document to learn
 URL: https://github.com/jasondavies/d3-cloud/blob/master/examples/node.js \
 What it was used for: To figure out the usage of .on("end") with the d3-cloud library \
 What was changed (degree of change of code): Minor changes. To create word cloud, I built on top of their code block
+
 Original code block:
 ```
 cloud().size([960, 500])
@@ -224,6 +225,7 @@ I changed the attributes (ex. size, words, paddings, etc.) so it suits our visua
 URL: https://observablehq.com/@contervis/clickable-word-cloud (for title) \
 What it was used for: To display a text with a specific font family. \
 What was changed (degree of change of code): Unchanged
+
 The code used:
 ```
     .attr("font-family", "Lucida Console, Courier, monospace")
@@ -232,6 +234,7 @@ The code used:
 URL: https://coreui.io/blog/how-to-get-unique-values-from-a-javascript-array/#handling-arrays-of-objects \
 What it was used for: To obtain unique values of most_memorable_characteristic from the data \
 What was changed (degree of change of code): Minor changes, changes in variable names
+
 Original code:
 ```
 const uniqueArray = array.filter((value, index, self) =>
@@ -253,7 +256,9 @@ let uniqueWordObjs = vis.data.filter((value, index, self) =>
 URL: https://stackoverflow.com/questions/45547504/counting-occurrences-of-particular-property-value-in-array-of-objects \
 What it was used for:  \
 What was changed (degree of change of code): Minor changes in variable names
+
 Original: `const count = array.filter((obj) => obj.id === id).length;`
+
 Changed code used in our program: `let count = vis.data.filter(d => d.most_memorable_characteristic === word).length;`
 
 
@@ -267,6 +272,7 @@ The implementation of radar chart in this source is adapted to the class `RadarC
 URL: https://observablehq.com/@contervis/clickable-word-cloud \
 What it was used for: To display chosen word at a corner of the box \
 What was changed (degree of change of code): Minor change in variable names
+
 Original code blocks:
 ```
 const displaySelection = svg.append("text")
@@ -293,6 +299,7 @@ vis.title = vis.svg.append("text")
 URL: https://github.com/UBC-InfoVis/2021-436V-tutorials/blob/570c22b4ca0d42a02869c8e79e0579cf021129e9/5_D3_tutorial/README.md
 What it was used for: To implement color scale \
 What was changed (degree of change of code): Minor changes, I changed the values of `.domain()` and `.range()` to make them suitable for our project.
+
 Original code block:
 ```
 const colorScale = d3.scaleLinear()
