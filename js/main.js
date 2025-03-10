@@ -46,7 +46,7 @@ Promise.all([
       wordCloud.updateVis();
 
       // Create radarCharts
-      const radar1 = new radarChart({ parentElement: '#radarchart1' }, chocolate.filter(d => d.most_memorable_characteristic == "nutty"), "nutty");
+      const radar1 = new radarChart({ parentElement: '#radarchart1' }, chocolate.filter(d => d.most_memorable_characteristic == "sweet"), "sweet");
       const radar2 = new radarChart({ parentElement: '#radarchart2' }, chocolate.filter(d => d.most_memorable_characteristic == "creamy"), "creamy");
       const radar3 = new radarChart({ parentElement: '#radarchart3' }, chocolate.filter(d => d.most_memorable_characteristic == "fruity"), "fruity");
       radar1.updateVis();

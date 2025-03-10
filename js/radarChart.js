@@ -26,8 +26,8 @@ class radarChart {
             this.flavour = _flavour;
             this.data = _data;
             this.counts = {};
+            this.avgCocoa = [];
             this.updateCounts();
-            this.percent = 0.5; // to be updated
             this.initVis();
       }
 
@@ -60,18 +60,16 @@ class radarChart {
             // The implementation of radar chart references
             // https://yangdanny97.github.io/blog/2019/03/01/D3-Spider-Chart
             vis.radialScale = d3.scaleLinear()
-                  .domain([0, 10]) // TODO update in updateVis
-                  .range([0, vis.config.containerWidth/2.5]);
-            vis.ticks = [2, 4, 6, 8, 10]; // TODO to updateVis
+                  .domain([0, 10]) // LEFT as is
+                  .range([0, vis.config.containerWidth / 2.5]);
+            vis.ticks = [2, 4, 6, 8, 10]; // LEFT as is
 
             console.log("end of initVis radar");
       }
 
       updateVis() {
-            let vis = this;
-            // vis.radialValue = 
-
-            // vis.radialScale.domain([0, d3.max(vis.data, vis.yValue)]);
+            let vis = this;            
+            
             vis.renderVis();
             console.log("end of updateVis radar");
       }
@@ -88,30 +86,31 @@ class radarChart {
                               .attr("cx", vis.config.containerWidth / 2)
                               .attr("cy", vis.config.containerHeight / 2)
                               .attr("fill", "none")
-                              .attr("stroke", "gray")
+                              .attr("stroke", "#9c8160")
                               .attr("r", d => vis.radialScale(d))
                   );
-            
+
             const labels = vis.svg.selectAll(".ticklabel")
                   .data(vis.ticks)
                   .join(
                         enter => enter.append("text")
                               .attr("class", "ticklabel")
-                              .attr("x", vis.config.containerWidth / 4 + 5) // TODO: reposition
-                              .attr("y", d => vis.config.containerHeight / 4 - this.radialScale(d)) // TODO: reposition
+                              .attr("x", (vis.config.containerWidth / 2) + 1.5)
+                              .attr("y", d => vis.config.containerHeight / 2 - this.radialScale(d))
+                              .attr("font-size", 8)
+                              .attr("fill", "#54422b") // dark brown
                               .text(d => d.toString())
                   );
 
-            console.log(vis.counts);
             vis.featureData = Object.keys(vis.counts).map((f, i) => {
                   let angle = (Math.PI / 2) + (2 * Math.PI * i / Object.keys(vis.counts).length);
-                        return {
-                              "name": f,
-                              "angle": angle,
-                              "line_coord": this.angleToCoordinate(angle, 10), // TODO: reposition (the 10 is random)
-                              "label_coord": this.angleToCoordinate(angle, 10.5) // TODO: reposition (the 10.5 is random)
-                        };
-                  });
+                  return {
+                        "name": f,
+                        "angle": angle,
+                        "line_coord": this.angleToCoordinate(angle, 10), 
+                        "label_coord": this.angleToCoordinate(angle, 10.5) 
+                  };
+            });
 
             // draw axis line
             const lines = vis.svg.selectAll("line")
@@ -122,16 +121,17 @@ class radarChart {
                               .attr("y1", vis.config.containerHeight / 2)
                               .attr("x2", d => d.line_coord.x)
                               .attr("y2", d => d.line_coord.y)
-                              .attr("stroke","black")
+                              .attr("stroke", "#9c8160")
                   );
-            
+
             // draw axis label
-            const lavels = vis.svg.selectAll(".axislabel")
-                  .data(vis.featureData)
+            const axisLabels = vis.svg.selectAll(".axislabel")
+                  .data(vis.featureData) // [{name: 'Beans', angle: x, line_coord: {…}, label_coord: {…}} ...]
                   .join(
                         enter => enter.append("text")
-                              .attr("x", d => d.label_coord.x)
-                              .attr("y", d => d.label_coord.y)
+                              .attr("x", d => d.label_coord.x - 17)
+                              .attr("font-size", 13)
+                              .attr("y", d => d.label_coord.y - 2)
                               .text(d => d.name)
                   );
 
@@ -146,20 +146,22 @@ class radarChart {
                         enter => enter.append("path")
                               .datum(d => vis.getPathCoordinates(d))
                               .attr("d", line)
-                              .attr("stroke-width", 3)
-                              .attr("stroke", (_, i) => "darkbrown")
-                              .attr("fill", (_, i) => "darkbrown")
+                              .attr("stroke-width", 2)
+                              .attr("stroke", (_, i) => "darkorange")
+                              .attr("fill", (_, i) => "darkorange")
                               .attr("stroke-opacity", 1)
-                              .attr("opacity", 0.5)
+                              .attr("opacity", vis.avgCocoa[0] - 0.2)
                   );
 
+            console.log(vis.avgCocoa);
             console.log("end of renderVis radar");
       }
 
-      updateCounts(){
+      updateCounts() {
             let vis = this;
             /**
-             * Update counts for the flavour
+             * Update counts for the flavour and
+             * calculate its average cocoa percentage
              */
             let counts = {
                   Beans: 0,
@@ -170,6 +172,9 @@ class radarChart {
                   Salt: 0,
                   Lecithin: 0
             };
+
+            let avgCocoa = 0;
+            let avgCocoaCounter = 0;
 
             vis.data.forEach(d => {
                   if (d.contains_beans) {
@@ -193,29 +198,43 @@ class radarChart {
                   if (d.contains_lecithin) {
                         counts['Lecithin'] += 1;
                   }
+                  if (d.cocoa_percent != 0) {
+                        avgCocoa += d.cocoa_percent;
+                        avgCocoaCounter += 1;
+                  }
             });
-            console.log(counts);
-            vis.counts = counts;
+
+            vis.avgCocoa.push(avgCocoa/avgCocoaCounter);
+            vis.counts = counts; // {Beans: 79, Sugar: 78, Sweetener: 1, CocoaButter: 57, Vanilla: 9, …}
       }
 
       // The following function references
       // https://yangdanny97.github.io/blog/2019/03/01/D3-Spider-Chart
-      angleToCoordinate(angle, value){
+      angleToCoordinate(angle, value) {
             let vis = this;
-            let x = Math.cos(angle) * this.radialScale(value); // TODO: reposition
-            let y = Math.sin(angle) * this.radialScale(value); // TODO: reposition
-            return {"x": vis.config.containerWidth / 2 + x, "y": vis.config.containerHeight / 2 - y};
+            let x = Math.cos(angle) * vis.radialScale(value); // TODO: reposition
+            let y = Math.sin(angle) * vis.radialScale(value); // TODO: reposition
+            return { "x": vis.config.containerWidth / 2 + x, "y": vis.config.containerHeight / 2 - y };
+      }
+
+      // The following function references the below link and scales ONLY the chart plot
+      // https://yangdanny97.github.io/blog/2019/03/01/D3-Spider-Chart
+      angleToCoordinatePath(angle, value) {
+            let vis = this;
+            let x = Math.cos(angle) * vis.radialScale(value) / 16.3; 
+            let y = Math.sin(angle) * vis.radialScale(value) / 16; 
+            return { "x": vis.config.containerWidth / 2 + x, "y": vis.config.containerHeight / 2 - y };
       }
 
       // The following function references
       // https://yangdanny97.github.io/blog/2019/03/01/D3-Spider-Chart
-      getPathCoordinates(data_point){
+      getPathCoordinates(data_point) {
             let vis = this;
             let coordinates = [];
-            for (var i = 0; i < Object.keys(vis.counts).length; i++){
-                let ft_name = Object.keys(vis.counts)[i];
-                let angle = (Math.PI / 2) + (2 * Math.PI * i / Object.keys(vis.counts).length);
-                coordinates.push(vis.angleToCoordinate(angle, data_point[ft_name]));
+            for (var i = 0; i < Object.keys(vis.counts).length; i++) {
+                  let ft_name = Object.keys(vis.counts)[i];
+                  let angle = (Math.PI / 2) + (2 * Math.PI * i / Object.keys(vis.counts).length);
+                  coordinates.push(vis.angleToCoordinatePath(angle, data_point[ft_name]));
             }
             return coordinates;
       }
