@@ -116,7 +116,7 @@ class WordCloud {
                                     .text(w.word)
                                     .attr("font-size", w.size)
                                     .attr("font", w.font)
-                                    .attr("font-family", "Lucida Console, Courier, monospace") // References // This vis.title eferences https://observablehq.com/@contervis/clickable-word-cloud
+                                    .attr("font-family", "Lucida Console, Courier, monospace") // References https://observablehq.com/@contervis/clickable-word-cloud
                                     .attr("transform", `translate(${w.x + vis.config.width/2 - 10},${w.y + vis.config.height/2 + 10}) rotate(${w.rotate})`);
                         });
                   });

@@ -38,7 +38,6 @@ references https://www.youtube.com/watch?v=KAG5wNPdoTw */
 }
 
 #dashboard3 {
-      /* align-items: normal; */
       /* Colour picked from https://www.color-hex.com/color-palette/22298 */
       background-color: #f6edce;
 }
@@ -48,11 +47,6 @@ references https://www.youtube.com/watch?v=KAG5wNPdoTw */
     
 .margin-bottom {
       margin-bottom: 10px;
-}
-
-svg {
-      /* https://developer.mozilla.org/en-US/docs/Web/CSS/border */
-      border: thin solid lightgrey;
 }
 
 /* END of css added for dashboard 3 */
