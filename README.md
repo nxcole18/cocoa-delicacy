@@ -1,13 +1,13 @@
 # D3 Project Starter Template
 
-## Credits
+## Credits (References)
 
 ### index.html
 URL: https://www.youtube.com/watch?v=KAG5wNPdoTw \
 What it was used for: Creating the scroll functionality \
 What was changed (degree of change of code): Minor changes
 - Changes in class names and ids of HTML elements
-- Replaced page/slide/dashboard contents to our own
+- Replaced contents inside slide/dashboard to our own
 
 URL: https://d3-graph-gallery.com/graph/wordcloud_size.html \
 What it was used for: loading the d3-cloud library \
@@ -112,6 +112,7 @@ vis.fontScale = d3.scaleSqrt()
       .domain([d3.min(this.words.map(d => d.size)), d3.max(this.words.map(d => d.size))])
       .range([this.config.fontMin, this.config.fontMax]);
 ```
+
 To create word cloud, I built on top of their code block
 
 Original code block:
@@ -220,10 +221,10 @@ cloud().size([960, 500])
     .on("end", words => console.log(JSON.stringify(words)))
     .start();
 ```
-I changed the attributes (ex. size, words, paddings, etc.) so it suits our visualization. Please see the `js/wordCloud.js renderVis()` for the code built on top of it.
+I changed the attributes (ex. size, words, paddings, etc.) so it suits our visualization. I also replaced the function in .on() to our own function.Please see the `js/wordCloud.js renderVis()` for the code built on top of it.
 
-URL: https://observablehq.com/@contervis/clickable-word-cloud (for title) \
-What it was used for: To display a text with a specific font family. \
+URL: https://observablehq.com/@contervis/clickable-word-cloud \
+What it was used for: To display a text with a specific font family \
 What was changed (degree of change of code): Unchanged
 
 The code used:
@@ -265,12 +266,19 @@ Changed code used in our program: `let count = vis.data.filter(d => d.most_memor
 ### js/radarChart.js
 
 URL: https://yangdanny97.github.io/blog/2019/03/01/D3-Spider-Chart \
-What it was used for: To build radar chart implementation \
+What it was used for: To build radar chart visualization \
 What was changed (degree of change of code): 
-The implementation of radar chart in this source is adapted to the class `RadarChart in js/radarChart.js`. The places that the source code blockes are utilized are specified in the class implementation as comments. I made changes in variable names and attributes of elements and scales to fit into our visualization.
+The implementation of radar chart in this source is adapted to the class `RadarChart` in `js/radarChart.js`. The places that the source code blocks are utilized are specified in the implementation as comments. I made revision to the code blockes in the source to adapt the blocks to the class structures. For example, I changed:
+- attributes of elements (values, addition, removal)
+- usage (values) of ticklabel
+- parameter values for function calls 
+- scale values (domain, range)
+- join format
+- variable names
+so the code suits our visualization and context.
 
 URL: https://observablehq.com/@contervis/clickable-word-cloud \
-What it was used for: To display chosen word at a corner of the box \
+What it was used for: To display chosen word at a corner of the box in specific font family \
 What was changed (degree of change of code): Minor change in variable names
 
 Original code blocks:

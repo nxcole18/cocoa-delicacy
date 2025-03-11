@@ -13,8 +13,8 @@ class radarChart {
       constructor(_config, _data, _flavour, _mincocoa, _maxcocoa) {
             this.config = {
                   parentElement: _config.parentElement,
-                  containerWidth: 200,
-                  containerHeight: 200,
+                  containerWidth: 250,
+                  containerHeight: 250,
                   margin: {
                         top: 30,
                         right: 5,
@@ -94,33 +94,30 @@ class radarChart {
             // The following implementation of radar chart 
             // including vis.circles, vis.labels, vis.featureData, vis.lines, vis.axisLabels, line, and path references
             // the implementation in https://yangdanny97.github.io/blog/2019/03/01/D3-Spider-Chart
+            
             vis.circles = vis.svg.selectAll("circle")
                   .data(vis.ticks)
-                  .join(
-                        enter => enter.append("circle")
-                              .attr("cx", vis.config.containerWidth / 2)
-                              .attr("cy", vis.config.containerHeight / 2)
-                              .attr("fill", "none")
-                              .attr("stroke", "#9c8160")
-                              .attr("r", d => vis.radialScale(d))
-                  );
+                  .join('circle')
+                        .attr("cx", vis.config.containerWidth / 2)
+                        .attr("cy", vis.config.containerHeight / 2)
+                        .attr("fill", "none")
+                        .attr("stroke", "#9c8160")
+                        .attr("r", d => vis.radialScale(d));
 
             vis.labels = vis.svg.selectAll(".ticklabel")
                   .data([25, 50, 75, 100])
-                  .join(
-                        enter => enter.append("text")
-                              .attr("class", "ticklabel")
-                              .attr("x", (vis.config.containerWidth / 2) + 1.5)
-                              .attr("y", d => vis.config.containerHeight / 2 - d)
-                              .attr("font-size", 8)
-                              .attr("fill", "#54422b") // dark brown
-                              .text(d => { 
-                                    // format labels to percentage
-                                    let x = d.toString();
-                                    x = x + "%";
-                                    return x; 
-                              })
-                  );
+                  .join('text')
+                        .attr("class", "ticklabel")
+                        .attr("x", (vis.config.containerWidth / 2) + 1.5)
+                        .attr("y", d => vis.config.containerHeight / 2 - d)
+                        .attr("font-size", 8)
+                        .attr("fill", "#54422b") // dark brown
+                        .text(d => { 
+                              // format labels to percentage
+                              let x = d.toString();
+                              x = x + "%";
+                              return x; 
+                        })
 
             vis.featureData = Object.keys(vis.counts).map((f, i) => {
                   let angle = (Math.PI / 2) + (2 * Math.PI * i / Object.keys(vis.counts).length);
@@ -135,25 +132,21 @@ class radarChart {
             // draw axis line
             vis.lines = vis.svg.selectAll("line")
                   .data(vis.featureData)
-                  .join(
-                        enter => enter.append("line")
-                              .attr("x1", vis.config.containerWidth / 2)
-                              .attr("y1", vis.config.containerHeight / 2)
-                              .attr("x2", d => d.line_coord.x)
-                              .attr("y2", d => d.line_coord.y)
-                              .attr("stroke", "#9c8160")
-                  );
+                  .join('line')
+                        .attr("x1", vis.config.containerWidth / 2)
+                        .attr("y1", vis.config.containerHeight / 2)
+                        .attr("x2", d => d.line_coord.x)
+                        .attr("y2", d => d.line_coord.y)
+                        .attr("stroke", "#9c8160");
 
             // draw axis label
             vis.axisLabels = vis.svg.selectAll(".axislabel")
                   .data(vis.featureData) // [{name: 'Beans', angle: x, line_coord: {…}, label_coord: {…}} ...]
-                  .join(
-                        enter => enter.append("text")
-                              .attr("x", d => d.label_coord.x - 17)
-                              .attr("font-size", 13)
-                              .attr("y", d => d.label_coord.y - 2)
-                              .text(d => d.name)
-                  );
+                  .join('text')
+                        .attr("x", d => d.label_coord.x - 17)
+                        .attr("font-size", 13)
+                        .attr("y", d => d.label_coord.y - 2)
+                        .text(d => d.name);
 
             let line = d3.line()
                   .x(d => d.x)
@@ -162,16 +155,12 @@ class radarChart {
             // draw the path element
             const path = vis.svg.selectAll("path")
                   .data([vis.counts])
-                  .join(
-                        enter => enter.append("path")
-                              .datum(d => vis.getPathCoordinates(d))
-                              .attr("d", line)
-                              // .attr("stroke-width", 2)
-                              // .attr("stroke", "#4a351b")
-                              .attr("fill", vis.colorScale(vis.avgCocoa))
-                              .attr("stroke-opacity", 1)
-                              .attr("opacity", 0.9)
-                  );
+                  .join('path')
+                        .datum(d => vis.getPathCoordinates(d))
+                        .attr("d", line)
+                        .attr("fill", vis.colorScale(vis.avgCocoa))
+                        .attr("stroke-opacity", 1)
+                        .attr("opacity", 0.9);
       }
 
       updateCounts() {
@@ -236,13 +225,13 @@ class radarChart {
 
       // The following function references
       // https://yangdanny97.github.io/blog/2019/03/01/D3-Spider-Chart
-      getPathCoordinates(data_point) {
+      getPathCoordinates(dataPoint) {
             let vis = this;
             let coordinates = [];
             for (var i = 0; i < Object.keys(vis.counts).length; i++) {
                   let ft_name = Object.keys(vis.counts)[i];
                   let angle = (Math.PI / 2) + (2 * Math.PI * i / Object.keys(vis.counts).length);
-                  coordinates.push(vis.angleToCoordinate(angle, data_point[ft_name]));
+                  coordinates.push(vis.angleToCoordinate(angle, dataPoint[ft_name]));
             }
             return coordinates;
       }
