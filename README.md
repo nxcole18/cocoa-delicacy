@@ -277,7 +277,7 @@ Changed code used in our program: `let count = vis.data.filter(d => d.most_memor
 URL: https://yangdanny97.github.io/blog/2019/03/01/D3-Spider-Chart \
 What it was used for: To build radar chart visualization \
 What was changed (degree of change of code): 
-The implementation of radar chart in this source is adapted to the class `RadarChart` in `js/radarChart.js`. The places that the source code blocks are utilized are specified in the implementation as comments. I made revision to the code blockes in the source to adapt the blocks to the class structures. For example, I changed:
+The implementation of radar chart in this source is adapted to the class `radarChart` in `js/radarChart.js`. The places that the source code blocks are utilized are specified in the implementation as comments. I made revisions to the code blocks in the source to adapt the blocks to the class structures. For example, I changed:
 - attributes of elements (values, addition, removal)
 - usage (values) of ticklabel
 - parameter values for function calls 
