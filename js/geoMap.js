@@ -110,7 +110,7 @@ class GeoMap {
     // Append companies
     // TODO: add stickers
     const geoCompanySymbols = vis.chart.selectAll('.geo-company-symbol')
-        .data(vis.filteredMap)
+        .data(vis.companyBeanMap)
       .join('circle')
         .attr('class', 'geo-company-symbol')
         .attr('r', 8)  
