@@ -124,18 +124,33 @@ class Barchart {
         const bars = vis.chart.selectAll('.bar')
             .data(vis.filteredData, d => d.country);
 
+        // const barsEnter = bars.enter()
+        //     .append('rect')
+        //     .attr('class', 'bar')
+        //     .attr('x', 0)
+        //     .attr('y', d => vis.yScale(d.country))
+        //     .attr('width', d => vis.xScale(d.count))
+        //     .attr('height', vis.yScale.bandwidth())
+
+        // bars.merge(barsEnter)
+        //     .transition()
+        //     .duration(1000)
+        //     .attr('width', d => vis.xScale(d.count));
+
+        // left to right transition
+        // Code referenced from chatgpt
         const barsEnter = bars.enter()
-            .append('rect')
-            .attr('class', 'bar')
-            .attr('x', 0)
-            .attr('y', d => vis.yScale(d.country))
-            .attr('width', d => vis.xScale(d.count))
-            .attr('height', vis.yScale.bandwidth())
+        .append('rect')
+        .attr('class', 'bar')
+        .attr('x', 0)  // Start bars from the left
+        .attr('y', d => vis.yScale(d.country))
+        .attr('width', 0)  // Start with zero width
+        .attr('height', vis.yScale.bandwidth())
 
         bars.merge(barsEnter)
-            .transition()
-            .duration(1000)
-            .attr('width', d => vis.xScale(d.count));
+        .transition()
+        .duration(1000)  
+        .attr('width', d => vis.xScale(d.count));
 
         bars.exit().remove();
 
