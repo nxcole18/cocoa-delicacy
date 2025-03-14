@@ -15,6 +15,7 @@ class Barchart {
           margin: {top: 50, right: 50, bottom: 50, left: 100},
         }
         this.data = _data;
+        this.filteredData = _data.find(d => d.continent === "World").beanOrigins;
         this.initVis();
       }
 
@@ -94,8 +95,8 @@ class Barchart {
         vis.yValue = d => d.country;
 
         // Update scales' domains
-        vis.xScale.domain([0, d3.max(vis.data, vis.xValue)]);
-        vis.yScale.domain(vis.data.map(vis.yValue));
+        vis.xScale.domain([0, d3.max(vis.filteredData, vis.xValue)]);
+        vis.yScale.domain(vis.filteredData.map(vis.yValue));
 
         // Render chart and filter UI
         vis.renderVis();
@@ -103,9 +104,13 @@ class Barchart {
 
     filterByContinent(continent) {
         let vis = this;
-        console.log(continent);
-        vis.renderVis();
-      }
+        const selectedData = vis.data.find(d => d.continent === continent);
+        vis.filteredData = selectedData.beanOrigins;
+
+        console.log(vis.filteredData);
+
+        vis.updateVis();
+    }
 
     /**
      * Render bar chart visualization
@@ -113,9 +118,11 @@ class Barchart {
     renderVis() {
         let vis = this;
 
+        vis.chart.selectAll('.bar').remove();
+
         // Bind data to bars
         const bars = vis.chart.selectAll('.bar')
-            .data(vis.data, d => d.country);
+            .data(vis.filteredData, d => d.country);
 
         const barsEnter = bars.enter()
             .append('rect')

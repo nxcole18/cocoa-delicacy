@@ -11,13 +11,13 @@ Promise.all([
   // Dashboard 1 -------------
   // Data processing for map and barchart
   const companyBeanMap = processChocolateData(chocolate);
-  const originFrequency = getTopBeanOriginCountries(chocolate);
+  const continentCountryPair = getTopBeanOriginCountries(chocolate);
 
   // Create the geo map
   const geoMap = new GeoMap({ parentElement: '#map' }, map, companyBeanMap);
 
   // Create bar chart 
-  const barChart = new Barchart({ parentElement: '#barchart' }, originFrequency);
+  const barChart = new Barchart({ parentElement: '#barchart' }, continentCountryPair);
 
   // filter
   document.getElementById('continent-select').addEventListener('change', (event) => {
