@@ -13,13 +13,13 @@ Promise.all([
   const companyBeanMap = processChocolateData(chocolate);
   const continentCountryPair = getTopBeanOriginCountries(chocolate);
 
-  // Create the geo map
-  const geoMap = new GeoMap({ parentElement: '#map' }, map, companyBeanMap);
-
   // Create bar chart 
   const barChart = new Barchart({ parentElement: '#barchart' }, continentCountryPair);
+  // Create the geo map
+  // Idea to pass in the barchart reference from Chatgpt
+  const geoMap = new GeoMap({ parentElement: '#map' }, map, companyBeanMap, barChart);
 
-  // filter
+  // barchart+map filter
   document.getElementById('continent-select').addEventListener('change', (event) => {
     const selectedContinent = event.target.value;
     barChart.filterByContinent(selectedContinent);

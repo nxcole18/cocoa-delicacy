@@ -7,7 +7,7 @@ class GeoMap {
    * @param {Object}
    * @param {Array}
    */
-  constructor(_config, _geoData, _companyBeanMap) {
+  constructor(_config, _geoData, _companyBeanMap, _barChart) {
     this.config = {
       parentElement: _config.parentElement,
       containerWidth: _config.containerWidth || 800,
@@ -19,6 +19,7 @@ class GeoMap {
     this.companyBeanMap = _companyBeanMap;
     this.filteredMap = _companyBeanMap;
     this.selectedContinent = null;
+    this.barChart = _barChart;  // Store barChart reference
     this.initVis();
   }
   
@@ -115,7 +116,18 @@ class GeoMap {
         .attr('r', 8)  
         .attr('cx', d => vis.projection(d.source)[0])  
         .attr('cy', d => vis.projection(d.source)[1])
-        .attr('fill', 'blue');  
+        .attr('fill', 'blue')
+        .style('cursor', 'pointer') 
+        // event listner for clicking
+        .on('click', (event, d) => {
+          console.log("Clicked continent:", d.companyContinent);
+          // Toggle continent filter when clicked
+          vis.filterByContinent(d.companyContinent);
+          // Update barchart too
+          vis.barChart.filterByContinent(d.companyContinent);
+          // Update dropdown menu to reflect selection
+          document.getElementById('continent-select').value = d.companyContinent;
+      });
 
     // Append bean origin locations
     // TODO: add stickers
