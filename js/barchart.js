@@ -55,20 +55,20 @@ class Barchart {
         // Append axis titles
         vis.chart.append('text')
         .attr('class', 'x-axis-title')
-        .attr('x', vis.width - 35)
+        .attr('x', vis.width - 200)
         .attr('y', vis.height + 30)
         .style('text-anchor', 'start')
-        .text('Count')
+        .text('Times Selected per Exporter Country')
         .style('font-size', '14px')
         .style('font-weight', 'bold');
 
         vis.chart.append('text')
         .attr('class', 'y-axis-title')
-        .attr('x', -45)
+        .attr('x', -80)
         .attr('y', -5)
         .style('text-anchor', 'start')
-        .text('Bean Origin')
-        .style('font-size', '16px')
+        .text('Exporter Country')
+        .style('font-size', '14px')
         .style('font-weight', 'bold');
 
         // Append chart title
@@ -77,7 +77,7 @@ class Barchart {
         .attr('x', 20)
         .attr('y', -30)
         .style('text-anchor', 'start')
-        .text('Popularity of Bean Origins by Company Region')
+        .text('Popularity of Exporter Countries')
         .style('font-size', '16px')
         .style('font-weight', 'bold');
 
