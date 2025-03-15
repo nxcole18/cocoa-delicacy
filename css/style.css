@@ -62,25 +62,23 @@ references https://www.youtube.com/watch?v=KAG5wNPdoTw */
     margin-left: 200px;
 }
 
-/* Map gets 70% of the width */
+/* Map gets 80% of the width */
 #map {
     flex: 8;
     min-width: 600px;
 }
 
-/* Bar chart and dropdown container */
+/* Bar chart and dropdown container 20% of the width*/
 #barchart-container {
     display: flex;
     flex-direction: column;
     align-items: center;
     flex: 2;
-    min-width: 100px;
+    min-width: 200px;
 }
 
-/* Bar chart gets 30% of the width */
 #barchart {
-    flex: 3;
-    min-width: 300px;
+    /* min-width: 500px; */
 }
 
 .bar {
