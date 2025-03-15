@@ -79,7 +79,7 @@ class GeoMap {
     vis.legend.append('text')
         .attr('x', 30)
         .attr('y', 15)
-        .text('Importer')
+        .text('Importer continent')
         .style('font-size', '14px')
 
     // Exporter symbol (Cocoa Bean Icon)
@@ -93,7 +93,7 @@ class GeoMap {
     vis.legend.append('text')
         .attr('x', 30)
         .attr('y', 42)
-        .text('Exporter (Bean Origin)')
+        .text('Exporter country')
         .style('font-size', '14px')
 
     vis.updateVis();
