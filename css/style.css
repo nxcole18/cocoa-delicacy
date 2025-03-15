@@ -51,6 +51,8 @@ references https://www.youtube.com/watch?v=KAG5wNPdoTw */
 
 /* END of css added for dashboard 3 */
 
+/* START of css for dashboard 1 */
+
 .barchart-map-container {
     display: flex;
     gap: 70px; 
@@ -126,6 +128,8 @@ references https://www.youtube.com/watch?v=KAG5wNPdoTw */
 .cont-lable {
     text-shadow: 2px 2px 2px white;
 }
+
+/* END of css for dashboard 1 */
 
 
 

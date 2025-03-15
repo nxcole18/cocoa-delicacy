@@ -63,8 +63,38 @@ class GeoMap {
       .style('font-size', '16px')
       .style('font-weight', 'bold');
 
-    // vis.symbolScale = d3.scaleSqrt()
-    //     .range([4, 25]);
+    // Append static legend group
+    vis.legend = vis.chart.append('g')
+        .attr('class', 'map-legend')
+        .attr('transform', `translate(${vis.width - 200}, ${vis.height - 50})`); // Position at bottom-right
+
+    // Importer symbol (Chocolate Icon)
+    vis.legend.append('image')
+        .attr('x', 0)
+        .attr('y', 0)
+        .attr('width', 20)
+        .attr('height', 20)
+        .attr('href', 'data/chocolate.png'); 
+
+    vis.legend.append('text')
+        .attr('x', 30)
+        .attr('y', 15)
+        .text('Importer')
+        .style('font-size', '14px')
+
+    // Exporter symbol (Cocoa Bean Icon)
+    vis.legend.append('image')
+        .attr('x', 0)
+        .attr('y', 30)
+        .attr('width', 15)
+        .attr('height', 15)
+        .attr('href', 'data/cocoa.png'); 
+
+    vis.legend.append('text')
+        .attr('x', 30)
+        .attr('y', 42)
+        .text('Exporter (Bean Origin)')
+        .style('font-size', '14px')
 
     vis.updateVis();
   }
