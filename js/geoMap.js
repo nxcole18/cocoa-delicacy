@@ -111,12 +111,15 @@ class GeoMap {
     // TODO: add stickers
     const geoCompanySymbols = vis.chart.selectAll('.geo-company-symbol')
         .data(vis.companyBeanMap)
-      .join('circle')
+      .join('image')
         .attr('class', 'geo-company-symbol')
-        .attr('r', 8)  
-        .attr('cx', d => vis.projection(d.source)[0])  
-        .attr('cy', d => vis.projection(d.source)[1])
-        .attr('fill', 'blue')
+        .attr('x', d => vis.projection(d.source)[0]-15)  
+        .attr('y', d => vis.projection(d.source)[1]-15)
+        .attr('width', 30)  // Adjust sticker size
+        .attr('height', 30)
+        // icon attribution:
+        // <a href="https://www.flaticon.com/free-icons/chocolate" title="chocolate icons">Chocolate icons created by monkik - Flaticon</a>
+        .attr('href', 'data/chocolate.png') 
         .style('cursor', 'pointer') 
         // event listner for clicking
         .on('click', (event, d) => {
@@ -133,12 +136,15 @@ class GeoMap {
     // TODO: add stickers
     const geoBeanSymbols = vis.chart.selectAll('.geo-bean-symbol')
         .data(vis.filteredMap)
-      .join('circle')
+      .join('image')
         .attr('class', 'geo-bean-symbol')
-        .attr('r', 4)  
-        .attr('cx', d => vis.projection(d.target)[0])
-        .attr('cy', d => vis.projection(d.target)[1])
-        .attr('fill', 'green');  
+        .attr('x', d => vis.projection(d.target)[0]-5)
+        .attr('y', d => vis.projection(d.target)[1]-5)
+        // icon attribution
+        // <a href="https://www.flaticon.com/free-icons/cacao" title="cacao icons">Cacao icons created by Erifqi Zetiawan - Flaticon</a>
+        .attr('href', 'data/cocoa.png') 
+        .attr('width', 10)  // Adjust sticker size
+        .attr('height', 10)
 
     // Tooltip event listeners for companies
     geoCompanySymbols
