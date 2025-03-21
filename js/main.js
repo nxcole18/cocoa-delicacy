@@ -46,9 +46,18 @@ Promise.all([
     });
   });
 
-  const mincocoa = d3.min(chocolate, d => d.cocoa_percent);
-  const maxcocoa = d3.max(chocolate, d => d.cocoa_percent);
-  // TODO: take min and max averaged cocoa percents per flavour?
+  // Take min and max averaged cocoa percents per flavour
+  // https://d3js.org/d3-array/group
+  const flavourGroups = d3.group(chocolate, d => d.most_memorable_characteristic);
+  var cocoaPercentPerFlavourGroup = [];
+  console.log(flavourGroups);
+  console.log(flavourGroups.keys());
+  flavourGroups.keys().forEach(flavour => {
+    var p = d3.mean(flavourGroups.get(flavour).map(e => e.cocoa_percent));
+    cocoaPercentPerFlavourGroup.push({flavour: flavour, averagePercent: p});
+  });
+  const mincocoa = d3.min(cocoaPercentPerFlavourGroup, d => d.averagePercent);
+  const maxcocoa = d3.max(cocoaPercentPerFlavourGroup, d => d.averagePercent);
 
   // Create wordCloud
   const wordCloud = new WordCloud({ parentElement: '#wordcloud' }, chocolate);
