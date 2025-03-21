@@ -115,7 +115,7 @@ class WordCloud {
                               // console.log(w);
                               vis.svg.append('text')
                                     .text(w.key)
-                                    .attr("font-size", w.count)
+                                    .attr("font-size", w.size)
                                     .attr("font", w.font)
                                     .attr("font-family", "Lucida Console, Courier, monospace") // References https://observablehq.com/@contervis/clickable-word-cloud
                                     .attr("transform", `translate(${w.x + vis.config.width/2 - 10},${w.y + vis.config.height/2 + 10}) rotate(${w.rotate})`);
