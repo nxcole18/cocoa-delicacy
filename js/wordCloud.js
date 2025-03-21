@@ -22,7 +22,7 @@ class WordCloud {
                   fontMax: 46,
             }
             this.data = _data;
-            this.uniqueWords = [];
+            // this.uniqueWords = [];
             this.words = [];
             this.updateWords();
             this.initVis();
@@ -53,8 +53,7 @@ class WordCloud {
 
             // References https://observablehq.com/@contervis/clickable-word-cloud
             vis.fontScale = d3.scaleSqrt()
-                  .domain([d3.min(this.words.map(d => d.size)), d3.max(this.words.map(d => d.size))])
-                  .range([this.config.fontMin, this.config.fontMax]);
+                  .range([vis.config.fontMin, vis.config.fontMax]);
 
             vis.updateVis();
       }
@@ -66,7 +65,7 @@ class WordCloud {
              */
             let vis = this;
             vis.updateWords();
-            vis.fontScale.domain([1, d3.max(this.words.map(d => d.size))])
+            vis.fontScale.domain([1, d3.max(vis.words.map(d => d.count))])
             vis.renderVis();
       }
 
@@ -88,33 +87,35 @@ class WordCloud {
                   .words(vis.words)
                   .padding(3)
                   .rotate(() => 0)
-                  .fontSize(d => vis.fontScale(d.size))
+                  .fontSize(d => vis.fontScale(d.count))
                   .on("end", words => {
                         words.forEach(w => {
                               // format of a word object w here is
                               // {
-                              //       "word": "muted",
-                              //       "size": 12,
+                              //       "key": "light color",
+                              //       "count": 12,
                               //       "font": "serif",
                               //       "style": "normal",
                               //       "weight": "normal",
-                              //       "rotate": -90,
-                              //       "padding": 1,
-                              //       "width": 32,
-                              //       "height": 71,
-                              //       "xoff": 1856,
-                              //       "yoff": 1683,
-                              //       "x1": 16,
-                              //       "y1": 34,
-                              //       "x0": -16,
-                              //       "y0": -30,
+                              //       "rotate": 0,
+                              //       "size": 6,
+                              //       "padding": 3,
+                              //       "width": 64,
+                              //       "height": 12,
+                              //       "xoff": 1632,
+                              //       "yoff": 92,
+                              //       "x1": 32,
+                              //       "y1": 5,
+                              //       "x0": -32,
+                              //       "y0": -6,
                               //       "hasText": true,
-                              //       "x": -75,
-                              //       "y": -42
+                              //       "x": -36,
+                              //       "y": -96
                               //   }
+                              // console.log(w);
                               vis.svg.append('text')
-                                    .text(w.word)
-                                    .attr("font-size", w.size)
+                                    .text(w.key)
+                                    .attr("font-size", w.count)
                                     .attr("font", w.font)
                                     .attr("font-family", "Lucida Console, Courier, monospace") // References https://observablehq.com/@contervis/clickable-word-cloud
                                     .attr("transform", `translate(${w.x + vis.config.width/2 - 10},${w.y + vis.config.height/2 + 10}) rotate(${w.rotate})`);
@@ -127,28 +128,9 @@ class WordCloud {
             let vis = this;
 
             // update the word list
-            // the resulting list will have items in the format of {word: "Word", count: "10"}
+            // the resulting list will have items in the format of {key: "Word", count: "10"}
 
-            let result = [];
-
-            // get unique values of words
-            // The implementation of this function references 
-            // https://coreui.io/blog/how-to-get-unique-values-from-a-javascript-array/#handling-arrays-of-objects
-            let uniqueWordObjs = vis.data.filter((value, index, self) =>
-                  index === self.findIndex((t) => (
-                        t.most_memorable_characteristic === value.most_memorable_characteristic
-                  ))
-            );
-            vis.uniqueWords = uniqueWordObjs.map(d => d.most_memorable_characteristic);
-
-            // count most memorable characteristics
-            vis.uniqueWords.forEach(word => {
-                  // This code block references 
-                  // https://stackoverflow.com/questions/45547504/counting-occurrences-of-particular-property-value-in-array-of-objects
-                  let count = vis.data.filter(d => d.most_memorable_characteristic === word).length;
-                  result.push({ word: word, size: count });
-            });
-
-            vis.words = result;
+            const aggregatedDataMap = d3.rollups(vis.data, v => v.length, d => d.most_memorable_characteristic);
+            vis.words = Array.from(aggregatedDataMap, ([key, count]) => ({ key, count }));
       }
 }

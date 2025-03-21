@@ -50,8 +50,6 @@ Promise.all([
   // https://d3js.org/d3-array/group
   const flavourGroups = d3.group(chocolate, d => d.most_memorable_characteristic);
   var cocoaPercentPerFlavourGroup = [];
-  console.log(flavourGroups);
-  console.log(flavourGroups.keys());
   flavourGroups.keys().forEach(flavour => {
     var p = d3.mean(flavourGroups.get(flavour).map(e => e.cocoa_percent));
     cocoaPercentPerFlavourGroup.push({flavour: flavour, averagePercent: p});
