@@ -11,14 +11,18 @@ class radarChart {
        * @param {Object}
        */
       constructor(_config, _data, _flavour, _mincocoa, _maxcocoa) {
+            console.log(document.getElementsByClassName('radar-container')[0].offsetWidth *0.9);
+            console.log(document.getElementsByClassName('radar-container')[0].offsetHeight *0.9);
             this.config = {
                   parentElement: _config.parentElement,
-                  containerWidth: 250,
-                  containerHeight: 250,
+                  containerWidth: document.getElementsByClassName('radar-container')[0].offsetWidth *0.9, //250,
+                  containerHeight: document.getElementsByClassName('radar-container')[0].offsetHeight *0.9, //250,
+                  // containerWidth: 250,
+                  // containerHeight: 250,
                   margin: {
                         top: 30,
-                        right: 5,
-                        bottom: 20,
+                        right: 30,
+                        bottom: 30,
                         left: 30
                   },
             }
@@ -40,6 +44,8 @@ class radarChart {
             vis.config.width = vis.config.containerWidth - vis.config.margin.left - vis.config.margin.right;
             vis.config.height = vis.config.containerHeight - vis.config.margin.top - vis.config.margin.bottom;
 
+            vis.config.axisLength = vis.config.width * 0.4;
+
             // Define size of SVG drawing area
             vis.svg = d3.select(vis.config.parentElement)
                   .attr('width', vis.config.containerWidth)
@@ -55,15 +61,15 @@ class radarChart {
                   .attr("font-family", "Lucida Console, Courier, monospace")
                   .attr("text-anchor", "start")
                   .attr("alignment-baseline", "hanging")
-                  .attr("x", 10)
-                  .attr("y", 10)
+                  // .attr("x", 5)
+                  // .attr("y", 5)
                   .text(vis.flavour);
 
             // The implementation of vis.radialScale and vis.ticks references
             // https://yangdanny97.github.io/blog/2019/03/01/D3-Spider-Chart
             vis.radialScale = d3.scaleLinear()
                   .domain([0, vis.data.length])
-                  .range([0, vis.config.containerWidth/2 - 25]);
+                  .range([0, vis.config.axisLength]);
             vis.ticks = [vis.data.length/4, (vis.data.length/4)*2, (vis.data.length/4)*3, vis.data.length];
 
             // The vis.colorScale implementation eferences 
@@ -82,7 +88,6 @@ class radarChart {
             // https://yangdanny97.github.io/blog/2019/03/01/D3-Spider-Chart
             vis.radialScale.domain([0, vis.data.length]);
             vis.ticks = [vis.data.length/4, (vis.data.length/4)*2, (vis.data.length/4)*3, vis.data.length];
-
             vis.colorScale.domain([vis.minCocoa, vis.maxCocoa]);
             
             vis.renderVis();
@@ -109,7 +114,7 @@ class radarChart {
                   .join('text')
                         .attr("class", "ticklabel")
                         .attr("x", (vis.config.containerWidth / 2) + 1.5)
-                        .attr("y", d => vis.config.containerHeight / 2 - d)
+                        .attr("y", d => vis.config.containerHeight / 2 - (vis.config.axisLength * (d * 0.01)))
                         .attr("font-size", 8)
                         .attr("fill", "#54422b") // dark brown
                         .text(d => { 
@@ -119,6 +124,7 @@ class radarChart {
                               return x; 
                         })
 
+            // TODO review below (Mizuki)
             vis.featureData = Object.keys(vis.counts).map((f, i) => {
                   let angle = (Math.PI / 2) + (2 * Math.PI * i / Object.keys(vis.counts).length);
                   return {
