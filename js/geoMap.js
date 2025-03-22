@@ -204,25 +204,44 @@ class GeoMap {
           d3.select('#tooltip').style('display', 'none');
       });  
 
-    // Referenced from: https://d3js.org/d3-geo/path
-    const geoCompanyBeanLines = vis.chart.selectAll('.geo-line')
-      .data(vis.filteredMap)
-      .join('path')
+    const lines = vis.chart.selectAll('.geo-line')
+      .data(vis.filteredMap, d => d.beanOrigin); // Add key if possible
+
+    // ENTER
+    const linesEnter = lines.enter().append('path')
       .attr('class', 'geo-line')
       .attr('fill', 'none')
       .attr('stroke', '#65463E')
       .attr('stroke-width', 1.5)
       .attr('opacity', 0.5)
-      // curved line integrated code from chatgpt
       .attr('d', d => {
-          const [x1, y1] = vis.projection(d.source);
-          const [x2, y2] = vis.projection(d.target);
-          
-          // Compute control point for smooth curve
-          const cx = (x1 + x2) / 2; // Midpoint x
-          const cy = Math.min(y1, y2) - 10; // Move curve upwards
-
-          return `M ${x1},${y1} Q ${cx},${cy} ${x2},${y2}`;
+        const [x, y] = vis.projection(d.source);
+        return `M ${x},${y} Q ${x},${y} ${x},${y}`;
       });
+
+    // MERGE
+    // transition code copied from chatgpt for the shooting out effect
+    linesEnter.merge(lines)
+    .attr('d', d => {
+      const [x1, y1] = vis.projection(d.source);
+      const [x2, y2] = vis.projection(d.target);
+      const cx = (x1 + x2) / 2;
+      const cy = Math.min(y1, y2) - 10;
+      return `M ${x1},${y1} Q ${cx},${cy} ${x2},${y2}`;
+    })
+    .each(function() {
+      const path = d3.select(this);
+      const length = this.getTotalLength();
+
+      path
+        .attr('stroke-dasharray', length)
+        .attr('stroke-dashoffset', length)
+        .transition()
+        .duration(1000)
+        .attr('stroke-dashoffset', 0);
+    });
+
+    // EXIT
+    lines.exit().remove();
   }
 }
