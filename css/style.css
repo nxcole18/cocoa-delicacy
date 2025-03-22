@@ -127,5 +127,11 @@ references https://www.youtube.com/watch?v=KAG5wNPdoTw */
     text-shadow: 2px 2px 2px white;
 }
 
+/* dashboard 2: circle packed chart */
+
+.circle-packed-tooltip-title {
+    font-size: larger;
+}
+
 
 

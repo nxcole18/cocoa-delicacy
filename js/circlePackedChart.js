@@ -15,7 +15,7 @@ class CirclePackedChart {
             containerWidth: this.boundingBox.width,
             containerHeight: this.boundingBox.height,
             tooltipPadding: 15,
-            svgPadding: 20,
+            svgPadding: 500, // left and right
             margin: { top: 30, right: 15, bottom: 10, left: 15 },
             legendWidth: 50,
             legendHeight: 8,
@@ -36,16 +36,17 @@ class CirclePackedChart {
         // color scale for ratings
         vis.colorScale = d3.scaleQuantize().domain(d3.extent(vis.data, d => d.rating)).range(this.config.colorscale);
 
-        // initialize svg elemement chart area 
+        // initialize canvas elemement chart area
+        // modified from https://gist.github.com/nbremer/667e4df76848e72f250b
         vis.svg = d3.select(vis.config.parentElement).append('svg')
-            .attr("viewBox", `0 0 ${vis.width} ${vis.height -50}`) // cordinate system 
-            .attr('width', vis.width)
+            .attr("viewBox", `-${vis.width / 2} -${vis.height / 2} ${vis.width} ${vis.height}`) // cordinate system , (0,0) is at the ceter of svg 
+            .attr('width', vis.width - vis.config.svgPadding)
             .attr('height', vis.height);
 
         // title 
         vis.svg.append("text")
-            .attr("x", 30)
-            .attr("y", vis.config.margin.top)
+            .attr("x", -vis.width / 2 + vis.config.margin.left)
+            .attr("y", -vis.height / 2 + vis.config.margin.top)
             .attr("text-anchor", "start")
             .attr("class", "dashboard2-title")
             .style("font-size", "30px")
@@ -58,59 +59,24 @@ class CirclePackedChart {
     }
     updateVis() {
         let vis = this;
-        // create hierarchy in data
-        // company_continent -> company_location -> company maunfacture -> specific_bean_origin_or_bar_name
-        // modified from tutorial: https://observablehq.com/d/5685044cf69fabd4
-        vis.hierarchyData = { name: "DefaultView", children: [] };
-
-        // group data into nested groups
-        vis.groupeData = d3.groups(vis.data, d => d.company_continent, d => d.company_location, d => d.company_manufacturer);
-
-        // reformat data into nest object with name and childen 
-        vis.groupeData.forEach(([continent, country]) => {
-            // continent node
-            vis.continentNode = {
-                name: continent,
-                children: []
-            };
-            // country node 
-            country.forEach(([country, company]) => {
-                vis.countryNode = {
-                    name: country,
-                    children: []
-                };
-                // company node
-                company.forEach(([company, bars]) => {
-                    // for debug 
-                    // console.log("company in grouped", company)  
-                    // console.log("bars in grouped", bars)
-                    vis.companyNode = {
-                        name: company,
-                        children: bars.map(d => ({
-                            name: d.ref, // unique reference number 
-                            barName: d.specific_bean_origin_or_bar_name,
-                            rating: +d.rating,
-                            percentage: d.cocoa_percent,
-                            manufCountry: d.company_manufacturer
-                        }))
-                    };
-                    vis.countryNode.children.push(vis.companyNode);
-                });
-                vis.continentNode.children.push(vis.countryNode);
-            });
-            vis.hierarchyData.children.push(vis.continentNode);
-        })
-
+        // data processing
+        vis.createHierarchyData();
         vis.renderVis();
 
         // for debug
         // console.log(vis.hierarchyData);
 
     }
+
+    // modifed from https://observablehq.com/@d3/zoomable-circle-packing
+    // Copyright 2021-2023 Observable, Inc.
     renderVis() {
         let vis = this;
-        // use of pack() menthod modifed from https://observablehq.com/@d3/zoomable-circle-packing 
+        // use of pack() menthod modifed from https://observablehq.com/@d3/zoomable-circle-packing
         // Copyright 2021-2023 Observable, Inc.
+
+
+
         vis.packFunction = data => d3.pack()
             .size([vis.width, vis.height])
             .radius(() => 1.4)
@@ -118,36 +84,67 @@ class CirclePackedChart {
 
         vis.rootNode = vis.packFunction(vis.hierarchyData);
         // get the max depth of hierarchyData
+
         vis.descendants = vis.rootNode.descendants();
+
+
         vis.maxDepth = d3.max(vis.descendants, d => d.depth);
 
         // Append nodes as groups 
-        vis.node = vis.svg.append("g")
-            .selectAll("g")
-            .data(vis.descendants.slice(1))
-            .join("g")
-            .attr("width", vis.width)
-            .attr("height", vis.height)
-            .attr("transform", d => `translate(${d.x},${d.y})`);
+        vis.node = vis.svg
+            .append("g");
 
         // Append circle to each node g
         // bar level circles have full opacity and intended color scale
-        vis.circles = vis.node.append("circle")
+        vis.circles = vis.node.selectAll("circle")
+            .data(vis.descendants.slice(1))
+            .join("circle")
+            // .attr("transform", d => `translate(${d.x},${d.y})`)
             .attr("r", d => d.r)
             .style("fill", d => d.children ? "white" : vis.colorScale(d.data.rating))
             .style("fill-opacity", d => d.depth < vis.maxDepth ? 0.3 : 1)
             .classed("circle", true)
             .on("mouseover", function (event, d) {
+                console.log("d after hover:", d);
                 d3.select(this)
                     .style("stroke", "#cd7d15").style("stroke-width", 3);
+                // hover bar level circle, should have tool tip
+                //  used tool tip element from https://codesandbox.io/p/sandbox/github/UBC-InfoVis/2021-436V-examples/tree/master/d3-linked-charts-dispatcher?file=%2Fjs%2Fscatterplot.js%3A122%2C11-134%2C16 
+                if (d.depth === vis.maxDepth) {
+                    let data = d.data;
+                    d3.select('#circle-packed-tooltip')
+                        .style('display', 'block')
+                        .style('left', (event.pageX + vis.config.tooltipPadding) + 'px')
+                        .style('top', (event.pageY + vis.config.tooltipPadding) + 'px')
+                        .html(`
+                                <div class="circle-packed-tooltip-title">${data.barName}</div>
+                                <div><i>Rating: ${data.rating}</i></div>
+                                <ul>
+                                    <li> Manufacturer: ${data.manuf} </li>
+                                    <li>Company Location: ${data.manufCountry}, ${data.manufContinent} </li>
+                                    <li>Cocao Percentage: ${data.percentage}</li>
+                                    
+                                </ul>
+            `);
+
+                }
             })
             .on("mouseout", function (event, d) {
                 d3.select(this).style("stroke", "none");
+            })
+            
+
+            .on("click", function (event, d) {
+                event.stopPropagation(); // Prevent clicking background from resetting zoom
+
+                // bar level circles should not be zoomed in 
+                if (d.depth !== vis.maxDepth) {
+                    vis.zoom(event, d);
+                }
             });
 
-        // modifed from https://observablehq.com/@d3/zoomable-circle-packing
-        // Copyright 2021-2023 Observable, Inc.
-        vis.continentlables = vis.svg.append("g")
+        // generate lables for each continemt 
+        vis.label = vis.node.append("g")
             .style("font", "20px sans-serif")
             .attr("pointer-events", "none")
             .attr("text-anchor", "middle")
@@ -157,16 +154,27 @@ class CirclePackedChart {
             .join("text")
             .style("fill-opacity", d => (d.parent === vis.rootNode) ? 1 : 0)  // if parent is rootnode (the first layer)
             .style("display", d => d.parent === vis.rootNode ? "inline" : "none")
-            .attr("x", d => d.x)
-            .attr("y", d => d.y)
             .text(d => d.data.name);
+
+        // https://observablehq.com/@d3/zoomable-circle-packing
+        // Create the zoom behavior and zoom immediately in to the initial focus node.
+        vis.svg.on("click", (event) => vis.zoom(event, vis.rootNode));
+
+        vis.curZoomedNode = vis.rootNode; // initialized
+
+        vis.zoomTo([vis.curZoomedNode.x, vis.curZoomedNode.y, vis.curZoomedNode.r * 2])
+
+
+        // return svg.node();
+
 
     };
 
+    // render lengend for color and correspoding rating range 
     renderLegend() {
         let vis = this;
 
-        // use of getting number from color scale and use of invertExtent() generated through chatgpt4o
+        // use of getting number from color scale and use of invertExtent() generated through Chatgpt4o
         vis.legendQuatData = vis.colorScale.range().map(color => {
             return {
                 color: color,
@@ -181,7 +189,7 @@ class CirclePackedChart {
             .attr('width', vis.config.legendWidth)
             .attr('height', vis.config.legendHeight * 4)
             .style('fill', 'white')
-            .attr("transform", `translate(${vis.width - vis.config.legendWidth - 100}, 20)`);
+            .attr("transform", `translate(${vis.width / 2 - 100}, ${- vis.height / 2 + vis.config.margin.top})`);
 
         // Create a group for each legend element
         vis.legendElement = vis.legendgroup.selectAll(".legend-element")
@@ -213,6 +221,96 @@ class CirclePackedChart {
             .style("font", "16px sans-serif")
             .style("font-weight", "bold")
             .text("Ratings");
+
+    };
+
+    // create hierarchy in data
+    // company_continent -> company_location -> company maunfacture -> specific_bean_origin_or_bar_name
+    // learned from tutorial but did not resue code: https://observablehq.com/d/5685044cf69fabd4
+    createHierarchyData() {
+        let vis = this;
+        
+        vis.hierarchyData = { name: "DefaultView", children: [] };
+
+        // group data into nested groups
+        vis.groupeData = d3.groups(vis.data, d => d.company_continent, d => d.company_location, d => d.company_manufacturer);
+
+        // reformat data into nest object with name and childen 
+        vis.groupeData.forEach(([continent, country]) => {
+            // continent node
+            vis.continentNode = {
+                name: continent,
+                children: []
+            };
+            // country node 
+            country.forEach(([country, company]) => {
+                vis.countryNode = {
+                    name: country,
+                    children: []
+                };
+                // company node
+                company.forEach(([company, bars]) => {
+                    // for debug 
+                    // console.log("company in grouped", company)  
+                    // console.log("bars in grouped", bars)
+                    vis.companyNode = {
+                        name: company,
+                        children: bars.map(d => ({
+                            name: d.ref, // unique reference number 
+                            barName: d.specific_bean_origin_or_bar_name,
+                            rating: +d.rating,
+                            percentage: d.cocoa_percent,
+                            manuf: d.company_manufacturer,
+                            manufCountry: d.company_location,
+                            manufContinent: d.company_continent
+                        }))
+                    };
+                    vis.countryNode.children.push(vis.companyNode);
+                });
+                vis.continentNode.children.push(vis.countryNode);
+            });
+            vis.hierarchyData.children.push(vis.continentNode);
+        })
+    }
+
+    // zoom mechinsm
+    zoomTo(v) {
+        let vis = this;
+        // v = {focus.x, focus.y, focus.r * 2}
+        const k = (vis.width-vis.config.svgPadding) / v[2]; // scaling factor based on radius 
+
+        vis.curZoomedView = v; // what is view
+
+        vis.circles.attr("transform", d => `translate(${(d.x - v[0]) * k},${(d.y - v[1]) * k})`);
+        vis.circles.attr("r", d => d.r * k);
+        vis.label.attr("transform", d => `translate(${(d.x - v[0]) * k},${(d.y - v[1]) * k})`);
+    }
+
+    zoom(event, d) {
+        let vis = this;
+
+        vis.curZoomedNode = d;
+        console.log(vis.curZoomedNode, vis.curZoomedNode.x, vis.curZoomedNode.y, vis.curZoomedNode.r) // for debug 
+
+        const transition = vis.svg.transition()
+            .duration(event.altKey ? 7500 : 750)
+            .tween("zoom", d => {
+                const i = d3.interpolateZoom(vis.curZoomedView, [vis.curZoomedNode.x, vis.curZoomedNode.y, vis.curZoomedNode.r * 2]);
+                return t => vis.zoomTo(i(t));
+            });
+
+        vis.label
+            .filter(function (d) {
+                return d.parent === vis.curZoomedNode || this.style.display === "inline";
+            })
+            .transition(transition)
+            .style("fill-opacity", d => d.parent === vis.curZoomedNode ? 1 : 0)
+            .on("start", function (d) {
+                if (d.parent === vis.curZoomedNode) this.style.display = "inline";
+            })
+            .on("end", function (d) {
+                if (d.parent !== vis.curZoomedNode) this.style.display = "none";
+            });
     }
 
 }
