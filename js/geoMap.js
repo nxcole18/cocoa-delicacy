@@ -138,7 +138,6 @@ class GeoMap {
         .attr('d', vis.geoPath);
 
     // Append companies
-    // TODO: add stickers
     const geoCompanySymbols = vis.chart.selectAll('.geo-company-symbol')
         .data(vis.companyBeanMap)
       .join('image')
@@ -163,7 +162,6 @@ class GeoMap {
       });
 
     // Append bean origin locations
-    // TODO: add stickers
     const geoBeanSymbols = vis.chart.selectAll('.geo-bean-symbol')
         .data(vis.filteredMap)
       .join('image')
@@ -222,7 +220,7 @@ class GeoMap {
           
           // Compute control point for smooth curve
           const cx = (x1 + x2) / 2; // Midpoint x
-          const cy = Math.min(y1, y2) - 20; // Move curve upwards
+          const cy = Math.min(y1, y2) - 10; // Move curve upwards
 
           return `M ${x1},${y1} Q ${cx},${cy} ${x2},${y2}`;
       });
