@@ -95,6 +95,7 @@ references https://www.youtube.com/watch?v=KAG5wNPdoTw */
     font-weight: bold;    
     cursor: pointer;
     font-family: Georgia, serif;
+    box-shadow: 3px 3px 3px 0px rgba(58, 57, 57, 0.5);
 }
 
 /* Tooltip and geo css adapted from tutorial 6 */
