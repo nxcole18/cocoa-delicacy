@@ -65,6 +65,20 @@ references https://www.youtube.com/watch?v=KAG5wNPdoTw */
     flex: 8;
 }
 
+/* make the continent icon shake, delete if dont like it */
+/* adapted from chatgpt */
+@keyframes shake {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(-3px, -1px); }
+    50% { transform: translate(2px, 1px); }
+    75% { transform: translate(-3px, -1px); }
+    100% { transform: translate(0, 0); }
+  }
+  
+.geo-company-symbol:hover {
+    animation: shake 0.5s ease-in-out;
+}  
+
 /* Bar chart and dropdown container 20% of the width*/
 #barchart-container {
     display: flex;
