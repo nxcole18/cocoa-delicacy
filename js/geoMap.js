@@ -122,6 +122,37 @@ class GeoMap {
     vis.renderVis();
   }
 
+  // set tooltip position so it doesn't overflow the page
+  // adapted from chatgpt
+  setTooltipPosition(event, tooltipSelector, containerSelector, padding = 10) {
+    const tooltip = d3.select(tooltipSelector);
+    const tooltipNode = tooltip.node();
+    const container = document.querySelector(containerSelector);
+    const bounds = container.getBoundingClientRect();
+  
+    const tooltipWidth = tooltipNode.offsetWidth;
+    const tooltipHeight = tooltipNode.offsetHeight;
+  
+    let mouseX = event.pageX;
+    let mouseY = event.pageY;
+  
+    let left = mouseX + padding;
+    let top = mouseY + padding;
+  
+    if (left + tooltipWidth > bounds.right) {
+      left = mouseX - tooltipWidth - padding;
+    }
+  
+    if (top + tooltipHeight > bounds.bottom) {
+      top = mouseY - tooltipHeight - padding;
+    }
+  
+    tooltip
+      .style('left', `${left}px`)
+      .style('top', `${top}px`);
+  }
+  
+
   renderVis() {
     let vis = this;
 
@@ -219,11 +250,12 @@ class GeoMap {
         .on('mousemove', (event, d) => {
             d3.select('#tooltip')
                 .style('display', 'block')
-                .style('left', `${event.pageX + vis.config.tooltipPadding}px`)
-                .style('top', `${event.pageY + vis.config.tooltipPadding}px`)
+                // .style('left', `${event.pageX + vis.config.tooltipPadding}px`)
+                // .style('top', `${event.pageY + vis.config.tooltipPadding}px`)
                 .html(`
                     <div class="tooltip-title">Importer location: ${d.companyContinent}</div>
                 `);
+            this.setTooltipPosition(event, '#tooltip', '#dashboard1', vis.config.tooltipPadding);
         })
         .on('mouseleave', () => {
             d3.select('#tooltip').style('display', 'none');
@@ -232,13 +264,12 @@ class GeoMap {
     // Tooltip event listeners for bean origins
     geoBeanSymbols
       .on('mousemove', (event, d) => {
-          d3.select('#tooltip')
-              .style('display', 'block')
-              .style('left', `${event.pageX + vis.config.tooltipPadding}px`)
-              .style('top', `${event.pageY + vis.config.tooltipPadding}px`)
-              .html(`
-                  <div class="tooltip-title">Bean Origin: ${d.beanOrigin}</div>
-              `);
+        d3.select('#tooltip')
+        .style('display', 'block')
+        .html(`
+            <div class="tooltip-title">Exporter location: ${d.beanOrigin}</div>
+        `);
+        this.setTooltipPosition(event, '#tooltip', '#dashboard1', vis.config.tooltipPadding);
       })
       .on('mouseleave', () => {
           d3.select('#tooltip').style('display', 'none');
