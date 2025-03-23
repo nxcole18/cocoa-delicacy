@@ -28,7 +28,7 @@ references https://www.youtube.com/watch?v=KAG5wNPdoTw */
 
 #dashboard1 {
     /* Colour picked from https://www.color-hex.com/color-palette/5253 */
-    background-color: #fefefe;
+    background-color: #f6edce;
 }
 
 #dashboard2 {
@@ -55,17 +55,14 @@ references https://www.youtube.com/watch?v=KAG5wNPdoTw */
 
 .barchart-map-container {
     display: flex;
-    gap: 70px; 
-    align-items: flex-start; 
-    height: 100%; 
-    margin-top: 180px;
-    margin-left: 200px;
+    gap: 50px; 
+    align-items: center; 
+    justify-content: center;
 }
 
 /* Map gets 80% of the width */
 #map {
     flex: 8;
-    min-width: 600px;
 }
 
 /* Bar chart and dropdown container 20% of the width*/
@@ -74,15 +71,11 @@ references https://www.youtube.com/watch?v=KAG5wNPdoTw */
     flex-direction: column;
     align-items: center;
     flex: 2;
-    min-width: 200px;
-}
-
-#barchart {
-    /* min-width: 500px; */
 }
 
 .bar {
-    fill: #65463e;
+    fill: #5c2f27;
+    opacity: 0.8;
 }
 
 /* Dropdown styling */
@@ -95,13 +88,20 @@ references https://www.youtube.com/watch?v=KAG5wNPdoTw */
 
 /* Tooltip and geo css adapted from tutorial 6 */
 .geo-path {
-    fill: #C9BEB1;
+    fill: #5c2f27;
+    opacity: 0.4;
 }
 
 .geo-boundary-path {
     stroke: #fff;
     fill: none;
     stroke-width: 0.4;
+}
+
+.geo-line {
+    stroke: #3a170d;
+    stroke-width: 1.5;
+    opacity: 0.8;
 }
 
 #tooltip {

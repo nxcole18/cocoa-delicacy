@@ -10,7 +10,7 @@ class GeoMap {
   constructor(_config, _geoData, _companyBeanMap, _barChart) {
     this.config = {
       parentElement: _config.parentElement,
-      containerWidth: _config.containerWidth || 800,
+      containerWidth: _config.containerWidth || 750,
       containerHeight: _config.containerHeight || 350,
       margin: _config.margin || {top: 0, right: 0, bottom: 0, left: 0},
       tooltipPadding: 10
@@ -101,7 +101,7 @@ class GeoMap {
 
   updateVis() {
     let vis = this;
-
+    // TODO: cite the countries-50m.json
     // vis.symbolScale.domain(d3.extent(vis.data, d => d.visitors));
 
     vis.renderVis();
@@ -211,9 +211,8 @@ class GeoMap {
     const linesEnter = lines.enter().append('path')
       .attr('class', 'geo-line')
       .attr('fill', 'none')
-      .attr('stroke', '#65463E')
-      .attr('stroke-width', 1.5)
-      .attr('opacity', 0.5)
+      // .attr('stroke-width', 1.5)
+      // .attr('opacity', 0.5)
       .attr('d', d => {
         const [x, y] = vis.projection(d.source);
         return `M ${x},${y} Q ${x},${y} ${x},${y}`;

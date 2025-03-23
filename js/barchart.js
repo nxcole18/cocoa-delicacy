@@ -12,7 +12,8 @@ class Barchart {
           parentElement: _config.parentElement,
           containerWidth: 400,
           containerHeight: 300,
-          margin: {top: 50, right: 50, bottom: 50, left: 100},
+          margin: {top: 50, right: 50, bottom: 50, left: 120},
+          tooltipPadding: 10
         }
         this.data = _data;
         this.filteredData = _data.find(d => d.continent === "World").beanOrigins;
@@ -124,19 +125,6 @@ class Barchart {
         const bars = vis.chart.selectAll('.bar')
             .data(vis.filteredData, d => d.country);
 
-        // const barsEnter = bars.enter()
-        //     .append('rect')
-        //     .attr('class', 'bar')
-        //     .attr('x', 0)
-        //     .attr('y', d => vis.yScale(d.country))
-        //     .attr('width', d => vis.xScale(d.count))
-        //     .attr('height', vis.yScale.bandwidth())
-
-        // bars.merge(barsEnter)
-        //     .transition()
-        //     .duration(1000)
-        //     .attr('width', d => vis.xScale(d.count));
-
         // left to right transition
         // Code referenced from chatgpt
         const barsEnter = bars.enter()
@@ -146,6 +134,25 @@ class Barchart {
         .attr('y', d => vis.yScale(d.country))
         .attr('width', 0)  // Start with zero width
         .attr('height', vis.yScale.bandwidth())
+
+        // on hover
+        barsEnter.on('mouseover', function(event, d) {
+            d3.select(this)
+            .attr('stroke', 'black')
+            .attr('stroke-width', 2)
+            // tooltip code referenced tutorial
+            d3.select('#tooltip')
+            .style('display', 'block')
+            .style('left', `${event.pageX + vis.config.tooltipPadding}px`)
+            .style('top', `${event.pageY + vis.config.tooltipPadding}px`)
+            .html(`
+                <div class="tooltip-title">Times selected: ${d.count}</div>
+            `);
+        }).on('mouseleave', function(event, d){
+            d3.select(this)
+                .attr('stroke', 'none');
+            d3.select('#tooltip').style('display', 'none');
+        })
 
         bars.merge(barsEnter)
         .transition()
