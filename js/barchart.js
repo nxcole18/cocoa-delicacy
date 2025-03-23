@@ -59,7 +59,7 @@ class Barchart {
         .attr('x', vis.width - 200)
         .attr('y', vis.height + 30)
         .style('text-anchor', 'start')
-        .text('Times Selected per Exporter Country')
+        .text('Times Selected in one specific continent')
         .style('font-size', '14px')
         .style('font-weight', 'bold')
         .style('stroke', '#3a170d');

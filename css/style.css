@@ -75,6 +75,12 @@ references https://www.youtube.com/watch?v=KAG5wNPdoTw */
     opacity: 0.8;
 }
 
+.axis {
+    stroke: #3a170d;
+    stroke-width: 0.5;
+    font-family: Georgia, serif;
+}
+
 /* Dropdown styling */
 #continent-select {
     margin-left: 100px;
@@ -98,8 +104,9 @@ references https://www.youtube.com/watch?v=KAG5wNPdoTw */
 }
 
 .geo-boundary-path {
-    stroke: #fff;
+    stroke: #5c2f27;
     fill: none;
+    opacity: 0.8;
     stroke-width: 0.4;
 }
 
