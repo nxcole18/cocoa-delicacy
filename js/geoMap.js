@@ -11,7 +11,7 @@ class GeoMap {
     this.config = {
       parentElement: _config.parentElement,
       containerWidth: _config.containerWidth || 750,
-      containerHeight: _config.containerHeight || 350,
+      containerHeight: _config.containerHeight || 325,
       margin: _config.margin || {top: 0, right: 0, bottom: 0, left: 0},
       tooltipPadding: 10
     }
@@ -60,13 +60,15 @@ class GeoMap {
       .attr('dy', '1em') // Adjust vertical alignment
       .style('text-anchor', 'middle') // Center text
       .text('Chocolate Importer & Exporter Map')
-      .style('font-size', '16px')
-      .style('font-weight', 'bold');
+      .style('font-size', '20px')
+      .style('font-weight', 'bold')
+      .style('stroke', '#3a170d');
 
     // Append static legend group
     vis.legend = vis.chart.append('g')
         .attr('class', 'map-legend')
-        .attr('transform', `translate(${vis.width - 200}, ${vis.height - 50})`); // Position at bottom-right
+        .attr('transform', `translate(${vis.width - 200}, ${vis.height - 45})`) // Position at bottom-right
+        .style('stroke', '#3a170d')
 
     // Importer symbol (Chocolate Icon)
     vis.legend.append('image')
@@ -137,7 +139,45 @@ class GeoMap {
         .attr('class', 'geo-boundary-path')
         .attr('d', vis.geoPath);
 
-    // Append companies
+    const lines = vis.chart.selectAll('.geo-line')
+        .data(vis.filteredMap, d => d.beanOrigin); // Add key if possible
+  
+    // ENTER
+    const linesEnter = lines.enter().append('path')
+        .attr('class', 'geo-line')
+        .attr('fill', 'none')
+        // .attr('stroke-width', 1.5)
+        // .attr('opacity', 0.5)
+        .attr('d', d => {
+          const [x, y] = vis.projection(d.source);
+          return `M ${x},${y} Q ${x},${y} ${x},${y}`;
+        });
+  
+    // MERGE
+    // transition code copied from chatgpt for the shooting out effect
+    linesEnter.merge(lines)
+      .attr('d', d => {
+        const [x1, y1] = vis.projection(d.source);
+        const [x2, y2] = vis.projection(d.target);
+        const cx = (x1 + x2) / 2;
+        const cy = Math.min(y1, y2) - 10;
+        return `M ${x1},${y1} Q ${cx},${cy} ${x2},${y2}`;
+      })
+      .each(function() {
+        const path = d3.select(this);
+        const length = this.getTotalLength();
+        path
+          .attr('stroke-dasharray', length)
+          .attr('stroke-dashoffset', length)
+          .transition()
+          .duration(1000)
+          .attr('stroke-dashoffset', 0);
+      });
+
+    // EXIT
+    lines.exit().remove();
+
+    // Append continents
     const geoCompanySymbols = vis.chart.selectAll('.geo-company-symbol')
         .data(vis.companyBeanMap)
       .join('image')
@@ -203,44 +243,5 @@ class GeoMap {
       .on('mouseleave', () => {
           d3.select('#tooltip').style('display', 'none');
       });  
-
-    const lines = vis.chart.selectAll('.geo-line')
-      .data(vis.filteredMap, d => d.beanOrigin); // Add key if possible
-
-    // ENTER
-    const linesEnter = lines.enter().append('path')
-      .attr('class', 'geo-line')
-      .attr('fill', 'none')
-      // .attr('stroke-width', 1.5)
-      // .attr('opacity', 0.5)
-      .attr('d', d => {
-        const [x, y] = vis.projection(d.source);
-        return `M ${x},${y} Q ${x},${y} ${x},${y}`;
-      });
-
-    // MERGE
-    // transition code copied from chatgpt for the shooting out effect
-    linesEnter.merge(lines)
-    .attr('d', d => {
-      const [x1, y1] = vis.projection(d.source);
-      const [x2, y2] = vis.projection(d.target);
-      const cx = (x1 + x2) / 2;
-      const cy = Math.min(y1, y2) - 10;
-      return `M ${x1},${y1} Q ${cx},${cy} ${x2},${y2}`;
-    })
-    .each(function() {
-      const path = d3.select(this);
-      const length = this.getTotalLength();
-
-      path
-        .attr('stroke-dasharray', length)
-        .attr('stroke-dashoffset', length)
-        .transition()
-        .duration(1000)
-        .attr('stroke-dashoffset', 0);
-    });
-
-    // EXIT
-    lines.exit().remove();
   }
 }

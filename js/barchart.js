@@ -11,8 +11,8 @@ class Barchart {
         this.config = {
           parentElement: _config.parentElement,
           containerWidth: 400,
-          containerHeight: 300,
-          margin: {top: 50, right: 50, bottom: 50, left: 120},
+          containerHeight: 350,
+          margin: {top: 50, right: 50, bottom: 40, left: 105},
           tooltipPadding: 10
         }
         this.data = _data;
@@ -61,7 +61,8 @@ class Barchart {
         .style('text-anchor', 'start')
         .text('Times Selected per Exporter Country')
         .style('font-size', '14px')
-        .style('font-weight', 'bold');
+        .style('font-weight', 'bold')
+        .style('stroke', '#3a170d');
 
         vis.chart.append('text')
         .attr('class', 'y-axis-title')
@@ -70,17 +71,20 @@ class Barchart {
         .style('text-anchor', 'start')
         .text('Exporter Country')
         .style('font-size', '14px')
-        .style('font-weight', 'bold');
+        .style('font-weight', 'bold')
+        .style('stroke', '#3a170d');
 
         // Append chart title
         vis.chart.append('text')
         .attr('class', 'chart-title')
-        .attr('x', 20)
+        .attr('x', -10)
         .attr('y', -30)
         .style('text-anchor', 'start')
         .text('Popularity of Exporter Countries')
-        .style('font-size', '16px')
-        .style('font-weight', 'bold');
+        .style('font-size', '20px')
+        .style('font-weight', 'bold')
+        .style('stroke', '#3a170d');
+
 
         vis.updateVis();
     }
