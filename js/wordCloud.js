@@ -13,17 +13,17 @@ class WordCloud {
                   containerWidth: 500,
                   containerHeight: 500,
                   margin: {
-                        top: 15,
-                        right: 15,
-                        bottom: 20,
-                        left: 25
+                        top: 10,
+                        right: 13,
+                        bottom: 10,
+                        left: 10
                   },
                   fontMin: 6,
                   fontMax: 46,
             }
             this.data = _data;
-            // this.uniqueWords = [];
             this.words = [];
+            this.selectedWords = [];
             this.updateWords();
             this.initVis();
       }
@@ -75,6 +75,14 @@ class WordCloud {
              * Bind data to visual elements
              */
             let vis = this;
+
+            // Add chart title
+            vis.title = vis.svg.append("text")
+                  .attr("class", "wordcloud-title")
+                  .attr("font-family", "Lucida Console, Courier, monospace") // References https://observablehq.com/@contervis/clickable-word-cloud
+                  .attr("x",  5)
+                  .attr("y", 15)
+                  .text("Top 30 Chocolate Flavours");
                         
             // The following cloud implementation references
             // https://d3-graph-gallery.com/graph/wordcloud_size.html
@@ -90,38 +98,19 @@ class WordCloud {
                   .fontSize(d => vis.fontScale(d.count))
                   .on("end", words => {
                         words.forEach(w => {
-                              // format of a word object w here is
-                              // {
-                              //       "key": "light color",
-                              //       "count": 12,
-                              //       "font": "serif",
-                              //       "style": "normal",
-                              //       "weight": "normal",
-                              //       "rotate": 0,
-                              //       "size": 6,
-                              //       "padding": 3,
-                              //       "width": 64,
-                              //       "height": 12,
-                              //       "xoff": 1632,
-                              //       "yoff": 92,
-                              //       "x1": 32,
-                              //       "y1": 5,
-                              //       "x0": -32,
-                              //       "y0": -6,
-                              //       "hasText": true,
-                              //       "x": -36,
-                              //       "y": -96
-                              //   }
-                              // console.log(w);
                               vis.svg.append('text')
                                     .text(w.key)
+                                    .attr("class", "text")
                                     .attr("font-size", w.size)
                                     .attr("font", w.font)
                                     .attr("font-family", "Lucida Console, Courier, monospace") // References https://observablehq.com/@contervis/clickable-word-cloud
                                     .attr("transform", `translate(${w.x + vis.config.width/2 - 10},${w.y + vis.config.height/2 + 10}) rotate(${w.rotate})`);
                         });
-                  });
+                  })
+                  .on("")
+                  // Can only click/select 3 flavours max; change colours
             vis.layout.start();
+
       }
 
       updateWords() {

@@ -67,6 +67,16 @@ references https://www.youtube.com/watch?v=KAG5wNPdoTw */
     align-items: center;
 }
 
+.text:hover {
+    font-weight: bolder;
+    fill: #903b0d;
+}
+
+.wordcloud-title {
+    font-weight: bold;
+    font-size: 20;
+}
+
 /* END of css added for dashboard 3 */
 
 .barchart-map-container {
