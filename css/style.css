@@ -52,7 +52,6 @@ references https://www.youtube.com/watch?v=KAG5wNPdoTw */
 /* END of css added for dashboard 3 */
 
 /* START of css for dashboard 1 */
-
 .barchart-map-container {
     display: flex;
     gap: 30px; 
@@ -70,11 +69,13 @@ references https://www.youtube.com/watch?v=KAG5wNPdoTw */
     flex: 2;
 }
 
+/* barchart styling */
 .bar {
     fill: #5c2f27;
     opacity: 0.8;
 }
 
+/* axis styling */
 .axis {
     stroke: #3a170d;
     stroke-width: 0.5;
@@ -98,7 +99,7 @@ references https://www.youtube.com/watch?v=KAG5wNPdoTw */
     box-shadow: 3px 3px 3px 0px rgba(58, 57, 57, 0.5);
 }
 
-/* Tooltip and geo css adapted from tutorial 6 */
+/* Tooltip and geo map styling code adapted from tutorial 6 d3-symbol-map*/
 .geo-path {
     fill: #5c2f27;
     opacity: 0.4;
@@ -135,7 +136,6 @@ references https://www.youtube.com/watch?v=KAG5wNPdoTw */
     font-size: 14px;
     font-weight: 600;
 }
-
 /* END of css for dashboard 1 */
 
 

@@ -1,4 +1,4 @@
-// Code adpated from tutorial 6:
+// Code structure adpated from tutorial 6 d3-symbol-map:
 // https://codesandbox.io/p/sandbox/github/UBC-InfoVis/2021-436V-examples/tree/master/d3-symbol-map?file=%2Fdata%2Fworld_wonders.csv%3A8%2C47
 class GeoMap {
 
@@ -23,13 +23,9 @@ class GeoMap {
     this.initVis();
   }
   
-  /**
-   * We initialize scales/axes and append static elements, such as axis titles.
-   */
   initVis() {
     let vis = this;
 
-    // Calculate inner chart size. Margin specifies the space around the actual chart.
     vis.width = vis.config.containerWidth - vis.config.margin.left - vis.config.margin.right;
     vis.height = vis.config.containerHeight - vis.config.margin.top - vis.config.margin.bottom;
 
@@ -38,11 +34,11 @@ class GeoMap {
         .attr('width', vis.config.containerWidth)
         .attr('height', vis.config.containerHeight);
 
-    // Append group element that will contain our actual chart 
-    // and position it according to the given margin config
+    // Append svg
     vis.chart = vis.svg.append('g')
         .attr('transform', `translate(${vis.config.margin.left},${vis.config.margin.top})`);
 
+    // Map projection follows tutorial 6 d3-symbol-map example:
     // Defines the scale and translate of the projection so that the geometry fits within the SVG area
     // We crop Antartica because it takes up a lot of space that is not needed for our data
     vis.projection = d3.geoEquirectangular()
@@ -54,15 +50,15 @@ class GeoMap {
 
     // Append map title
     vis.chart.append('text')
-      .attr('class', 'map-title')
-      .attr('x', vis.width / 2) // Center horizontally
-      .attr('y', -5) // Move slightly above the map
-      .attr('dy', '1em') // Adjust vertical alignment
-      .style('text-anchor', 'middle') // Center text
-      .text('Chocolate Importer & Exporter Map')
-      .style('font-size', '20px')
-      .style('font-weight', 'bold')
-      .style('stroke', '#3a170d');
+        .attr('class', 'map-title')
+        .attr('x', vis.width / 2) // Center horizontally
+        .attr('y', -5) // Move slightly above the map
+        .attr('dy', '1em') // Vertical alignment
+        .style('text-anchor', 'middle') // Center text
+        .text('Chocolate Importer & Exporter Map')
+        .style('font-size', '20px')
+        .style('font-weight', 'bold')
+        .style('stroke', '#3a170d');
 
     // Append static legend group
     vis.legend = vis.chart.append('g')
@@ -103,15 +99,12 @@ class GeoMap {
 
   updateVis() {
     let vis = this;
-    // TODO: cite the countries-50m.json
-    // vis.symbolScale.domain(d3.extent(vis.data, d => d.visitors));
-
     vis.renderVis();
   }
 
+  // Filter function for continent selection
   filterByContinent(continent) {
     let vis = this;
-    // Filter the companyBeanMap by the selected continent
     if (continent === "World"){
       vis.filteredMap = vis.companyBeanMap;
     } else {
@@ -122,8 +115,8 @@ class GeoMap {
     vis.renderVis();
   }
 
-  // set tooltip position so it doesn't overflow the page
-  // adapted from chatgpt
+  // Set tooltip position so it is not cut off on the edge of screen
+  // Code adapted from chatgpt
   setTooltipPosition(event, tooltipSelector, containerSelector, padding = 10) {
     const tooltip = d3.select(tooltipSelector);
     const tooltipNode = tooltip.node();
@@ -171,21 +164,19 @@ class GeoMap {
         .attr('d', vis.geoPath);
 
     const lines = vis.chart.selectAll('.geo-line')
-        .data(vis.filteredMap, d => d.beanOrigin); // Add key if possible
+        .data(vis.filteredMap, d => d.beanOrigin); 
   
     // ENTER
     const linesEnter = lines.enter().append('path')
         .attr('class', 'geo-line')
         .attr('fill', 'none')
-        // .attr('stroke-width', 1.5)
-        // .attr('opacity', 0.5)
         .attr('d', d => {
           const [x, y] = vis.projection(d.source);
           return `M ${x},${y} Q ${x},${y} ${x},${y}`;
         });
   
     // MERGE
-    // transition code copied from chatgpt for the shooting out effect
+    // Code copied from chatgpt for the shooting out effect
     linesEnter.merge(lines)
       .attr('d', d => {
         const [x1, y1] = vis.projection(d.source);
@@ -209,7 +200,7 @@ class GeoMap {
     lines.exit().remove();
 
     // Append continents
-    const geoCompanySymbols = vis.chart.selectAll('.geo-company-symbol')
+    const geoContinentSymbols = vis.chart.selectAll('.geo-company-symbol')
         .data(vis.companyBeanMap)
       .join('image')
         .attr('class', 'geo-company-symbol')
@@ -246,12 +237,10 @@ class GeoMap {
         .attr('height', 10)
 
     // Tooltip event listeners for companies
-    geoCompanySymbols
+    geoContinentSymbols
         .on('mousemove', (event, d) => {
             d3.select('#tooltip')
                 .style('display', 'block')
-                // .style('left', `${event.pageX + vis.config.tooltipPadding}px`)
-                // .style('top', `${event.pageY + vis.config.tooltipPadding}px`)
                 .html(`
                     <div class="tooltip-title">Importer location: ${d.companyContinent}</div>
                 `);

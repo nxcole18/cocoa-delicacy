@@ -1,6 +1,5 @@
-// Code adapted from tutorial 2 and tutorial 6:
+// Code structure adapted from tutorial 6 d3-symbol-map:
 // https://codesandbox.io/p/sandbox/github/UBC-InfoVis/2021-436V-examples/tree/master/d3-symbol-map?file=%2Fdata%2Fworld_wonders.csv%3A8%2C47
-// https://codesandbox.io/p/sandbox/github/UBC-InfoVis/2021-436V-examples/tree/master/d3-static-bar-chart?file=%2Fjs%2Fmain.js%3A8%2C26
 import { processChocolateData, getTopBeanOriginCountries } from './barchartAndMapDataProcessing.js';
 
 Promise.all([
@@ -19,7 +18,7 @@ Promise.all([
   // Idea to pass in the barchart referenced chatgpt
   const geoMap = new GeoMap({ parentElement: '#map' }, map, companyBeanMap, barChart);
 
-  // barchart+map filter
+  // Barchart+map filtering listener
   document.getElementById('continent-select').addEventListener('change', (event) => {
     const selectedContinent = event.target.value;
     barChart.filterByContinent(selectedContinent);
