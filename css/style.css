@@ -44,10 +44,6 @@ references https://www.youtube.com/watch?v=KAG5wNPdoTw */
 
 
 /* BELOW are added for dashboard 3 */
-    
-/* .margin-bottom {
-      margin-bottom: 10px;
-} */
 
 .vertical-container {
     border: solid gray;
@@ -58,6 +54,7 @@ references https://www.youtube.com/watch?v=KAG5wNPdoTw */
     vertical-align: middle;
 
     display: flex;
+    /* https://developer.mozilla.org/en-US/docs/Web/CSS/flex-direction */
     flex-direction: column;
 }
 

@@ -15,8 +15,8 @@ class radarChart {
             console.log(document.getElementsByClassName('radar-container')[0].offsetHeight *0.9);
             this.config = {
                   parentElement: _config.parentElement,
-                  containerWidth: document.getElementsByClassName('radar-container')[0].offsetWidth *0.9, //250,
-                  containerHeight: document.getElementsByClassName('radar-container')[0].offsetHeight *0.9, //250,
+                  containerWidth: document.getElementsByClassName('radar-container')[0].offsetWidth *0.9,
+                  containerHeight: document.getElementsByClassName('radar-container')[0].offsetHeight *0.9,
                   // containerWidth: 250,
                   // containerHeight: 250,
                   margin: {
@@ -115,7 +115,7 @@ class radarChart {
                         .attr("class", "ticklabel")
                         .attr("x", (vis.config.containerWidth / 2) + 1.5)
                         .attr("y", d => vis.config.containerHeight / 2 - (vis.config.axisLength * (d * 0.01)))
-                        .attr("font-size", 8)
+                        .attr("font-size", 7)
                         .attr("fill", "#54422b") // dark brown
                         .text(d => { 
                               // format labels to percentage
@@ -135,6 +135,8 @@ class radarChart {
                   };
             });
 
+            console.log(vis.featureData);
+
             // draw axis line
             vis.lines = vis.svg.selectAll("line")
                   .data(vis.featureData)
@@ -149,9 +151,22 @@ class radarChart {
             vis.axisLabels = vis.svg.selectAll(".axislabel")
                   .data(vis.featureData) // [{name: 'Beans', angle: x, line_coord: {…}, label_coord: {…}} ...]
                   .join('text')
-                        .attr("x", d => d.label_coord.x - 17)
-                        .attr("font-size", 13)
-                        .attr("y", d => d.label_coord.y - 2)
+                        // .attr("x", d => d.label_coord.x - 17)
+                        .attr("x", d => d.label_coord.x)
+                        // .attr("y", d => d.label_coord.y - 2)
+                        .attr("y", d => d.label_coord.y)
+                        .attr("text-anchor", d => {
+                              if (d.angle < 2)
+                                    return "middle";
+                              else if (d.angle < 5)
+                                    return "end";
+                              else
+                                    return "start";
+                              
+                        })
+                        // .attr("lengthAdjust", "spacingAndGlyphs")
+                        // .attr("textLength", 25)
+                        .attr("font-size", 10)
                         .text(d => d.name);
 
             let line = d3.line()
