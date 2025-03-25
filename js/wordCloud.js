@@ -1,3 +1,5 @@
+// import flavourSelectionUpdate from './js/main.js';
+
 class WordCloud {
 
       // Class structure adapted from the programming assignment 2
@@ -22,8 +24,9 @@ class WordCloud {
                   fontMax: 46,
             }
             this.data = _data;
-            // this.uniqueWords = [];
             this.words = [];
+            this.selectedFlavours = [];
+            this.currentSelectionIndex = 0;
             this.updateWords();
             this.initVis();
       }
@@ -75,7 +78,7 @@ class WordCloud {
              * Bind data to visual elements
              */
             let vis = this;
-                        
+
             // The following cloud implementation references
             // https://d3-graph-gallery.com/graph/wordcloud_size.html
             // https://observablehq.com/@d3/word-cloud
@@ -118,7 +121,22 @@ class WordCloud {
                                     .attr("font-size", w.size)
                                     .attr("font", w.font)
                                     .attr("font-family", "Lucida Console, Courier, monospace") // References https://observablehq.com/@contervis/clickable-word-cloud
-                                    .attr("transform", `translate(${w.x + vis.config.width/2 - 10},${w.y + vis.config.height/2 + 10}) rotate(${w.rotate})`);
+                                    .attr("transform", `translate(${w.x + vis.config.width / 2 - 10},${w.y + vis.config.height / 2 + 10}) rotate(${w.rotate})`)
+                                    .on("click", function (event, d) {
+                                          const clicked = d3.select(this);
+                                          console.log("clicked ", clicked.text());
+
+                                          if (vis.selectedFlavours.length < 3) {
+                                                vis.selectedFlavours.push(clicked.text());
+                                          } else {
+                                                vis.selectedFlavours[vis.currentSelectionIndex] = clicked.text();
+                                                vis.currentSelectionIndex = vis.currentSelectionIndex + 1 < 3 ? vis.currentSelectionIndex + 1 : 0;
+                                                console.log("nextindex ", vis.currentSelectionIndex);
+                                          }
+
+                                          console.log(vis.selectedFlavours);
+                                          flavourSelectionUpdate(vis.selectedFlavours);
+                                    });
                         });
                   });
             vis.layout.start();

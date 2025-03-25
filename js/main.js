@@ -70,3 +70,7 @@ Promise.all([
 
 })
   .catch(error => console.error(error));
+
+function flavourSelectionUpdate(threeFlavours) {
+  console.log("updated 3 flavours: ", threeFlavours);
+}
