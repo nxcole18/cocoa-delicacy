@@ -11,12 +11,12 @@ class radarChart {
        * @param {Object}
        */
       constructor(_config, _data, _flavour, _mincocoa, _maxcocoa) {
-            console.log(document.getElementsByClassName('radar-container')[0].offsetWidth *0.9);
-            console.log(document.getElementsByClassName('radar-container')[0].offsetHeight *0.9);
+            // console.log(document.getElementsByClassName('radar-container')[0].offsetWidth * 0.9);
+            // console.log(document.getElementsByClassName('radar-container')[0].offsetHeight * 0.9);
             this.config = {
                   parentElement: _config.parentElement,
-                  containerWidth: document.getElementsByClassName('radar-container')[0].offsetWidth *0.9,
-                  containerHeight: document.getElementsByClassName('radar-container')[0].offsetHeight *0.9,
+                  containerWidth: document.getElementsByClassName('radar-container')[0].offsetWidth * 0.9,
+                  containerHeight: document.getElementsByClassName('radar-container')[0].offsetHeight * 0.9,
                   // containerWidth: 250,
                   // containerHeight: 250,
                   margin: {
@@ -70,26 +70,26 @@ class radarChart {
             vis.radialScale = d3.scaleLinear()
                   .domain([0, vis.data.length])
                   .range([0, vis.config.axisLength]);
-            vis.ticks = [vis.data.length/4, (vis.data.length/4)*2, (vis.data.length/4)*3, vis.data.length];
+            vis.ticks = [vis.data.length / 4, (vis.data.length / 4) * 2, (vis.data.length / 4) * 3, vis.data.length];
 
             // The vis.colorScale implementation eferences 
             // https://github.com/UBC-InfoVis/2021-436V-tutorials/blob/570c22b4ca0d42a02869c8e79e0579cf021129e9/5_D3_tutorial/README.md
             vis.colorScale = d3.scaleLinear()
                   .domain([vis.minCocoa, vis.maxCocoa])
                   .range(['#dba75b', '#3a170d']); // Colour picked from https://www.color-hex.com/color-palette/22298
-            
+
             vis.updateVis();
       }
 
       updateVis() {
             let vis = this;
-            
+
             // The implementation of radar chart references
             // https://yangdanny97.github.io/blog/2019/03/01/D3-Spider-Chart
             vis.radialScale.domain([0, vis.data.length]);
-            vis.ticks = [vis.data.length/4, (vis.data.length/4)*2, (vis.data.length/4)*3, vis.data.length];
+            vis.ticks = [vis.data.length / 4, (vis.data.length / 4) * 2, (vis.data.length / 4) * 3, vis.data.length];
             vis.colorScale.domain([vis.minCocoa, vis.maxCocoa]);
-            
+
             vis.renderVis();
       }
 
@@ -99,7 +99,7 @@ class radarChart {
             // The following implementation of radar chart 
             // including vis.circles, vis.labels, vis.featureData, vis.lines, vis.axisLabels, line, and path references
             // the implementation in https://yangdanny97.github.io/blog/2019/03/01/D3-Spider-Chart
-            
+
             vis.circles = vis.svg.selectAll("circle")
                   .data(vis.ticks)
                   .join('circle')
@@ -130,7 +130,7 @@ class radarChart {
                   return {
                         "name": f,
                         "angle": angle,
-                        "line_coord": vis.angleToCoordinate(angle, vis.data.length), 
+                        "line_coord": vis.angleToCoordinate(angle, vis.data.length),
                         "label_coord": vis.angleToCoordinate(angle, vis.data.length + 12) // TODO test with all flavours
                   };
             });

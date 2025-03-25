@@ -6,7 +6,7 @@ references https://www.youtube.com/watch?v=KAG5wNPdoTw */
     height: 100vh;
     overflow-y: scroll;
     scroll-snap-type: y mandatory;
-    
+
     /* The following line references https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-behavior */
     scroll-behavior: smooth;
 }
@@ -23,7 +23,7 @@ references https://www.youtube.com/watch?v=KAG5wNPdoTw */
 
 #landing-page {
     /* Colour picked from https://www.color-hex.com/color-palette/5253 */
-    background-color: #903b0d; 
+    background-color: #903b0d;
 }
 
 #dashboard1 {
@@ -42,16 +42,25 @@ references https://www.youtube.com/watch?v=KAG5wNPdoTw */
     background-color: #f6edce;
 }
 
+#dashboard3 h1 {
+    font-size: 30px;
+}
+
+#dashboard3 p {
+    font-size: 15px;
+}
 
 /* BELOW are added for dashboard 3 */
 
 .vertical-container {
-    border: solid gray;
+    /* border: solid gray; */
     height: 90vh;
     aspect-ratio: 1/3; /* width / height ratio */
-    padding: 4%;
+    padding: 2%;
     justify-content: space-between;
     vertical-align: middle;
+    margin-top: 5vh;
+    margin-bottom: 5vh;
 
     display: flex;
     /* https://developer.mozilla.org/en-US/docs/Web/CSS/flex-direction */
@@ -68,9 +77,9 @@ references https://www.youtube.com/watch?v=KAG5wNPdoTw */
 
 .barchart-map-container {
     display: flex;
-    gap: 70px; 
-    align-items: flex-start; 
-    height: 100%; 
+    gap: 70px;
+    align-items: flex-start;
+    height: 100%;
     margin-top: 180px;
     margin-left: 200px;
 }
@@ -110,7 +119,7 @@ references https://www.youtube.com/watch?v=KAG5wNPdoTw */
 
 /* Tooltip and geo css adapted from tutorial 6 */
 .geo-path {
-    fill: #C9BEB1;
+    fill: #c9beb1;
 }
 
 .geo-boundary-path {
@@ -130,7 +139,7 @@ references https://www.youtube.com/watch?v=KAG5wNPdoTw */
     padding: 8px;
     min-width: 160px;
     color: #333;
-  }
+}
 
 .tooltip-title {
     color: #000;
@@ -141,6 +150,3 @@ references https://www.youtube.com/watch?v=KAG5wNPdoTw */
 .cont-lable {
     text-shadow: 2px 2px 2px white;
 }
-
-
-

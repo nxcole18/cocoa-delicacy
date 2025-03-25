@@ -52,7 +52,7 @@ Promise.all([
   var cocoaPercentPerFlavourGroup = [];
   flavourGroups.keys().forEach(flavour => {
     var p = d3.mean(flavourGroups.get(flavour).map(e => e.cocoa_percent));
-    cocoaPercentPerFlavourGroup.push({flavour: flavour, averagePercent: p});
+    cocoaPercentPerFlavourGroup.push({ flavour: flavour, averagePercent: p });
   });
   const mincocoa = d3.min(cocoaPercentPerFlavourGroup, d => d.averagePercent);
   const maxcocoa = d3.max(cocoaPercentPerFlavourGroup, d => d.averagePercent);
