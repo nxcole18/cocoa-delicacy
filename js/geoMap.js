@@ -179,8 +179,8 @@ class GeoMap {
     // Code copied from chatgpt for the shooting out effect
     linesEnter.merge(lines)
       .attr('d', d => {
-        const [x1, y1] = vis.projection(d.source);
-        const [x2, y2] = vis.projection(d.target);
+        const [x1, y1] = vis.projection(d.target);
+        const [x2, y2] = vis.projection(d.source);
         const cx = (x1 + x2) / 2;
         const cy = Math.min(y1, y2) - 10;
         return `M ${x1},${y1} Q ${cx},${cy} ${x2},${y2}`;
