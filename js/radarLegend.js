@@ -103,8 +103,8 @@ class RadarLegend {
             // Manually calculate tick values
             vis.xLegendAxis.tickValues([
                   extent[0],
-                  parseInt(extent[0] + (extent[1] - extent[0]) / 3),
-                  parseInt(extent[0] + (extent[1] - extent[0]) / 3 * 2),
+                  parseInt(extent[0] + (extent[1] - extent[0]) / 2),
+                  // parseInt(extent[0] + (extent[1] - extent[0]) / 3 * 2),
                   extent[1]
             ]);
 
