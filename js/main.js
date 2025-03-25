@@ -59,9 +59,9 @@ Promise.all([
   const maxcocoa = d3.max(cocoaPercentPerFlavourGroup, d => d.averagePercent);
 
   // Create radarCharts
-  const radar1 = new RadarChart({ parentElement: '#radarchart1' }, chocolate.filter(d => d.most_memorable_characteristic == "sweet"), "sweet", mincocoa, maxcocoa);
-  const radar2 = new RadarChart({ parentElement: '#radarchart2' }, chocolate.filter(d => d.most_memorable_characteristic == "dairy"), "muted", mincocoa, maxcocoa);
-  const radar3 = new RadarChart({ parentElement: '#radarchart3' }, chocolate.filter(d => d.most_memorable_characteristic == "fruity"), "fruity", mincocoa, maxcocoa);
+  const radar1 = new RadarChart({ parentElement: '#radarchart1' }, chocolate, "sweet", mincocoa, maxcocoa);
+  const radar2 = new RadarChart({ parentElement: '#radarchart2' }, chocolate, "muted", mincocoa, maxcocoa);
+  const radar3 = new RadarChart({ parentElement: '#radarchart3' }, chocolate, "fruity", mincocoa, maxcocoa);
 
   // Create wordCloud
   const wordCloud = new WordCloud({ parentElement: '#wordcloud' }, chocolate, [radar1, radar2, radar3]);

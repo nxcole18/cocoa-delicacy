@@ -125,7 +125,7 @@ class WordCloud {
                                     .attr("transform", `translate(${w.x + vis.config.width / 2 - 10},${w.y + vis.config.height / 2 + 10}) rotate(${w.rotate})`)
                                     .on("click", function (event, d) {
                                           const clicked = d3.select(this);
-                                          console.log("clicked ", clicked.text());
+                                          // console.log("clicked ", clicked.text());
 
                                           if (vis.selectedFlavours.length < 3) {
                                                 vis.selectedFlavours.push(clicked.text());
@@ -133,10 +133,7 @@ class WordCloud {
                                                 vis.selectedFlavours[vis.currentSelectionIndex] = clicked.text();
                                           }
 
-                                          // Differentr logic here
-                                          // vis.radars[vis.currentSelectionIndex].updateVisWithNewFlavour(clicked.text());
                                           vis.radars[vis.currentSelectionIndex].updateFlavour(clicked.text());
-                                          // vis.radars[vis.currentSelectionIndex].updateVis();
                                           vis.currentSelectionIndex = vis.currentSelectionIndex + 1 < 3 ? vis.currentSelectionIndex + 1 : 0;
                                     });
                         });
