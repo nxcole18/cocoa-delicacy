@@ -9,7 +9,7 @@ class WordCloud {
        * Class constructor with initial configuration
        * @param {Object}
        */
-      constructor(_config, _data) {
+      constructor(_config, _data, _radars) {
             this.config = {
                   parentElement: _config.parentElement,
                   containerWidth: 500,
@@ -27,6 +27,7 @@ class WordCloud {
             this.words = [];
             this.selectedFlavours = [];
             this.currentSelectionIndex = 0;
+            this.radars = _radars;
             this.updateWords();
             this.initVis();
       }
@@ -130,12 +131,13 @@ class WordCloud {
                                                 vis.selectedFlavours.push(clicked.text());
                                           } else {
                                                 vis.selectedFlavours[vis.currentSelectionIndex] = clicked.text();
-                                                vis.currentSelectionIndex = vis.currentSelectionIndex + 1 < 3 ? vis.currentSelectionIndex + 1 : 0;
-                                                console.log("nextindex ", vis.currentSelectionIndex);
                                           }
 
-                                          console.log(vis.selectedFlavours);
-                                          flavourSelectionUpdate(vis.selectedFlavours);
+                                          // Differentr logic here
+                                          // vis.radars[vis.currentSelectionIndex].updateVisWithNewFlavour(clicked.text());
+                                          vis.radars[vis.currentSelectionIndex].updateFlavour(clicked.text());
+                                          // vis.radars[vis.currentSelectionIndex].updateVis();
+                                          vis.currentSelectionIndex = vis.currentSelectionIndex + 1 < 3 ? vis.currentSelectionIndex + 1 : 0;
                                     });
                         });
                   });

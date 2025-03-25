@@ -57,20 +57,16 @@ Promise.all([
   const mincocoa = d3.min(cocoaPercentPerFlavourGroup, d => d.averagePercent);
   const maxcocoa = d3.max(cocoaPercentPerFlavourGroup, d => d.averagePercent);
 
-  // console.log(chocolate.length);
-  // console.log(chocolate.filter(d => d.contains_sugar).length);
+  // Create radarCharts
+  // const radar1 = new radarChart({ parentElement: '#radarchart1' }, chocolate.filter(d => d.most_memorable_characteristic == "sweet"), "sweet", mincocoa, maxcocoa);
+  // const radar2 = new radarChart({ parentElement: '#radarchart2' }, chocolate.filter(d => d.most_memorable_characteristic == "spicy"), "spicy", mincocoa, maxcocoa);
+  // const radar3 = new radarChart({ parentElement: '#radarchart3' }, chocolate.filter(d => d.most_memorable_characteristic == "fruity"), "fruity", mincocoa, maxcocoa);
+  // Create radarCharts
+  const radar1 = new radarChart({ parentElement: '#radarchart1' }, chocolate, "sweet", mincocoa, maxcocoa);
+  const radar2 = new radarChart({ parentElement: '#radarchart2' }, chocolate, "spicy", mincocoa, maxcocoa);
+  const radar3 = new radarChart({ parentElement: '#radarchart3' }, chocolate, "fruity", mincocoa, maxcocoa);
 
   // Create wordCloud
-  const wordCloud = new WordCloud({ parentElement: '#wordcloud' }, chocolate);
-
-  // Create radarCharts
-  const radar1 = new radarChart({ parentElement: '#radarchart1' }, chocolate.filter(d => d.most_memorable_characteristic == "sweet"), "sweet", mincocoa, maxcocoa);
-  const radar2 = new radarChart({ parentElement: '#radarchart2' }, chocolate.filter(d => d.most_memorable_characteristic == "spicy"), "spicy", mincocoa, maxcocoa);
-  const radar3 = new radarChart({ parentElement: '#radarchart3' }, chocolate.filter(d => d.most_memorable_characteristic == "fruity"), "fruity", mincocoa, maxcocoa);
-
+  const wordCloud = new WordCloud({ parentElement: '#wordcloud' }, chocolate, [radar1, radar2, radar3]);
 })
   .catch(error => console.error(error));
-
-function flavourSelectionUpdate(threeFlavours) {
-  console.log("updated 3 flavours: ", threeFlavours);
-}
