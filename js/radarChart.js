@@ -21,6 +21,8 @@ class RadarChart {
                         bottom: 30,
                         left: 30
                   },
+                  // The following line is from the file https://codesandbox.io/p/sandbox/github/UBC-InfoVis/2021-436V-examples/tree/master/d3-linked-charts-basic?file=%2Fjs%2Fscatterplot.js%3A1%2C1
+                  tooltipPadding: _config.tooltipPadding || 15,
             }
 
             // global info across flavours
@@ -234,7 +236,7 @@ class RadarChart {
                   .y(d => d.y);
 
             // draw the path element
-            const path = vis.svg.selectAll("path")
+            const paths = vis.svg.selectAll("path")
                   .data([vis.counts])
                   .join('path')
                   .datum(d => vis.getPathCoordinates(d))
@@ -242,6 +244,20 @@ class RadarChart {
                   .attr("fill", vis.colorScale(vis.avgCocoa))
                   .attr("stroke-opacity", 1)
                   .attr("opacity", 0.9);
+
+            paths
+                  .on('mouseover', function (event, d) {
+                        const tooltip = d3.select('#tooltip');
+                        tooltip
+                              .style('display', 'block')
+                              .style('left', (event.pageX + vis.config.tooltipPadding) + 'px')
+                              .style('top', (event.pageY + vis.config.tooltipPadding) + 'px')
+                              .html(`<div>Average cocoa: ${(Math.round(vis.avgCocoa * 100))} %</div>`);
+                  })
+                  .on('mouseleave', function () {
+                        d3.select('#tooltip').style('display', 'none');
+                        d3.select(this).attr('stroke', 'none');
+                  });
       }
 
       updateCounts() {
