@@ -1,4 +1,4 @@
-class radarChart {
+class RadarChart {
 
       // Class structure adapted from programming assignment 3
       // https://github.com/UBC-InfoVis/447-materials/blob/25Jan/programming-assignments/skeletons/p2/js/barChart.js

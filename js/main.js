@@ -60,10 +60,12 @@ Promise.all([
   // Create wordCloud
   const wordCloud = new WordCloud({ parentElement: '#wordcloud' }, chocolate);
 
+  const radarLegend = new RadarLegend({ parentElement: '#radarlegend' }, chocolate, mincocoa, maxcocoa);
+
   // Create radarCharts
-  const radar1 = new radarChart({ parentElement: '#radarchart1' }, chocolate.filter(d => d.most_memorable_characteristic == "sweet"), "sweet", mincocoa, maxcocoa);
-  const radar2 = new radarChart({ parentElement: '#radarchart2' }, chocolate.filter(d => d.most_memorable_characteristic == "dairy"), "muted", mincocoa, maxcocoa);
-  const radar3 = new radarChart({ parentElement: '#radarchart3' }, chocolate.filter(d => d.most_memorable_characteristic == "fruity"), "fruity", mincocoa, maxcocoa);
+  const radar1 = new RadarChart({ parentElement: '#radarchart1' }, chocolate.filter(d => d.most_memorable_characteristic == "sweet"), "sweet", mincocoa, maxcocoa);
+  const radar2 = new RadarChart({ parentElement: '#radarchart2' }, chocolate.filter(d => d.most_memorable_characteristic == "dairy"), "muted", mincocoa, maxcocoa);
+  const radar3 = new RadarChart({ parentElement: '#radarchart3' }, chocolate.filter(d => d.most_memorable_characteristic == "fruity"), "fruity", mincocoa, maxcocoa);
 
 })
   .catch(error => console.error(error));
