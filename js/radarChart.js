@@ -69,7 +69,7 @@ class RadarChart {
                   .attr("text-anchor", "start")
                   .attr("alignment-baseline", "hanging");
 
-            // The implementation of vis.radialScale and vis.ticks references
+            // The implementation of vis.radialScale references
             // https://yangdanny97.github.io/blog/2019/03/01/D3-Spider-Chart
             vis.radialScale = d3.scaleLinear()
                   .range([0, vis.config.axisLength]);
@@ -81,7 +81,7 @@ class RadarChart {
 
 
             // The following implementation of radar chart 
-            // including vis.circles, vis.labels, vis.featureData, vis.lines, vis.axisLabels, line, and path references
+            // including vis.circles, vis.labels, vis.axisData, vis.lines, and vis.axisLabels references
             // the implementation in https://yangdanny97.github.io/blog/2019/03/01/D3-Spider-Chart
 
             // draw circles
@@ -121,7 +121,7 @@ class RadarChart {
                         return x;
                   })
 
-            // drax axes
+            // draw axes
             vis.axisData = Object.keys(vis.counts).map((f, i) => {
                   let angle = (Math.PI / 2) + (2 * Math.PI * i / Object.keys(vis.counts).length);
                   return {

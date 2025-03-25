@@ -1,5 +1,3 @@
-// import flavourSelectionUpdate from './js/main.js';
-
 class WordCloud {
 
       // Class structure adapted from the programming assignment 2
