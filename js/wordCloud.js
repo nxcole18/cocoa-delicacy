@@ -7,7 +7,7 @@ class WordCloud {
        * Class constructor with initial configuration
        * @param {Object}
        */
-      constructor(_config, _data) {
+      constructor(_config, _data, _selectedFlavours) {
             this.config = {
                   parentElement: _config.parentElement,
                   containerWidth: 500,
@@ -23,7 +23,7 @@ class WordCloud {
             }
             this.data = _data;
             this.words = [];
-            this.selectedWords = [];
+            this.selectedWords = _selectedFlavours; // Set
             this.updateWords();
             this.initVis();
       }
@@ -80,16 +80,18 @@ class WordCloud {
             vis.title = vis.svg.append("text")
                   .attr("class", "wordcloud-title")
                   .attr("font-family", "Lucida Console, Courier, monospace") // References https://observablehq.com/@contervis/clickable-word-cloud
-                  .attr("x",  5)
+                  .attr("x", 5)
                   .attr("y", 15)
                   .text("Top 30 Chocolate Flavours");
-                        
+
             // The following cloud implementation references
             // https://d3-graph-gallery.com/graph/wordcloud_size.html
             // https://observablehq.com/@d3/word-cloud
             // https://observablehq.com/@contervis/clickable-word-cloud
             // https://using-d3js.com/07_01_word_clouds.html
             // https://github.com/jasondavies/d3-cloud/blob/master/examples/node.js
+            // Classed notation and idea for using separate "handle" functions https://observablehq.com/@panningforbacon/word-cloud
+
             vis.layout = d3.layout.cloud()
                   .size([vis.config.width, vis.config.height])
                   .words(vis.words)
@@ -100,15 +102,48 @@ class WordCloud {
                         words.forEach(w => {
                               vis.svg.append('text')
                                     .text(w.key)
-                                    .attr("class", "text")
                                     .attr("font-size", w.size)
                                     .attr("font", w.font)
                                     .attr("font-family", "Lucida Console, Courier, monospace") // References https://observablehq.com/@contervis/clickable-word-cloud
-                                    .attr("transform", `translate(${w.x + vis.config.width/2 - 10},${w.y + vis.config.height/2 + 10}) rotate(${w.rotate})`);
+                                    .attr("transform", `translate(${w.x + vis.config.width / 2 - 10},${w.y + vis.config.height / 2 + 10}) rotate(${w.rotate})`)
+                                    .classed("word-default", true)
+                                    .on("mouseover", handleHover)
+                                    .on("mouseout", handleMouseout)
+                                    .on("click", handleClick);
+
+                              function handleHover() {
+                                    d3.select(this).classed("word-hovered", true);
+                              }
+
+                              function handleMouseout() {
+                                    d3.select(this).classed("word-hovered", false);
+                              }
+
+                              function handleClick() {
+                                    var e = d3.select(this);
+                                    let flavour = e.text();
+
+                                    // Guard for selecting only up to 3 words at a time
+                                    if (vis.selectedWords.size < 3) {
+                                          e.classed("word-selected", !e.classed("word-selected"));
+                                    } else {
+                                          e.classed("word-selected", false);
+                                    }
+
+                                    // Add flavour if it is selected; otherwise, delete it
+                                    if (e.classed("word-selected")) {
+                                          vis.selectedWords.add(flavour);
+                                    } else {
+                                          vis.selectedWords.delete(flavour);
+                                    }
+
+                                    console.log(vis.selectedWords);
+                              }
+
                         });
-                  })
-                  .on("")
-                  // Can only click/select 3 flavours max; change colours
+
+                  });
+
             vis.layout.start();
 
       }

@@ -56,9 +56,10 @@ Promise.all([
   });
   const mincocoa = d3.min(cocoaPercentPerFlavourGroup, d => d.averagePercent);
   const maxcocoa = d3.max(cocoaPercentPerFlavourGroup, d => d.averagePercent);
+  let selectedFlavours = new Set();
 
   // Create wordCloud
-  const wordCloud = new WordCloud({ parentElement: '#wordcloud' }, chocolate);
+  const wordCloud = new WordCloud({ parentElement: '#wordcloud' }, chocolate, selectedFlavours);
 
   // Create radarCharts
   const radar1 = new radarChart({ parentElement: '#radarchart1' }, chocolate.filter(d => d.most_memorable_characteristic == "sweet"), "sweet", mincocoa, maxcocoa);

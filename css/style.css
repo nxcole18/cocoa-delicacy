@@ -67,9 +67,18 @@ references https://www.youtube.com/watch?v=KAG5wNPdoTw */
     align-items: center;
 }
 
-.text:hover {
+.word-default {
+    fill: #543c2c;
+}
+
+.word-hovered {
     font-weight: bolder;
-    fill: #903b0d;
+    fill: #89614b;
+}
+
+.word-selected {
+    font-weight: bolder;
+    fill: #c78c6d;
 }
 
 .wordcloud-title {
