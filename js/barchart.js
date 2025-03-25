@@ -153,9 +153,9 @@ class Barchart {
                 .attr('x', function() {
                     return +d3.select(this).attr('data-x') - 5;  // original x minus half of increase
                   })
-                  .attr('y', function() {
-                    return +d3.select(this).attr('data-y') - 5;  // original y minus half of increase
-                  });
+                .attr('y', function() {
+                return +d3.select(this).attr('data-y') - 5;  // original y minus half of increase
+                });
         }).on('mouseleave', function(event, d){
             d3.select(this).attr('stroke', 'none');
             d3.select('#tooltip').style('display', 'none');
@@ -167,9 +167,9 @@ class Barchart {
                 .attr('x', function() {
                     return +d3.select(this).attr('data-x');  // reset 
                   })
-                  .attr('y', function() {
-                    return +d3.select(this).attr('data-y');  // reset
-                  });
+                .attr('y', function() {
+                return +d3.select(this).attr('data-y');  // reset
+                });
         })
 
         // MERGE
