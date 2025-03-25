@@ -1,4 +1,4 @@
-class radarChart {
+class RadarChart {
 
       // Class structure adapted from programming assignment 3
       // https://github.com/UBC-InfoVis/447-materials/blob/25Jan/programming-assignments/skeletons/p2/js/barChart.js
@@ -109,6 +109,17 @@ class radarChart {
                         x = x + "%";
                         return x;
                   })
+                  .attr("class", "ticklabel")
+                  .attr("x", (vis.config.containerWidth / 2) + 1.5)
+                  .attr("y", d => vis.config.containerHeight / 2 - (vis.config.axisLength * (d * 0.01)))
+                  .attr("font-size", 7)
+                  .attr("fill", "#54422b") // dark brown
+                  .text(d => {
+                        // format labels to percentage
+                        let x = d.toString();
+                        x = x + "%";
+                        return x;
+                  })
 
             // drax axes
             vis.axisData = Object.keys(vis.counts).map((f, i) => {
@@ -147,6 +158,37 @@ class radarChart {
 
                   })
                   .attr("font-size", 10)
+                  .text(d => d.name);
+                  .attr("x", d => d.label_coord.x)
+                  .attr("y", d => d.label_coord.y)
+                  .attr("text-anchor", d => {
+                        if (d.angle < 2)
+                              return "middle";
+                        else if (d.angle < 5)
+                              return "end";
+                        else
+                              return "start";
+
+                  })
+                  .attr("font-size", 10)
+                  .attr("dx", d => {
+                        if (d.angle < 2)
+                              return 0;
+                        else if (d.angle < 5)
+                              return -5;
+                        else
+                              return +5;
+
+                  })
+                  .attr("dy", d => {
+                        if (d.angle < 2)
+                              return -10;
+                        else if (4 < d.angle && d.angle < 6)
+                              return 10;
+                        else
+                              return 0;
+
+                  })
                   .text(d => d.name);
 
             vis.updateVis();
@@ -193,6 +235,11 @@ class radarChart {
             const path = vis.svg.selectAll("path")
                   .data([vis.counts])
                   .join('path')
+                  .datum(d => vis.getPathCoordinates(d))
+                  .attr("d", line)
+                  .attr("fill", vis.colorScale(vis.avgCocoa))
+                  .attr("stroke-opacity", 1)
+                  .attr("opacity", 0.9);
                   .datum(d => vis.getPathCoordinates(d))
                   .attr("d", line)
                   .attr("fill", vis.colorScale(vis.avgCocoa))
