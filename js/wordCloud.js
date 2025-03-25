@@ -13,17 +13,17 @@ class WordCloud {
                   containerWidth: 500,
                   containerHeight: 500,
                   margin: {
-                        top: 15,
-                        right: 15,
-                        bottom: 20,
-                        left: 25
+                        top: 10,
+                        right: 13,
+                        bottom: 10,
+                        left: 10
                   },
                   fontMin: 6,
                   fontMax: 46,
             }
             this.data = _data;
             this.words = [];
-            this.selectedFlavours = [];
+            this.selectedFlavours = { 0: null, 1: null, 2: null };
             this.currentSelectionIndex = 0;
             this.radars = _radars;
             this.updateWords();
@@ -84,6 +84,8 @@ class WordCloud {
             // https://observablehq.com/@contervis/clickable-word-cloud
             // https://using-d3js.com/07_01_word_clouds.html
             // https://github.com/jasondavies/d3-cloud/blob/master/examples/node.js
+            // Classed notation and idea for using separate "handle" functions https://observablehq.com/@panningforbacon/word-cloud
+
             vis.layout = d3.layout.cloud()
                   .size([vis.config.width, vis.config.height])
                   .words(vis.words)
@@ -92,51 +94,64 @@ class WordCloud {
                   .fontSize(d => vis.fontScale(d.count))
                   .on("end", words => {
                         words.forEach(w => {
-                              // format of a word object w here is
-                              // {
-                              //       "key": "light color",
-                              //       "count": 12,
-                              //       "font": "serif",
-                              //       "style": "normal",
-                              //       "weight": "normal",
-                              //       "rotate": 0,
-                              //       "size": 6,
-                              //       "padding": 3,
-                              //       "width": 64,
-                              //       "height": 12,
-                              //       "xoff": 1632,
-                              //       "yoff": 92,
-                              //       "x1": 32,
-                              //       "y1": 5,
-                              //       "x0": -32,
-                              //       "y0": -6,
-                              //       "hasText": true,
-                              //       "x": -36,
-                              //       "y": -96
-                              //   }
-                              // console.log(w);
                               vis.svg.append('text')
                                     .text(w.key)
                                     .attr("font-size", w.size)
                                     .attr("font", w.font)
                                     .attr("font-family", "Lucida Console, Courier, monospace") // References https://observablehq.com/@contervis/clickable-word-cloud
                                     .attr("transform", `translate(${w.x + vis.config.width / 2 - 10},${w.y + vis.config.height / 2 + 10}) rotate(${w.rotate})`)
-                                    .on("click", function (event, d) {
-                                          const clicked = d3.select(this);
-                                          // console.log("clicked ", clicked.text());
+                                    .classed("word-default", true)
+                                    .on("mouseover", handleHover)
+                                    .on("mouseout", handleMouseout)
+                                    .on("click", handleClick);
 
-                                          if (vis.selectedFlavours.length < 3) {
-                                                vis.selectedFlavours.push(clicked.text());
-                                          } else {
-                                                vis.selectedFlavours[vis.currentSelectionIndex] = clicked.text();
+                              function handleHover() {
+                                    d3.select(this).classed("word-hovered", true);
+                              }
+
+                              function handleMouseout() {
+                                    d3.select(this).classed("word-hovered", false);
+                              }
+
+                              function handleClick() {
+                                    var clicked = d3.select(this);
+                                    let flavour = clicked.text();
+
+                                    // Guard for selecting only up to 3 words at a time
+                                    if (Ovject.values(vis.selectedFlavours).filter(elem => elem != null).size < 3) {
+                                          // select or deselect (flip) if currently less than 3 flavours are selected
+                                          clicked.classed("word-selected", !e.classed("word-selected"));
+                                    } else {
+                                          // not to select if 3 flavours are already selected
+                                          clicked.classed("word-selected", false);
+                                    }
+
+                                    // Add the flavour if it is selected; otherwise, delete it
+                                    if (clicked.classed("word-selected")) {
+                                          for (let i = 0; i < 3; i++) {
+                                                if (vis.selectedFlavours[i] == null) {
+                                                      vis.selectedFlavours[i] = flavour;
+                                                      vis.radars[i].updateFlavour(flavour);
+                                                      break;
+                                                }
                                           }
+                                    } else {
+                                          for (let i = 0; i < 3; i++) {
+                                                if (vis.selectedFlavours[i] == flavour) {
+                                                      vis.this.selectedFlavours[i] = null;
+                                                      break;
+                                                }
+                                          }
+                                    }
+                                    console.log(vis.selectedFlavours);
+                              }
 
-                                          vis.radars[vis.currentSelectionIndex].updateFlavour(clicked.text());
-                                          vis.currentSelectionIndex = vis.currentSelectionIndex + 1 < 3 ? vis.currentSelectionIndex + 1 : 0;
-                                    });
                         });
+
                   });
+
             vis.layout.start();
+
       }
 
       updateWords() {

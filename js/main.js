@@ -2,6 +2,7 @@
 // https://codesandbox.io/p/sandbox/github/UBC-InfoVis/2021-436V-examples/tree/master/d3-symbol-map?file=%2Fdata%2Fworld_wonders.csv%3A8%2C47
 // https://codesandbox.io/p/sandbox/github/UBC-InfoVis/2021-436V-examples/tree/master/d3-static-bar-chart?file=%2Fjs%2Fmain.js%3A8%2C26
 import { processChocolateData, getTopBeanOriginCountries } from './barchartAndMapDataProcessing.js';
+let selectedFlavours = new Set();
 
 Promise.all([
   d3.json('data/countries-50m.json'),
