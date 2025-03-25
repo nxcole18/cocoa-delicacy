@@ -23,7 +23,7 @@ class WordCloud {
             }
             this.data = _data;
             this.words = [];
-            this.selectedFlavours = { 0: null, 1: null, 2: null };
+            this.selectedFlavours = [null, null, null];
             this.currentSelectionIndex = 0;
             this.radars = _radars;
             this.updateWords();
@@ -118,18 +118,20 @@ class WordCloud {
                                     let flavour = clicked.text();
 
                                     // Guard for selecting only up to 3 words at a time
-                                    if (Ovject.values(vis.selectedFlavours).filter(elem => elem != null).size < 3) {
+
+                                    if (Object.values(vis.selectedFlavours).filter(elem => elem).length < 3) {
                                           // select or deselect (flip) if currently less than 3 flavours are selected
-                                          clicked.classed("word-selected", !e.classed("word-selected"));
+                                          clicked.classed("word-selected", !clicked.classed("word-selected"));
                                     } else {
                                           // not to select if 3 flavours are already selected
                                           clicked.classed("word-selected", false);
                                     }
 
                                     // Add the flavour if it is selected; otherwise, delete it
+
                                     if (clicked.classed("word-selected")) {
                                           for (let i = 0; i < 3; i++) {
-                                                if (vis.selectedFlavours[i] == null) {
+                                                if (!vis.selectedFlavours[i]) {
                                                       vis.selectedFlavours[i] = flavour;
                                                       vis.radars[i].updateFlavour(flavour);
                                                       break;
@@ -138,12 +140,11 @@ class WordCloud {
                                     } else {
                                           for (let i = 0; i < 3; i++) {
                                                 if (vis.selectedFlavours[i] == flavour) {
-                                                      vis.this.selectedFlavours[i] = null;
+                                                      vis.selectedFlavours[i] = null;
                                                       break;
                                                 }
                                           }
                                     }
-                                    console.log(vis.selectedFlavours);
                               }
 
                         });
