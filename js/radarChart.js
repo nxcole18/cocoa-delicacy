@@ -211,7 +211,9 @@ class RadarChart {
       renderVis() {
             let vis = this;
 
-            vis.title.text(vis.flavour);
+            vis.title
+                  .text(vis.flavour)
+                  .attr("fill", "black");
 
             // The following implementation of radar chart 
             // including vis.featureData, line, and path references
@@ -321,5 +323,10 @@ class RadarChart {
             let vis = this;
             vis.flavour = _flavour;
             vis.updateVis();
+      }
+
+      unselected() {
+            let vis = this;
+            vis.title.attr("fill", "lightgrey");
       }
 }

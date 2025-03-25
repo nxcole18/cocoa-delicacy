@@ -141,6 +141,7 @@ class WordCloud {
                                           for (let i = 0; i < 3; i++) {
                                                 if (vis.selectedFlavours[i] == flavour) {
                                                       vis.selectedFlavours[i] = null;
+                                                      vis.radars[i].unselected();
                                                       break;
                                                 }
                                           }
