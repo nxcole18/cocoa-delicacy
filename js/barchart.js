@@ -143,9 +143,19 @@ class Barchart {
             .html(`
                 <div class="tooltip-title">Times selected: ${d.count}</div>
             `);
+
+            // Highlight corresponding bean origin on the map
+            d3.selectAll(`.geo-bean-symbol[data-country="${d.country}"]`)
+                .transition().duration(200)
+                .attr('width', 20)
+                .attr('height', 20)
         }).on('mouseleave', function(event, d){
             d3.select(this).attr('stroke', 'none');
             d3.select('#tooltip').style('display', 'none');
+            d3.selectAll(`.geo-bean-symbol[data-country="${d.country}"]`)
+                .transition().duration(200)
+                .attr('width', 10)
+                .attr('height', 10)
         })
 
         // MERGE

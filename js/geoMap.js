@@ -235,6 +235,7 @@ class GeoMap {
         .attr('href', 'data/cocoa.png') 
         .attr('width', 10)  // Adjust sticker size
         .attr('height', 10)
+        .attr('data-country', d => d.beanOrigin); // for barchart hover
 
     // Tooltip event listeners for companies
     geoContinentSymbols
