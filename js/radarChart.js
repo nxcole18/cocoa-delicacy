@@ -252,7 +252,7 @@ class RadarChart {
                               .style('display', 'block')
                               .style('left', (event.pageX + vis.config.tooltipPadding) + 'px')
                               .style('top', (event.pageY + vis.config.tooltipPadding) + 'px')
-                              .html(`<div>Average cocoa: ${(Math.round(vis.avgCocoa * 100))} %</div>`);
+                              .html(`<div>Average cocoa: ${(Math.round(vis.avgCocoa * 1000) / 10)}%</div>`);
                   })
                   .on('mouseleave', function () {
                         d3.select('#tooltip').style('display', 'none');
