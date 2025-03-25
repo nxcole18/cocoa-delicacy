@@ -146,16 +146,30 @@ class Barchart {
 
             // Highlight corresponding bean origin on the map
             d3.selectAll(`.geo-bean-symbol[data-country="${d.country}"]`)
-                .transition().duration(200)
+                .transition().duration(150)
                 .attr('width', 20)
                 .attr('height', 20)
+                // recentering copied from chatgpt
+                .attr('x', function() {
+                    return +d3.select(this).attr('data-x') - 5;  // original x minus half of increase
+                  })
+                  .attr('y', function() {
+                    return +d3.select(this).attr('data-y') - 5;  // original y minus half of increase
+                  });
         }).on('mouseleave', function(event, d){
             d3.select(this).attr('stroke', 'none');
             d3.select('#tooltip').style('display', 'none');
             d3.selectAll(`.geo-bean-symbol[data-country="${d.country}"]`)
-                .transition().duration(200)
+                .transition().duration(150)
                 .attr('width', 10)
                 .attr('height', 10)
+                // recentering copied from chatgpt
+                .attr('x', function() {
+                    return +d3.select(this).attr('data-x');  // reset 
+                  })
+                  .attr('y', function() {
+                    return +d3.select(this).attr('data-y');  // reset
+                  });
         })
 
         // MERGE

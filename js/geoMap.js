@@ -230,6 +230,8 @@ class GeoMap {
         .attr('class', 'geo-bean-symbol')
         .attr('x', d => vis.projection(d.target)[0]-5)
         .attr('y', d => vis.projection(d.target)[1]-5)
+        .attr('data-x', d => vis.projection(d.target)[0] - 5)
+        .attr('data-y', d => vis.projection(d.target)[1] - 5)
         // icon attribution
         // <a href="https://www.flaticon.com/free-icons/cacao" title="cacao icons">Cacao icons created by Erifqi Zetiawan - Flaticon</a>
         .attr('href', 'data/cocoa.png') 
@@ -268,11 +270,11 @@ class GeoMap {
           .attr('height', 20)
           .attr('x', vis.projection(d.target)[0] - 10)
           .attr('y', vis.projection(d.target)[1] - 10);
-          
+
         // Highlight bar for this bean origin
         d3.selectAll('.bar')
           .filter(b => b.country === d.beanOrigin)
-          .transition().duration(100)
+          .transition().duration(150)
           .attr('stroke', 'black')
           .attr('stroke-width', 2);
       })
@@ -289,7 +291,7 @@ class GeoMap {
 
           // Remove stroke in barchart
           d3.selectAll('.bar')
-            .transition().duration(100)
+            .transition().duration(150)
             .attr('stroke', 'none');
       });  
   }
