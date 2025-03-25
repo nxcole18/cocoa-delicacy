@@ -255,14 +255,42 @@ class GeoMap {
     geoBeanSymbols
       .on('mousemove', (event, d) => {
         d3.select('#tooltip')
-        .style('display', 'block')
-        .html(`
-            <div class="tooltip-title">Exporter location: ${d.beanOrigin}</div>
-        `);
+          .style('display', 'block')
+          .html(`
+              <div class="tooltip-title">Exporter location: ${d.beanOrigin}</div>
+          `);
         this.setTooltipPosition(event, '#tooltip', '#dashboard1', vis.config.tooltipPadding);
+
+        // On hover enlarge
+        d3.select(event.currentTarget)
+          .transition().duration(150)
+          .attr('width', 20)
+          .attr('height', 20)
+          .attr('x', vis.projection(d.target)[0] - 10)
+          .attr('y', vis.projection(d.target)[1] - 10);
+          
+        // Highlight bar for this bean origin
+        d3.selectAll('.bar')
+          .filter(b => b.country === d.beanOrigin)
+          .transition().duration(100)
+          .attr('stroke', 'black')
+          .attr('stroke-width', 2);
       })
-      .on('mouseleave', () => {
+      .on('mouseleave', (event, d) => {
           d3.select('#tooltip').style('display', 'none');
+
+          // Shrink back
+          d3.select(event.currentTarget)
+          .transition().duration(150)
+          .attr('width', 10)
+          .attr('height', 10)
+          .attr('x', vis.projection(d.target)[0] - 5)
+          .attr('y', vis.projection(d.target)[1] - 5);
+
+          // Remove stroke in barchart
+          d3.selectAll('.bar')
+            .transition().duration(100)
+            .attr('stroke', 'none');
       });  
   }
 }
