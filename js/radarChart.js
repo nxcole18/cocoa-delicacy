@@ -11,8 +11,6 @@ class radarChart {
        * @param {Object}
        */
       constructor(_config, _data, _flavour, _mincocoa, _maxcocoa) {
-            // console.log(document.getElementsByClassName('radar-container')[0].offsetWidth * 0.9);
-            // console.log(document.getElementsByClassName('radar-container')[0].offsetHeight * 0.9);
             this.config = {
                   parentElement: _config.parentElement,
                   containerWidth: document.getElementsByClassName('radar-container')[0].offsetWidth * 0.9,
@@ -103,71 +101,82 @@ class radarChart {
             vis.circles = vis.svg.selectAll("circle")
                   .data(vis.ticks)
                   .join('circle')
-                        .attr("cx", vis.config.containerWidth / 2)
-                        .attr("cy", vis.config.containerHeight / 2)
-                        .attr("fill", "none")
-                        .attr("stroke", "#9c8160")
-                        .attr("r", d => vis.radialScale(d));
+                  .attr("cx", vis.config.containerWidth / 2)
+                  .attr("cy", vis.config.containerHeight / 2)
+                  .attr("fill", "none")
+                  .attr("stroke", "#9c8160")
+                  .attr("r", d => vis.radialScale(d));
 
             vis.labels = vis.svg.selectAll(".ticklabel")
                   .data([25, 50, 75, 100])
                   .join('text')
-                        .attr("class", "ticklabel")
-                        .attr("x", (vis.config.containerWidth / 2) + 1.5)
-                        .attr("y", d => vis.config.containerHeight / 2 - (vis.config.axisLength * (d * 0.01)))
-                        .attr("font-size", 7)
-                        .attr("fill", "#54422b") // dark brown
-                        .text(d => { 
-                              // format labels to percentage
-                              let x = d.toString();
-                              x = x + "%";
-                              return x; 
-                        })
+                  .attr("class", "ticklabel")
+                  .attr("x", (vis.config.containerWidth / 2) + 1.5)
+                  .attr("y", d => vis.config.containerHeight / 2 - (vis.config.axisLength * (d * 0.01)))
+                  .attr("font-size", 7)
+                  .attr("fill", "#54422b") // dark brown
+                  .text(d => {
+                        // format labels to percentage
+                        let x = d.toString();
+                        x = x + "%";
+                        return x;
+                  })
 
-            // TODO review below (Mizuki)
             vis.featureData = Object.keys(vis.counts).map((f, i) => {
                   let angle = (Math.PI / 2) + (2 * Math.PI * i / Object.keys(vis.counts).length);
                   return {
                         "name": f,
                         "angle": angle,
                         "line_coord": vis.angleToCoordinate(angle, vis.data.length),
-                        "label_coord": vis.angleToCoordinate(angle, vis.data.length + 12) // TODO test with all flavours
+                        "label_coord": vis.angleToCoordinate(angle, vis.data.length) // TODO test with all flavours
                   };
             });
-
-            console.log(vis.featureData);
 
             // draw axis line
             vis.lines = vis.svg.selectAll("line")
                   .data(vis.featureData)
                   .join('line')
-                        .attr("x1", vis.config.containerWidth / 2)
-                        .attr("y1", vis.config.containerHeight / 2)
-                        .attr("x2", d => d.line_coord.x)
-                        .attr("y2", d => d.line_coord.y)
-                        .attr("stroke", "#9c8160");
+                  .attr("x1", vis.config.containerWidth / 2)
+                  .attr("y1", vis.config.containerHeight / 2)
+                  .attr("x2", d => d.line_coord.x)
+                  .attr("y2", d => d.line_coord.y)
+                  .attr("stroke", "#9c8160");
 
             // draw axis label
             vis.axisLabels = vis.svg.selectAll(".axislabel")
                   .data(vis.featureData) // [{name: 'Beans', angle: x, line_coord: {…}, label_coord: {…}} ...]
                   .join('text')
-                        // .attr("x", d => d.label_coord.x - 17)
-                        .attr("x", d => d.label_coord.x)
-                        // .attr("y", d => d.label_coord.y - 2)
-                        .attr("y", d => d.label_coord.y)
-                        .attr("text-anchor", d => {
-                              if (d.angle < 2)
-                                    return "middle";
-                              else if (d.angle < 5)
-                                    return "end";
-                              else
-                                    return "start";
-                              
-                        })
-                        // .attr("lengthAdjust", "spacingAndGlyphs")
-                        // .attr("textLength", 25)
-                        .attr("font-size", 10)
-                        .text(d => d.name);
+                  .attr("x", d => d.label_coord.x)
+                  .attr("y", d => d.label_coord.y)
+                  .attr("text-anchor", d => {
+                        if (d.angle < 2)
+                              return "middle";
+                        else if (d.angle < 5)
+                              return "end";
+                        else
+                              return "start";
+
+                  })
+                  .attr("font-size", 10)
+                  .attr("dx", d => {
+                        if (d.angle < 2)
+                              return 0;
+                        else if (d.angle < 5)
+                              return -5;
+                        else
+                              return +5;
+
+                  })
+                  .attr("dy", d => {
+                        if (d.angle < 2)
+                              return -10;
+                        else if (4 < d.angle && d.angle < 6)
+                              return 10;
+                        else
+                              return 0;
+
+                  })
+                  .text(d => d.name);
 
             let line = d3.line()
                   .x(d => d.x)
@@ -177,11 +186,11 @@ class radarChart {
             const path = vis.svg.selectAll("path")
                   .data([vis.counts])
                   .join('path')
-                        .datum(d => vis.getPathCoordinates(d))
-                        .attr("d", line)
-                        .attr("fill", vis.colorScale(vis.avgCocoa))
-                        .attr("stroke-opacity", 1)
-                        .attr("opacity", 0.9);
+                  .datum(d => vis.getPathCoordinates(d))
+                  .attr("d", line)
+                  .attr("fill", vis.colorScale(vis.avgCocoa))
+                  .attr("stroke-opacity", 1)
+                  .attr("opacity", 0.9);
       }
 
       updateCounts() {
