@@ -54,9 +54,9 @@ Promise.all([
     var p = d3.mean(flavourGroups.get(flavour).map(e => e.cocoa_percent));
     cocoaPercentPerFlavourGroup.push({ flavour: flavour, averagePercent: p });
   });
+
   const mincocoa = d3.min(cocoaPercentPerFlavourGroup, d => d.averagePercent);
   const maxcocoa = d3.max(cocoaPercentPerFlavourGroup, d => d.averagePercent);
-
 
   // Create radarCharts
   const radar1 = new RadarChart({ parentElement: '#radarchart1' }, chocolate.filter(d => d.most_memorable_characteristic == "sweet"), "sweet", mincocoa, maxcocoa);

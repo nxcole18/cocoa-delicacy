@@ -158,7 +158,7 @@ class RadarChart {
 
                   })
                   .attr("font-size", 10)
-                  .text(d => d.name);
+                  .text(d => d.name)
                   .attr("x", d => d.label_coord.x)
                   .attr("y", d => d.label_coord.y)
                   .attr("text-anchor", d => {
@@ -235,11 +235,6 @@ class RadarChart {
             const path = vis.svg.selectAll("path")
                   .data([vis.counts])
                   .join('path')
-                  .datum(d => vis.getPathCoordinates(d))
-                  .attr("d", line)
-                  .attr("fill", vis.colorScale(vis.avgCocoa))
-                  .attr("stroke-opacity", 1)
-                  .attr("opacity", 0.9);
                   .datum(d => vis.getPathCoordinates(d))
                   .attr("d", line)
                   .attr("fill", vis.colorScale(vis.avgCocoa))
