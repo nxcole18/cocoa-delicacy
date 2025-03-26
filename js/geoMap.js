@@ -241,30 +241,46 @@ class GeoMap {
 
     // Tooltip event listeners for companies
     geoContinentSymbols
-        .on('mousemove', (event, d) => {
+        .on('mousemove', function (event, d) {
             d3.select('#tooltip')
                 .style('display', 'block')
                 .html(`
                     <div class="tooltip-title">Importer location: ${d.companyContinent}</div>
                 `);
-            this.setTooltipPosition(event, '#tooltip', '#dashboard1', vis.config.tooltipPadding);
+            vis.setTooltipPosition(event, '#tooltip', '#dashboard1', vis.config.tooltipPadding);
+
+            // On hover enlarge
+            d3.select(this)
+              .transition().duration(150)
+              .attr('width', 40)
+              .attr('height', 40)
+              .attr('x', vis.projection(d.source)[0] - 20)
+              .attr('y', vis.projection(d.source)[1] - 20);
         })
-        .on('mouseleave', () => {
+        .on('mouseleave', function (event, d) {
             d3.select('#tooltip').style('display', 'none');
+
+            // Shrink back
+            d3.select(this)
+              .transition().duration(150)
+              .attr('width', 30)
+              .attr('height', 30)
+              .attr('x', vis.projection(d.source)[0] - 15)
+              .attr('y', vis.projection(d.source)[1] - 15);
         });
 
     // Tooltip event listeners for bean origins
     geoBeanSymbols
-      .on('mousemove', (event, d) => {
+      .on('mousemove', function (event, d) {
         d3.select('#tooltip')
           .style('display', 'block')
           .html(`
               <div class="tooltip-title">Exporter location: ${d.beanOrigin}</div>
           `);
-        this.setTooltipPosition(event, '#tooltip', '#dashboard1', vis.config.tooltipPadding);
+        vis.setTooltipPosition(event, '#tooltip', '#dashboard1', vis.config.tooltipPadding);
 
         // On hover enlarge
-        d3.select(event.currentTarget)
+        d3.select(this)
           .transition().duration(150)
           .attr('width', 20)
           .attr('height', 20)
@@ -278,16 +294,16 @@ class GeoMap {
           .attr('stroke', 'black')
           .attr('stroke-width', 2);
       })
-      .on('mouseleave', (event, d) => {
+      .on('mouseleave', function (event, d) {
           d3.select('#tooltip').style('display', 'none');
 
           // Shrink back
-          d3.select(event.currentTarget)
-          .transition().duration(150)
-          .attr('width', 10)
-          .attr('height', 10)
-          .attr('x', vis.projection(d.target)[0] - 5)
-          .attr('y', vis.projection(d.target)[1] - 5);
+          d3.select(this)
+            .transition().duration(150)
+            .attr('width', 10)
+            .attr('height', 10)
+            .attr('x', vis.projection(d.target)[0] - 5)
+            .attr('y', vis.projection(d.target)[1] - 5);
 
           // Remove stroke in barchart
           d3.selectAll('.bar')
