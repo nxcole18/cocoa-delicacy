@@ -214,7 +214,6 @@ class GeoMap {
         .style('cursor', 'pointer') 
         // event listner for clicking
         .on('click', (event, d) => {
-          console.log("Clicked continent:", d.companyContinent);
           // Toggle continent filter when clicked
           vis.filterByContinent(d.companyContinent);
           // Update barchart too
