@@ -75,6 +75,10 @@ Source: *ChatGPT* \
 What it was used for: Make the lines curved on the map \
 What was changed (degree of change of code): Minor tweaks to fit this project's data
 
+Source: https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json \
+What it was used for: TopoJson file for the map \
+What was changed (degree of change of code): Unchanged
+
 ## Dashboard 2
 
 ### js/circlePackedChart.js
