@@ -1,4 +1,4 @@
-// Code adapted from tutorial 2
+// Code structure adapted from tutorial 2 d3-static-barchart:
 // https://codesandbox.io/p/sandbox/github/UBC-InfoVis/2021-436V-examples/tree/master/d3-static-bar-chart?file=%2Fjs%2Fbarchart.js%3A1%2C1-123%2C2
 class Barchart {
 
@@ -11,16 +11,16 @@ class Barchart {
         this.config = {
           parentElement: _config.parentElement,
           containerWidth: 400,
-          containerHeight: 300,
-          margin: {top: 50, right: 50, bottom: 50, left: 100},
+          containerHeight: 350,
+          margin: {top: 50, right: 50, bottom: 40, left: 105},
+          tooltipPadding: 10
         }
         this.data = _data;
+        // Default data
+        this.filteredData = _data.find(d => d.continent === "World").beanOrigins;
         this.initVis();
       }
 
-    /**
-     * Initialize chart setup: scales, axes, and SVG container
-     */
     initVis() {
         let vis = this;
 
@@ -53,39 +53,40 @@ class Barchart {
 
         // Append axis titles
         vis.chart.append('text')
-        .attr('class', 'x-axis-title')
-        .attr('x', vis.width - 35)
-        .attr('y', vis.height + 30)
-        .style('text-anchor', 'start')
-        .text('Count')
-        .style('font-size', '14px')
-        .style('font-weight', 'bold');
+            .attr('class', 'x-axis-title')
+            .attr('x', vis.width - 200)
+            .attr('y', vis.height + 30)
+            .style('text-anchor', 'start')
+            .text('Times Selected in one specific continent')
+            .style('font-size', '14px')
+            .style('font-weight', 'bold')
+            .style('stroke', '#3a170d');
 
         vis.chart.append('text')
-        .attr('class', 'y-axis-title')
-        .attr('x', -45)
-        .attr('y', -5)
-        .style('text-anchor', 'start')
-        .text('Bean Origin')
-        .style('font-size', '16px')
-        .style('font-weight', 'bold');
+            .attr('class', 'y-axis-title')
+            .attr('x', -80)
+            .attr('y', -5)
+            .style('text-anchor', 'start')
+            .text('Exporter Country')
+            .style('font-size', '14px')
+            .style('font-weight', 'bold')
+            .style('stroke', '#3a170d');
 
         // Append chart title
         vis.chart.append('text')
-        .attr('class', 'chart-title')
-        .attr('x', 20)
-        .attr('y', -30)
-        .style('text-anchor', 'start')
-        .text('Popularity of Bean Origins by Company Region')
-        .style('font-size', '16px')
-        .style('font-weight', 'bold');
+            .attr('class', 'chart-title')
+            .attr('x', -10)
+            .attr('y', -30)
+            .style('text-anchor', 'start')
+            .text('Popularity of Exporter Countries')
+            .style('font-size', '20px')
+            .style('font-weight', 'bold')
+            .style('stroke', '#3a170d');
+
 
         vis.updateVis();
     }
 
-    /**
-     * Prepare and update data before rendering the chart
-     */
     updateVis() {
         let vis = this;
 
@@ -94,42 +95,91 @@ class Barchart {
         vis.yValue = d => d.country;
 
         // Update scales' domains
-        vis.xScale.domain([0, d3.max(vis.data, vis.xValue)]);
-        vis.yScale.domain(vis.data.map(vis.yValue));
+        vis.xScale.domain([0, d3.max(vis.filteredData, vis.xValue)]);
+        vis.yScale.domain(vis.filteredData.map(vis.yValue));
 
-        // Render chart and filter UI
         vis.renderVis();
     }
 
+    // Filter function for continent selection
     filterByContinent(continent) {
         let vis = this;
-        console.log(continent);
-        vis.renderVis();
-      }
+        const selectedData = vis.data.find(d => d.continent === continent);
+        vis.filteredData = selectedData.beanOrigins;
 
-    /**
-     * Render bar chart visualization
-     */
+        vis.updateVis();
+    }
+
     renderVis() {
         let vis = this;
 
+        vis.chart.selectAll('.bar').remove();
+
         // Bind data to bars
         const bars = vis.chart.selectAll('.bar')
-            .data(vis.data, d => d.country);
+            .data(vis.filteredData, d => d.country);
 
+        // ENTER
+        // Left to right transition
+        // Transition code referenced chatgpt
         const barsEnter = bars.enter()
             .append('rect')
             .attr('class', 'bar')
-            .attr('x', 0)
+            .attr('x', 0)  // Start bars from the left
             .attr('y', d => vis.yScale(d.country))
-            .attr('width', d => vis.xScale(d.count))
+            .attr('width', 0)  // Start with zero width
             .attr('height', vis.yScale.bandwidth())
 
+        // on hover
+        barsEnter.on('mouseover', function(event, d) {
+            d3.select(this)
+            .attr('stroke', 'black')
+            .attr('stroke-width', 2)
+            // tooltip code referenced tutorial 6
+            d3.select('#tooltip')
+            .style('display', 'block')
+            .style('left', `${event.pageX + vis.config.tooltipPadding}px`)
+            .style('top', `${event.pageY + vis.config.tooltipPadding}px`)
+            .html(`
+                <div class="tooltip-title">Times selected: ${d.count}</div>
+            `);
+
+            // Highlight corresponding bean origin on the map
+            d3.selectAll(`.geo-bean-symbol[data-country="${d.country}"]`)
+                .transition().duration(150)
+                .attr('width', 20)
+                .attr('height', 20)
+                // recentering copied from chatgpt
+                .attr('x', function() {
+                    return +d3.select(this).attr('data-x') - 5;  // original x minus half of increase
+                  })
+                .attr('y', function() {
+                return +d3.select(this).attr('data-y') - 5;  // original y minus half of increase
+                });
+        }).on('mouseleave', function(event, d){
+            d3.select(this).attr('stroke', 'none');
+            d3.select('#tooltip').style('display', 'none');
+            d3.selectAll(`.geo-bean-symbol[data-country="${d.country}"]`)
+                .transition().duration(150)
+                .attr('width', 10)
+                .attr('height', 10)
+                // recentering copied from chatgpt
+                .attr('x', function() {
+                    return +d3.select(this).attr('data-x');  // reset 
+                  })
+                .attr('y', function() {
+                return +d3.select(this).attr('data-y');  // reset
+                });
+        })
+
+        // MERGE
+        // transition animatin code referenced chatgpt
         bars.merge(barsEnter)
             .transition()
-            .duration(1000)
+            .duration(1000)  
             .attr('width', d => vis.xScale(d.count));
 
+        // EXIT
         bars.exit().remove();
 
         // Update axes
