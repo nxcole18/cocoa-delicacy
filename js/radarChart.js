@@ -69,7 +69,9 @@ class RadarChart {
             vis.title = vis.svg.append("text")
                   .attr("font-family", "Lucida Console, Courier, monospace")
                   .attr("text-anchor", "start")
-                  .attr("alignment-baseline", "hanging");
+                  .attr("alignment-baseline", "hanging")
+                  .attr("x", 10)
+                  .attr("y", 10);
 
             // The implementation of vis.radialScale references
             // https://yangdanny97.github.io/blog/2019/03/01/D3-Spider-Chart
