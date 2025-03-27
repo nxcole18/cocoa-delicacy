@@ -138,11 +138,18 @@ references https://www.youtube.com/watch?v=KAG5wNPdoTw */
 }
 /* END of css for dashboard 1 */
 
-/* dashboard 2: circle packed chart */
+/* dashboard 2: circle packing chart */
 
-.circle-packed-tooltip-title {
-    font-size: larger;
+.circle-lable {
+    font-weight: bolder;
+    /* background: #f6edce; */
+    font-size: 15px;
+    font-family: sans-serif;
+    -webkit-text-stroke: 1px #f6edce;
+    text-shadow: 2px 2px 2px white;
+
 }
+
 
 
 
