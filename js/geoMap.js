@@ -244,7 +244,7 @@ class GeoMap {
             d3.select('#tooltip')
                 .style('display', 'block')
                 .html(`
-                    <div class="tooltip-title">Importer location: ${d.companyContinent}</div>
+                    <div class="tooltip-title">Importer continent: ${d.companyContinent}</div>
                 `);
             vis.setTooltipPosition(event, '#tooltip', '#dashboard1', vis.config.tooltipPadding);
 
@@ -274,7 +274,7 @@ class GeoMap {
         d3.select('#tooltip')
           .style('display', 'block')
           .html(`
-              <div class="tooltip-title">Exporter location: ${d.beanOrigin}</div>
+              <div class="tooltip-title">Exporter country: ${d.beanOrigin}</div>
           `);
         vis.setTooltipPosition(event, '#tooltip', '#dashboard1', vis.config.tooltipPadding);
 
