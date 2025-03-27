@@ -125,9 +125,9 @@ references https://www.youtube.com/watch?v=KAG5wNPdoTw */
     box-shadow: 4px 4px 4px 4px rgba(58, 57, 57, 0.5);
     border: 2px solid none;
     border-radius: 4px;    
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 500;
-    padding: 8px;
+    padding: 15px;
     min-width: 160px;
     color: #3a170d;
   }
@@ -147,7 +147,10 @@ references https://www.youtube.com/watch?v=KAG5wNPdoTw */
     font-family: sans-serif;
     -webkit-text-stroke: 1px #f6edce;
     text-shadow: 2px 2px 2px white;
+}
 
+#tooltip i {
+    font-size: 16px;
 }
 
 
