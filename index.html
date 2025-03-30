@@ -23,6 +23,7 @@
             <div class="barchart-map-container">
                 <div id="barchart-container">
                     <div id="barchart"></div>
+                    <div id="continent-select-label">Select an Importer Continent</div>
                     <select id="continent-select">
                         <option value="World">World: Top 10</option>
                         <option value="Africa">Africa</option>
@@ -44,11 +45,19 @@
 
         <!-- Dashboard 3 -->
         <div class="dashboard" id="dashboard3">
-            <div><svg id="wordcloud"></svg></div>
             <div class="vertical-container">
-                <div class="margin-bottom"><svg class="radarchart" id="radarchart1"></svg></div>
-                <div class="margin-bottom"><svg class="radarchart" id="radarchart2"></svg></div>
-                <div><svg class="radarchart" id="radarchart3"></svg></div>
+                <h1>Top 30 Memorable Characteristics</h1>
+                <p>Select up to 3 Flavours to see associated ingredient compositions.</p>
+                <svg id="wordcloud"></svg>
+                <h4><br>Average Cocoa % of Flavours</h4>
+                <svg id="radarlegend"></svg>
+            </div>
+            <div class="vertical-container">
+                <div class="radar-container"><svg class="radarchart" id="radarchart1"></svg></div>
+                <div class="radar-container"><svg class="radarchart" id="radarchart2"></svg></div>
+                <div class="radar-container"><svg class="radarchart" id="radarchart3"></svg></div>
+
+                <div id="tooltip"></div></div>
             </div>
         </div>
 
@@ -62,6 +71,7 @@
 
     <!-- Our JS code -->
     <script src="js/radarChart.js"></script>
+    <script src="js/radarLegend.js"></script>
     <script src="js/wordCloud.js"></script>
     <script src="js/circlePackedChart.js"></script>
     <script src="js/topojson.v3.js"></script>

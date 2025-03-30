@@ -1,6 +1,7 @@
 // Code structure adapted from tutorial 6 d3-symbol-map:
 // https://codesandbox.io/p/sandbox/github/UBC-InfoVis/2021-436V-examples/tree/master/d3-symbol-map?file=%2Fdata%2Fworld_wonders.csv%3A8%2C47
 import { processChocolateData, getTopBeanOriginCountries } from './barchartAndMapDataProcessing.js';
+let selectedFlavours = new Set();
 
 Promise.all([
   d3.json('data/countries-50m.json'),
@@ -45,17 +46,26 @@ Promise.all([
     });
   });
 
-  const mincocoa = d3.min(chocolate, d => d.cocoa_percent);
-  const maxcocoa = d3.max(chocolate, d => d.cocoa_percent);
-  // TODO: take min and max averaged cocoa percents per flavour?
+  // Take min and max averaged cocoa percents per flavour
+  // https://d3js.org/d3-array/group
+  const flavourGroups = d3.group(chocolate, d => d.most_memorable_characteristic);
+  var cocoaPercentPerFlavourGroup = [];
+  flavourGroups.keys().forEach(flavour => {
+    var p = d3.mean(flavourGroups.get(flavour).map(e => e.cocoa_percent));
+    cocoaPercentPerFlavourGroup.push({ flavour: flavour, averagePercent: p });
+  });
 
-  // Create wordCloud
-  const wordCloud = new WordCloud({ parentElement: '#wordcloud' }, chocolate);
+  const mincocoa = d3.min(cocoaPercentPerFlavourGroup, d => d.averagePercent);
+  const maxcocoa = d3.max(cocoaPercentPerFlavourGroup, d => d.averagePercent);
 
   // Create radarCharts
-  const radar1 = new radarChart({ parentElement: '#radarchart1' }, chocolate.filter(d => d.most_memorable_characteristic == "sweet"), "sweet", mincocoa, maxcocoa);
-  const radar2 = new radarChart({ parentElement: '#radarchart2' }, chocolate.filter(d => d.most_memorable_characteristic == "creamy"), "creamy", mincocoa, maxcocoa);
-  const radar3 = new radarChart({ parentElement: '#radarchart3' }, chocolate.filter(d => d.most_memorable_characteristic == "fruity"), "fruity", mincocoa, maxcocoa);
+  const radar1 = new RadarChart({ parentElement: '#radarchart1' }, chocolate, "sweet", mincocoa, maxcocoa);
+  const radar2 = new RadarChart({ parentElement: '#radarchart2' }, chocolate, "muted", mincocoa, maxcocoa);
+  const radar3 = new RadarChart({ parentElement: '#radarchart3' }, chocolate, "fruity", mincocoa, maxcocoa);
+
+  // Create wordCloud
+  const wordCloud = new WordCloud({ parentElement: '#wordcloud' }, chocolate, [radar1, radar2, radar3]);
+  const radarLegend = new RadarLegend({ parentElement: '#radarlegend' }, chocolate, mincocoa, maxcocoa);
 
 })
   .catch(error => console.error(error));
