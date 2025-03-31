@@ -21,10 +21,128 @@ references https://www.youtube.com/watch?v=KAG5wNPdoTw */
     scroll-snap-align: start;
 }
 
+/* CSS for Landing Page */
+
 #landing-page {
-    /* Colour picked from https://www.color-hex.com/color-palette/5253 */
-    background-color: #903b0d;
+    /* Background image designed by Nicole on Canva */
+    /* https://developer.mozilla.org/en-US/docs/Web/CSS/background */
+
+    background-image: url(/data/background-img.png);
+    background-position: center;
+    background-size: cover;
+    justify-content: center;
 }
+
+.title-box {
+    margin-top: auto;
+    margin-bottom: auto;
+    text-align: center;
+    justify-items: center;
+}
+
+.cocoa-title {
+    /* Letter spacing from https://developer.mozilla.org/en-US/docs/Web/CSS/letter-spacing */
+    font-family: "Inria Serif", serif;
+    font-weight: 500;
+    font-size: 110px;
+    letter-spacing: 25px;
+    color: #fffbbf;
+    margin-top: 0%;
+    margin-bottom: 0%;
+    position: relative;
+    top: 30px;
+    left: 40px;
+    text-align: center;
+}
+
+.delicacy-title {
+    font-family: "Mea Culpa", cursive;
+    font-weight: lighter;
+    font-style: normal;
+    font-size: 250px;
+    transform: scale(1, 0.88);
+    opacity: 90%;
+    color: #fffbbf;
+    text-align: center;
+    position: relative;
+    top: -50px;
+    margin-top: 0%;
+    margin-bottom: 0%;
+}
+
+.cocoa-img {
+    position: relative;
+    top: -120px;
+    left: 25px;
+}
+
+.desc-box {
+    margin-left: 25%;
+    margin-right: 25%;
+    position: relative;
+    top: -110px;
+}
+
+.landing-description {
+    font-family: "Lucida Console", "Courier New", monospace;
+    font-weight: 550;
+    font-size: 25px;
+    color: #fffbbf;
+    text-align: center;
+}
+
+.longer-desc-box {
+    /* Learned borders styling from https://www.w3schools.com/css/css3_borders.asp */
+    border: solid #8d5e4f;
+    border-radius: 15px;
+    border-width: 2px;
+    padding: 5px 13px 5px 13px;
+    background-color: #faf9ec;
+    margin-left: 23%;
+    margin-right: 23%;
+    text-align: center;
+    position: relative;
+    top: -97px;
+}
+
+.longer-description {
+    font-family: "Lucida Console", "Courier New", monospace;
+    font-weight: 550;
+    font-size: 20px;
+    color: #8d5e4f;
+}
+
+a {
+    /* https://www.w3schools.com/css/css_link.asp */
+    color: #d38c75;
+}
+
+/* End CSS for Landing Page */
+
+/* CSS for Narrative Page */
+#narrative-page {
+    background-image: url(/data/narrative-img.png);
+    background-position: center;
+    background-size: cover;
+}
+
+.narr-box {
+    margin-left: 8%;
+    margin-right: 55%;
+    margin-top: 0%;
+    text-align: left;
+    position: relative;
+    top: -200px;
+}
+
+.narrative-description {
+    font-family: "Lucida Console", "Courier New", monospace;
+    font-weight: 550;
+    font-size: 33px;
+    color: #fffbbf;
+}
+
+/* End CSS for Narrative Page */
 
 #dashboard1 {
     /* Colour picked from https://www.color-hex.com/color-palette/5253 */
@@ -97,15 +215,15 @@ references https://www.youtube.com/watch?v=KAG5wNPdoTw */
 /* START of css for dashboard 1 */
 .barchart-map-container {
     display: flex;
-    gap: 30px; 
-    align-items: center; 
+    gap: 30px;
+    align-items: center;
     justify-content: center;
 }
 
 /* Map gets 80% of the width */
 #map {
     flex: 8;
-} 
+}
 
 /* Bar chart and dropdown container 20% of the width*/
 #barchart-container {
@@ -129,9 +247,9 @@ references https://www.youtube.com/watch?v=KAG5wNPdoTw */
 #continent-select-label {
     margin-left: 100px;
     margin-bottom: 5px;
-    color: #3a170d; 
+    color: #3a170d;
     font-size: 15px;
-    font-weight: bold; 
+    font-weight: bold;
     font-family: Georgia, serif;
 }
 
@@ -141,11 +259,11 @@ references https://www.youtube.com/watch?v=KAG5wNPdoTw */
     width: 130px;
     height: 25px;
 
-    border: 2px solid #3a170d;     
-    border-radius: 4px;           
-    background-color: #f6edce;     
-    color: #3a170d; 
-    font-weight: bold;    
+    border: 2px solid #3a170d;
+    border-radius: 4px;
+    background-color: #f6edce;
+    color: #3a170d;
+    font-weight: bold;
     cursor: pointer;
     font-family: Georgia, serif;
     box-shadow: 3px 3px 3px 0px rgba(58, 57, 57, 0.5);
@@ -176,13 +294,13 @@ references https://www.youtube.com/watch?v=KAG5wNPdoTw */
     background: #f6edce;
     box-shadow: 4px 4px 4px 4px rgba(58, 57, 57, 0.5);
     border: 2px solid none;
-    border-radius: 4px;    
+    border-radius: 4px;
     font-size: 12px;
     font-weight: 500;
     padding: 8px;
     min-width: 160px;
     color: #3a170d;
-  }
+}
 
 .tooltip-title {
     font-size: 14px;

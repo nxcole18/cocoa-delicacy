@@ -1,21 +1,49 @@
 <!DOCTYPE html>
 <html>
+
 <head>
     <title>Cocoa Delicacy</title>
     <meta charset="UTF-8">
     <link rel="icon" href="data:;base64,iVBORwOKGO=" />
     <link rel="stylesheet" href="css/style.css">
-</head>
-<body>    
+    <!-- Searched fonts from Google Fonts and copied embed code https://fonts.google.com/selection/embed -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Ballet:opsz@16..72&family=Inria+Serif:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Mea+Culpa&display=swap" rel="stylesheet"></head>
+
+<body>
     <!-- Add HTML content, SVG drawing area, ... -->
     <!-- The scroll functionality of this file (the div block below with class="dashboard-container" 
      and its structure inside) references https://www.youtube.com/watch?v=KAG5wNPdoTw -->
-     <div class="dashboard-container">
+    <div class="dashboard-container">
 
         <!-- Landing page -->
         <div class="dashboard" id="landing-page">
-            <p>The landing page</p>
-            <a href="#dashboard1">To dashboard 1</a>
+            <div class="landing-data">
+                <div class="title-box">
+                    <h1 class="cocoa-title">COCOA</h1>
+                    <h2 class="delicacy-title">Delicacy</h1>
+                    <div class="cocoa-img">
+                        <img src="data/cocoa2.png" width="110" height="90">
+                    </div>
+                </div>
+                <div class="desc-box">
+                    <p class="landing-description" id="landing-output"></p>
+                </div>
+                <div class="longer-desc-box">
+                    <!--Added hyperlink via https://www.w3schools.com/html/html_links.asp-->
+                    <p class="longer-description">1400+ chocolates were rated by chocolate experts, opinion leaders, and 
+                        innovators in the chocolate world. For more information, see 
+                        <a href="https://flavorsofcacao.com/index.html">Flavors of Cacao</a>.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Narrative page -->
+        <div class="dashboard" id="narrative-page">
+            <div class="narr-box">
+               <p class="narrative-description" id="narrative-output"></p> 
+            </div>
         </div>
 
         <!-- Dashboard 1 -->
@@ -57,9 +85,10 @@
                 <div class="radar-container"><svg class="radarchart" id="radarchart2"></svg></div>
                 <div class="radar-container"><svg class="radarchart" id="radarchart3"></svg></div>
 
-                <div id="tooltip"></div></div>
+                <div id="tooltip"></div>
             </div>
         </div>
+    </div>
 
     </div>
 
@@ -77,6 +106,8 @@
     <script src="js/topojson.v3.js"></script>
     <script src="js/geoMap.js"></script>
     <script src="js/barchart.js"></script>
+    <script src="js/typewriter.js"></script>
     <script type="module" src="./js/main.js"></script>
 </body>
+
 </html>
