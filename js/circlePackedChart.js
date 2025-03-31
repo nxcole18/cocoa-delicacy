@@ -14,58 +14,256 @@ class CirclePackedChart {
             parentElement: _config.parentElement,
             containerWidth: this.boundingBox.width,
             containerHeight: this.boundingBox.height,
-            tooltipPadding: 15,
-            svgPadding: 20,
-            margin: { top: 30, right: 15, bottom: 10, left: 15 },
-            legendWidth: 50,
-            legendHeight: 8,
-            legendRadius: 5,
-            legendPadding: 5,
-            colorscale: ["#ffffe5", "#fec44f", "#ec7014", "#8c2d04"],
+            tooltipPadding: 20,
+            margin: { top: 30, right: 40, bottom: 10, left: 40 },
+            legendWidth: 300,
+            legendBarHeight: 10,
+            legendColor: ["#ffffe5", "#fee391", "#fec44f", "#fe9929","#ec7014","#993404", "#662506"],
+            colorscaleBreaks: [1, 2, 2.5, 3, 3.5, 4, 5],
+            numChildCircleThreshold: 6, // number of child node threshold that decide label display 
+            numNbthreshold: 20, // number of neighbor nodes  threshold that decide label display 
+            maxLength: 15 // max length of label that can be displayed 
         };
         this.data = _data;
-
         this.initVis();
     }
 
     initVis() {
         let vis = this;
-        vis.width = vis.config.containerWidth - vis.config.margin.left - vis.config.margin.right;
         vis.height = vis.config.containerHeight - vis.config.margin.top - vis.config.margin.bottom;
+        vis.width = vis.config.containerWidth - vis.config.margin.left - vis.config.margin.right;
 
-        // color scale for ratings
-        vis.colorScale = d3.scaleQuantize().domain(d3.extent(vis.data, d => d.rating)).range(this.config.colorscale);
+        // corlor scale 
+        vis.colorScale = d3.scaleLinear().domain(vis.config.colorscaleBreaks).range(vis.config.legendColor);
 
-        // initialize svg elemement chart area 
+        // initialize svg 
         vis.svg = d3.select(vis.config.parentElement).append('svg')
-            .attr("viewBox", `0 0 ${vis.width} ${vis.height -50}`) // cordinate system 
+            .attr("viewBox", `-${vis.width / 2} -${vis.height / 2} ${vis.width} ${vis.height}`) // cordinate system , (0,0) is at the ceter of svg 
             .attr('width', vis.width)
             .attr('height', vis.height);
 
         // title 
-        vis.svg.append("text")
-            .attr("x", 30)
-            .attr("y", vis.config.margin.top)
+        vis.title = vis.svg.append("text")
+            .attr("x", -vis.width / 2 + vis.config.margin.left)
+            .attr("y", -vis.height / 2 + vis.config.margin.top)
             .attr("text-anchor", "start")
             .attr("class", "dashboard2-title")
             .style("font-size", "30px")
             .style("font-weight", "bold")
             .style("fill", "#ffffe5")
             .text("Chocolate Companies and Bars")
-
+        vis.title.raise(); // always on top
+        vis.createHierarchyData();
         vis.updateVis();
         vis.renderLegend();
     }
     updateVis() {
         let vis = this;
-        // create hierarchy in data
-        // company_continent -> company_location -> company maunfacture -> specific_bean_origin_or_bar_name
-        // modified from tutorial: https://observablehq.com/d/5685044cf69fabd4
-        vis.hierarchyData = { name: "DefaultView", children: [] };
+        // data processing
+        
+        vis.renderVis();
+    }
 
+    // modifed from https://observablehq.com/@d3/zoomable-circle-packing
+    // Copyright 2021-2023 Observable, Inc.
+    renderVis() {
+        let vis = this;
+
+        // zoom area is sqare 
+        vis.zoomArea = {
+            width: vis.height,
+            height: vis.height
+        };
+
+        vis.packFunction = data => d3.pack()
+            .size([vis.zoomArea.width, vis.zoomArea.height]) // rectangle space
+            .radius(() => 1.4)
+            .padding(2.5)(d3.hierarchy(data));
+        vis.rootNode = vis.packFunction(vis.hierarchyData);
+        // get the max depth of hierarchyData
+        vis.descendants = vis.rootNode.descendants();
+        vis.maxDepth = d3.max(vis.descendants, d => d.depth);
+
+        vis.chartArea = vis.svg.append("g")
+            .attr("class", "circle-packing-chart-group")
+            .attr("transform", `translate(${((vis.width - vis.zoomArea.width) / 2)}, 0)`) // shift right,
+        // clipping mask modified from https://github.com/UBC-InfoVis/447-materials/blob/25Jan/programming-assignments/skeletons/p1/js/timeline.js
+        vis.chartArea.append('defs')
+            .append('clipPath')
+            .attr('id', 'circle-packing-chart-mask')
+            .append('rect')
+            .attr('width', vis.zoomArea.width)
+            .attr('x', -vis.zoomArea.width / 2)  // Start from 0
+            .attr('y', -vis.zoomArea.height / 2)
+            .attr('height', vis.zoomArea.height);
+
+        // Append nodes as groups  (circle + label)
+        vis.node = vis.chartArea.append('g')
+            .attr('clip-path', 'url(#circle-packing-chart-mask)');
+        // Append circle to each node g
+        // bar level circles have full opacity and intended color scale
+        vis.circles = vis.node.selectAll("circle")
+            .data(vis.descendants.slice(1))
+            .join("circle")
+            .attr("r", d => d.r)
+            .style("fill", d => d.children ? "white" : vis.colorScale(d.data.rating))
+            .style("fill-opacity", d => d.depth < vis.maxDepth ? 0.3 : 1)
+            .classed("circle", true)
+            .on("mouseover", function (event, d) {
+                d3.select(this)
+                    .style("stroke", "#cd7d15")
+                    .style("stroke-width", 3);
+                // hover bar level circle, should have tool tip
+                //  used tool tip element from https://codesandbox.io/p/sandbox/github/UBC-InfoVis/2021-436V-examples/tree/master/d3-linked-charts-dispatcher?file=%2Fjs%2Fscatterplot.js%3A122%2C11-134%2C16 
+                if (d.depth > 0) {
+
+                    d3.select('#tooltip')
+                        .style('display', 'block')
+                        .style('left', (event.pageX + vis.config.tooltipPadding) + 'px')
+                        .style('top', (event.pageY + vis.config.tooltipPadding) + 'px')
+                        .html(function (data) {
+                            let tooltipData = d.data;
+                            // Different tooltip for different depths
+                            if (d.depth === vis.maxDepth) {
+                                return `
+                            <div class="tooltip-title">${tooltipData.barName}</div>
+                            <div><i>Rating: ${tooltipData.rating}</i></div>
+                            <ul>
+                                <li>Manufacturer: ${tooltipData.manuf}</li>
+                                <li>Manufacturer Location: ${tooltipData.manufCountry}, ${tooltipData.manufContinent}</li>
+                                <li>Cocoa Percentage: ${(+tooltipData.percentage * 100).toFixed(0)}%</li>             
+                            </ul>`;
+                            } else if (d.depth === vis.maxDepth - 1) {
+                                return `
+                            <div class="tooltip-title">Manufacturer : ${tooltipData.name}</div>`;
+                            } else if (d.depth === vis.maxDepth - 2) {
+                                return `
+                            <div class="tooltip-title">Country: ${tooltipData.name}</div>`;
+                            } else {
+                                return `
+                            <div class="tooltip-title">Continent: ${tooltipData.name}</div>`;
+
+                            }
+                        });
+                    
+                    vis.setTooltipPosition(event, '#tooltip', '#dashboard1', vis.config.tooltipPadding);
+                    
+                    
+                }
+            })
+            .on("mouseout", function (event, d) {
+                d3.select(this).style('stroke', 'none');
+                d3.select('#tooltip').style('display', 'none');
+            })
+            .on("click", function (event, d) {
+                event.stopPropagation(); // Prevent clicking background from resetting zoom
+                // bar level circles should not be zoomed in 
+                if (d.depth !== vis.maxDepth) {
+                    vis.zoom(event, d);
+                }
+            });
+
+        // generate lables for each continemt 
+        vis.label = vis.node.append("g")
+            .attr("pointer-events", "none")
+            .attr("text-anchor", "middle")
+            .attr("class", 'circle-lable')
+            .selectAll("text")
+            .data(vis.descendants.filter(d => d.depth != vis.maxDepth)) // filter out bar level 
+            .join("text")
+            .style("fill-opacity", d => (d.parent === vis.rootNode) ? 1 : 0)  // if parent is rootnode (the first layer)
+            .style("display", d => d.parent === vis.rootNode ? "inline" : "none")
+            .text(d => d.data.name);
+
+        // a title to indicate the level (lable) of selected circle
+        vis.levelTitle = vis.svg.append("text")
+            .attr("class", "level-indicator")
+            .attr("x", -vis.width / 2 + vis.config.margin.left)
+            .attr("y", -vis.height / 2 + vis.config.margin.top + 50)
+            .style("font-size", "25px")
+            .style("font-weight", "normal")
+            .style("font-style", "italic")
+            .style("fill", "#f0f0f0")
+            .style("paint-order", "stroke")
+            .style("stroke", "black")
+            .style("stroke-width", "4px")
+            .text("Current: World"); // default 
+
+        vis.svg.on("click", (event) => vis.zoom(event, vis.rootNode));
+        vis.curZoomedNode = vis.rootNode; // initialized
+        // zoom to the postion of current node 
+        vis.zoomTo([vis.curZoomedNode.x, vis.curZoomedNode.y, vis.curZoomedNode.r * 2])
+    };
+
+
+    // generate gradient legend color for rating 
+    // modified form https://stackoverflow.com/questions/49739119/legend-with-smooth-gradient-and-corresponding-labels 
+    renderLegend() {
+        let vis = this;
+
+        // Position the legend
+        vis.legend = vis.svg.append('g')
+            .attr('transform', `translate(${-vis.width / 2 + vis.config.margin.left}, ${-vis.height / 2 + vis.config.margin.top + 120})`);
+
+        // Create linear gradient
+        vis.legendColorGradient = vis.legend.append('defs')
+            .append('linearGradient')
+            .attr('id', 'linear-gradient')
+            .attr('x1', '0%')
+            .attr('y1', '0%')
+            .attr('x2', '100%')
+            .attr('y2', '0%');
+        
+        // Add color stops to the gradient, creation of offset is generated by Claude3.5
+        // Create color stops based on breaks
+        vis.config.colorscaleBreaks.forEach((breakValue, index) => {
+            vis.legendColorGradient.append('stop')
+                .attr('offset', `${(index / (vis.config.colorscaleBreaks.length)) * 100}%`)
+                .attr('stop-color', vis.config.legendColor[index]);
+        });
+        
+        // Create color ramp rectangle
+        vis.legend.append('rect')
+            .attr('width', vis.config.legendWidth)
+            .attr('height', vis.config.legendBarHeight)
+            .style('fill', 'url(#linear-gradient)');
+
+        // Set up x-scale for legend axis
+        vis.legendScale = d3.scaleLinear()
+            .domain([1, 5])
+            .range([0, vis.config.legendWidth]);
+
+        // Create axis
+        vis.xlegendAxis = d3.axisBottom(vis.legendScale)
+            .tickValues(vis.config.colorscaleBreaks)
+            .tickFormat(d3.format('.1f'));
+        
+        // axis group
+        vis.xLegendAxisG = vis.legend.append('g')
+            .attr('class', 'axis x-axis legend-axis')
+            .attr('transform', `translate(0, ${vis.config.legendBarHeight})`)
+            .call(vis.xlegendAxis)
+            .selectAll('text')  // Select all text elements of the axis
+            .style('font-size', '15px')  // Increase font size
+            .style('fill', 'white')  // Optional: change text color;
+
+        // legend title
+        vis.legend.append('text')
+            .attr('x', 0)
+            .attr('y', -10)
+            .style('font-size', '16px')
+            .style('fill', 'white')
+            .style('font-weight', 'bold')
+            .text('Ratings (1 - 5)');
+    }
+
+    // convert cvs data to hierarchy json data, company_continent -> company_location -> company maunfacture -> specific_bean_origin_or_bar_name
+    // learned from tutorial but did not resue code: https://observablehq.com/d/5685044cf69fabd4
+    createHierarchyData() {
+        let vis = this;
+        vis.hierarchyData = { name: "World", children: [] };
         // group data into nested groups
         vis.groupeData = d3.groups(vis.data, d => d.company_continent, d => d.company_location, d => d.company_manufacturer);
-
         // reformat data into nest object with name and childen 
         vis.groupeData.forEach(([continent, country]) => {
             // continent node
@@ -91,7 +289,9 @@ class CirclePackedChart {
                             barName: d.specific_bean_origin_or_bar_name,
                             rating: +d.rating,
                             percentage: d.cocoa_percent,
-                            manufCountry: d.company_manufacturer
+                            manuf: d.company_manufacturer,
+                            manufCountry: d.company_location,
+                            manufContinent: d.company_continent
                         }))
                     };
                     vis.countryNode.children.push(vis.companyNode);
@@ -100,119 +300,107 @@ class CirclePackedChart {
             });
             vis.hierarchyData.children.push(vis.continentNode);
         })
-
-        vis.renderVis();
-
-        // for debug
-        // console.log(vis.hierarchyData);
-
     }
-    renderVis() {
+
+    // modifed from https://observablehq.com/@d3/zoomable-circle-packing
+    // Copyright 2021-2023 Observable, Inc.
+    // zoom mechinsm
+    zoomTo(v) {
         let vis = this;
-        // use of pack() menthod modifed from https://observablehq.com/@d3/zoomable-circle-packing 
-        // Copyright 2021-2023 Observable, Inc.
-        vis.packFunction = data => d3.pack()
-            .size([vis.width, vis.height])
-            .radius(() => 1.4)
-            .padding(2.5)(d3.hierarchy(data));
-
-        vis.rootNode = vis.packFunction(vis.hierarchyData);
-        // get the max depth of hierarchyData
-        vis.descendants = vis.rootNode.descendants();
-        vis.maxDepth = d3.max(vis.descendants, d => d.depth);
-
-        // Append nodes as groups 
-        vis.node = vis.svg.append("g")
-            .selectAll("g")
-            .data(vis.descendants.slice(1))
-            .join("g")
-            .attr("width", vis.width)
-            .attr("height", vis.height)
-            .attr("transform", d => `translate(${d.x},${d.y})`);
-
-        // Append circle to each node g
-        // bar level circles have full opacity and intended color scale
-        vis.circles = vis.node.append("circle")
-            .attr("r", d => d.r)
-            .style("fill", d => d.children ? "white" : vis.colorScale(d.data.rating))
-            .style("fill-opacity", d => d.depth < vis.maxDepth ? 0.3 : 1)
-            .classed("circle", true)
-            .on("mouseover", function (event, d) {
-                d3.select(this)
-                    .style("stroke", "#cd7d15").style("stroke-width", 3);
-            })
-            .on("mouseout", function (event, d) {
-                d3.select(this).style("stroke", "none");
+        // v = {focus.x, focus.y, focus.r * 2}
+        const k = (vis.height) / v[2]; // scaling factor based on radius and height so that zoomed in circle is fully visable 
+        vis.curZoomedView = v;
+        // tranform position of circles and labels 
+        vis.circles.attr("transform", d => `translate(${(d.x - v[0]) * k},${(d.y - v[1]) * k})`);
+        vis.circles.attr("r", d => d.r * k);
+        vis.label.attr("transform", d => `translate(${(d.x - v[0]) * k},${(d.y - v[1]) * k})`);
+    }
+    // the zoom interaction of circle and lables 
+    zoom(event, d) {
+        let vis = this;
+        vis.curZoomedNode = d;
+        // transition animation 
+        const transition = vis.node.transition()
+            .duration(event.altKey ? 7500 : 750)
+            .tween("zoom", d => {
+                const i = d3.interpolateZoom(vis.curZoomedView, [vis.curZoomedNode.x, vis.curZoomedNode.y, vis.curZoomedNode.r * 2]);
+                return t => vis.zoomTo(i(t));
             });
 
-        // modifed from https://observablehq.com/@d3/zoomable-circle-packing
-        // Copyright 2021-2023 Observable, Inc.
-        vis.continentlables = vis.svg.append("g")
-            .style("font", "20px sans-serif")
-            .attr("pointer-events", "none")
-            .attr("text-anchor", "middle")
-            .classed("cont-lable", true)
-            .selectAll("text")
-            .data(vis.descendants.filter(d => d.depth != vis.maxDepth)) // filter out bar level 
-            .join("text")
-            .style("fill-opacity", d => (d.parent === vis.rootNode) ? 1 : 0)  // if parent is rootnode (the first layer)
-            .style("display", d => d.parent === vis.rootNode ? "inline" : "none")
-            .attr("x", d => d.x)
-            .attr("y", d => d.y)
-            .text(d => d.data.name);
+        // display label of currelty selected circle 
+        let curLevel = vis.curZoomedNode.data.name;
+        vis.levelTitle
+            .text(`Current: ${curLevel}`)
+            .style("opacity", 0)
+            .transition()
+            .duration(500) // also use transition 
+            .style("opacity", 1);
 
-    };
-
-    renderLegend() {
-        let vis = this;
-
-        // use of getting number from color scale and use of invertExtent() generated through chatgpt4o
-        vis.legendQuatData = vis.colorScale.range().map(color => {
-            return {
-                color: color,
-                label: vis.colorScale.invertExtent(color).map(d => d.toFixed(1)).join(" - ")
-            };
-        });
-        // for debug 
-        // console.log(vis.legendQuatData)
-        vis.legendgroup = vis.svg
-            .append("g")
-            .attr('class', 'legend-group')
-            .attr('width', vis.config.legendWidth)
-            .attr('height', vis.config.legendHeight * 4)
-            .style('fill', 'white')
-            .attr("transform", `translate(${vis.width - vis.config.legendWidth - 100}, 20)`);
-
-        // Create a group for each legend element
-        vis.legendElement = vis.legendgroup.selectAll(".legend-element")
-            .data(vis.legendQuatData)
-            .join("g")
-            .attr("class", "legend-element")
-            // Position vertically based on its index and 5 padding
-            .attr("transform", (d, i) => `translate(0, ${i * (vis.config.legendHeight + 5)})`);
-
-        // Append a circle to each legend element group
-        vis.legnedCircles = vis.legendElement.append("circle")
-            .attr("r", vis.config.legendRadius)
-            .style("fill", d => d.color);
-
-        // Append a text to each legend element group
-        vis.legendElement.append("text")
-            .data(vis.legendQuatData)
-            .attr("x", 10)
-            .attr("dy", 5)
-            .style("font", "15px sans-serif")
-            .text(d => d.label);
-
-        // add title to the group, used Chatgpt 4o to debug the position of the title 
-        vis.legendgroup.append("text")
-            .attr("x", 0) // position relative to the legend group
-            .attr("y", -10) // position above the legend items
-            .attr('class', 'legent-group-title')
-            .attr("text-anchor", "start")
-            .style("font", "16px sans-serif")
-            .style("font-weight", "bold")
-            .text("Ratings");
+        // lables are displayed for circles that is  1 level below the curret zoomed ones 
+        vis.label
+            .filter(function (d) {
+                // if have more neighbours than numNbthreshold
+                if (d.parent && d.parent.children.length > vis.config.numNbthreshold) {
+                    // only display label if its children is more than numChircleLabeliDsplayed 
+                    if (d.children.length >= vis.config.numChildCircleThreshold) {
+                        return d.parent === vis.curZoomedNode || this.style.display === "inline";
+                    }
+                } else {
+                    return d.parent === vis.curZoomedNode || this.style.display === "inline";
+                }
+            })
+            .text(function (d) {
+                const label = d.data.name;
+                // if not root note and length smaller than max length, display the lable 
+                return label.length > vis.config.maxLength && d.depth > 0 ? "" : label;
+            })
+            .transition(transition)
+            .style("fill-opacity", d => d.parent === vis.curZoomedNode ? 1 : 0)
+            .on("start", function (d) {
+                if (d.parent === vis.curZoomedNode) {
+                    this.style.display = "inline";
+                }
+            })
+            .on("end", function (d) {
+                if (d.parent !== vis.curZoomedNode) this.style.display = "none";
+            });
     }
 
+    // Set tooltip position so it is not cut off on the edge of screen
+    // Code adapted from chatgpt, code was first used in geoMap.js
+    // some minor changes on this file: added login for checking if top is higher than the bound 
+    setTooltipPosition(event, tooltipSelector, containerSelector, padding) {
+        const tooltip = d3.select(tooltipSelector);
+        const tooltipNode = tooltip.node();
+        const container = document.querySelector(containerSelector);
+        const bounds = container.getBoundingClientRect();
+
+        const tooltipWidth = tooltipNode.offsetWidth;
+        const tooltipHeight = tooltipNode.offsetHeight;
+
+        let mouseX = event.pageX;
+        let mouseY = event.pageY;
+
+        let left = mouseX + padding;
+        let top = mouseY + padding;
+
+        if (left + tooltipWidth > bounds.right) {
+            left = mouseX - tooltipWidth - padding;
+        }
+
+        if (top + tooltipHeight > bounds.bottom) {
+            top = mouseY - tooltipHeight - padding;
+        }
+
+        // check if top is higher than the bound
+        if (top > bounds.top) {
+            top = mouseY + padding;
+        }
+
+        tooltip
+            .style('left', `${left}px`)
+            .style('top', `${top}px`);
+    }
 }
+
+
