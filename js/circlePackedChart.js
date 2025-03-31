@@ -18,8 +18,8 @@ class CirclePackedChart {
             margin: { top: 30, right: 40, bottom: 10, left: 40 },
             legendWidth: 300,
             legendBarHeight: 10,
-            legendColor: ["#ffffe5", "#fee391", "#fec44f", "#fe9929","#ec7014","#993404", "#662506"],
-            colorscaleBreaks: [1, 2, 2.5, 3, 3.5, 4, 5],
+            legendColor: ["#ffffe5", "#ffffe5", "#fee391", "#fec44f", "#fe9929", "#ec7014", "#993404", "#662506", "#401703"], //light yellow -> dart brown
+            colorscaleBreaks: [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5], 
             numChildCircleThreshold: 6, // number of child node threshold that decide label display 
             numNbthreshold: 20, // number of neighbor nodes  threshold that decide label display 
             maxLength: 15 // max length of label that can be displayed 
@@ -42,7 +42,7 @@ class CirclePackedChart {
             .attr('width', vis.width)
             .attr('height', vis.height);
 
-        // title 
+        // render title 
         vis.title = vis.svg.append("text")
             .attr("x", -vis.width / 2 + vis.config.margin.left)
             .attr("y", -vis.height / 2 + vis.config.margin.top)
@@ -53,14 +53,12 @@ class CirclePackedChart {
             .style("fill", "#ffffe5")
             .text("Chocolate Companies and Bars")
         vis.title.raise(); // always on top
-        vis.createHierarchyData();
+        vis.createHierarchyData();  // data processing
         vis.updateVis();
         vis.renderLegend();
     }
     updateVis() {
-        let vis = this;
-        // data processing
-        
+        let vis = this;    
         vis.renderVis();
     }
 
@@ -68,7 +66,6 @@ class CirclePackedChart {
     // Copyright 2021-2023 Observable, Inc.
     renderVis() {
         let vis = this;
-
         // zoom area is sqare 
         vis.zoomArea = {
             width: vis.height,
@@ -145,10 +142,8 @@ class CirclePackedChart {
 
                             }
                         });
-                    
+                    // check if tool tip postion is out of bound 
                     vis.setTooltipPosition(event, '#tooltip', '#dashboard1', vis.config.tooltipPadding);
-                    
-                    
                 }
             })
             .on("mouseout", function (event, d) {
@@ -195,12 +190,10 @@ class CirclePackedChart {
         vis.zoomTo([vis.curZoomedNode.x, vis.curZoomedNode.y, vis.curZoomedNode.r * 2])
     };
 
-
     // generate gradient legend color for rating 
     // modified form https://stackoverflow.com/questions/49739119/legend-with-smooth-gradient-and-corresponding-labels 
     renderLegend() {
         let vis = this;
-
         // Position the legend
         vis.legend = vis.svg.append('g')
             .attr('transform', `translate(${-vis.width / 2 + vis.config.margin.left}, ${-vis.height / 2 + vis.config.margin.top + 120})`);
