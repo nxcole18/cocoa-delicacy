@@ -173,18 +173,14 @@ class Barchart {
         })
 
         // MERGE
-        // transition animatin code referenced chatgpt
-        bars.merge(barsEnter)
-            .transition()
-            .duration(1000)  
-            .attr('width', d => vis.xScale(d.count));
+        bars.merge(barsEnter).attr('width', d => vis.xScale(d.count));
 
         // EXIT
         bars.exit().remove();
 
         // Update axes
-        vis.xAxisG.call(vis.xAxis);
-        vis.yAxisG.call(vis.yAxis);
+        vis.xAxisG.transition().duration(800).call(vis.xAxis);
+        vis.yAxisG.transition().duration(800).call(vis.yAxis);
     }
 
 }
