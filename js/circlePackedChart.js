@@ -110,7 +110,6 @@ class CirclePackedChart {
             .style("fill-opacity", d => d.depth < vis.maxDepth ? 0.3 : 1)
             .classed("circle", true)
             .on("mouseover", function (event, d) {
-                // console.log("d after hover:", d);
                 d3.select(this)
                     .style("stroke", "#cd7d15")
                     .style("stroke-width", 3);
@@ -146,6 +145,10 @@ class CirclePackedChart {
 
                             }
                         });
+                    
+                    vis.setTooltipPosition(event, '#tooltip', '#dashboard1', vis.config.tooltipPadding);
+                    
+                    
                 }
             })
             .on("mouseout", function (event, d) {
@@ -362,4 +365,42 @@ class CirclePackedChart {
                 if (d.parent !== vis.curZoomedNode) this.style.display = "none";
             });
     }
+
+    // Set tooltip position so it is not cut off on the edge of screen
+    // Code adapted from chatgpt, code was first used in geoMap.js
+    // some minor changes on this file: added login for checking if top is higher than the bound 
+    setTooltipPosition(event, tooltipSelector, containerSelector, padding) {
+        const tooltip = d3.select(tooltipSelector);
+        const tooltipNode = tooltip.node();
+        const container = document.querySelector(containerSelector);
+        const bounds = container.getBoundingClientRect();
+
+        const tooltipWidth = tooltipNode.offsetWidth;
+        const tooltipHeight = tooltipNode.offsetHeight;
+
+        let mouseX = event.pageX;
+        let mouseY = event.pageY;
+
+        let left = mouseX + padding;
+        let top = mouseY + padding;
+
+        if (left + tooltipWidth > bounds.right) {
+            left = mouseX - tooltipWidth - padding;
+        }
+
+        if (top + tooltipHeight > bounds.bottom) {
+            top = mouseY - tooltipHeight - padding;
+        }
+
+        // check if top is higher than the bound
+        if (top > bounds.top) {
+            top = mouseY + padding;
+        }
+
+        tooltip
+            .style('left', `${left}px`)
+            .style('top', `${top}px`);
+    }
 }
+
+
