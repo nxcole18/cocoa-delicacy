@@ -10,13 +10,13 @@ class WordCloud {
       constructor(_config, _data, _radars) {
             this.config = {
                   parentElement: _config.parentElement,
-                  containerWidth: 500,
-                  containerHeight: 500,
+                  containerWidth: document.getElementsByClassName('wordcloud-container')[0].offsetWidth * 0.9,
+                  containerHeight: document.getElementsByClassName('wordcloud-container')[0].offsetHeight * 0.9,
                   margin: {
-                        top: 10,
-                        right: 13,
-                        bottom: 10,
-                        left: 10
+                        top: 5,
+                        right: 5,
+                        bottom: 5,
+                        left: 5
                   },
                   fontMin: 6,
                   fontMax: 46,
