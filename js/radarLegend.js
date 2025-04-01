@@ -15,8 +15,8 @@ class RadarLegend {
                   containerWidth: 500,
                   containerHeight: 50,
                   tooltipPadding: 15,
-                  margin: { top: 60, right: 20, bottom: 20, left: 45 },
-                  legendWidth: 400,
+                  margin: { top: 60, right: 5, bottom: 20, left: 5 },
+                  legendWidth: 250,
                   legendBarHeight: 20
             }
             this.data = _data;
@@ -52,12 +52,12 @@ class RadarLegend {
                   .attr('transform', `translate(${vis.config.margin.left},0)`);
 
             vis.legendColorGradient = vis.legend.append('defs').append('linearGradient')
-                  .attr('id', 'linear-gradient');
+                  .attr('id', 'radar-linear-gradient');
 
             vis.legendColorRamp = vis.legend.append('rect')
                   .attr('width', vis.config.legendWidth)
                   .attr('height', vis.config.legendBarHeight)
-                  .attr('fill', 'url(#linear-gradient)');
+                  .attr('fill', 'url(#radar-linear-gradient)');
 
             vis.xLegendScale = d3.scaleLinear()
                   .range([0, vis.config.legendWidth]);

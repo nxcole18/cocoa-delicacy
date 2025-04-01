@@ -67,9 +67,9 @@ class RadarChart {
 
             // This vis.title implementation references https://observablehq.com/@contervis/clickable-word-cloud
             vis.title = vis.svg.append("text")
-                  .attr("font-family", "Lucida Console, Courier, monospace")
                   .attr("text-anchor", "start")
                   .attr("alignment-baseline", "hanging")
+                  .attr("font-size", 20)
                   .attr("x", 10)
                   .attr("y", 10);
 
@@ -105,18 +105,7 @@ class RadarChart {
                   .attr("class", "ticklabel")
                   .attr("x", (vis.config.containerWidth / 2) + 1.5)
                   .attr("y", d => vis.config.containerHeight / 2 - (vis.config.axisLength * (d * 0.01)))
-                  .attr("font-size", 7)
-                  .attr("fill", "#54422b") // dark brown
-                  .text(d => {
-                        // format labels to percentage
-                        let x = d.toString();
-                        x = x + "%";
-                        return x;
-                  })
-                  .attr("class", "ticklabel")
-                  .attr("x", (vis.config.containerWidth / 2) + 1.5)
-                  .attr("y", d => vis.config.containerHeight / 2 - (vis.config.axisLength * (d * 0.01)))
-                  .attr("font-size", 7)
+                  .attr("font-size", 9)
                   .attr("fill", "#54422b") // dark brown
                   .text(d => {
                         // format labels to percentage
@@ -161,7 +150,7 @@ class RadarChart {
                               return "start";
 
                   })
-                  .attr("font-size", 10)
+                  .attr("font-size", 12)
                   .text(d => d.name)
                   .attr("x", d => d.label_coord.x)
                   .attr("y", d => d.label_coord.y)
@@ -174,7 +163,6 @@ class RadarChart {
                               return "start";
 
                   })
-                  .attr("font-size", 10)
                   .attr("dx", d => {
                         if (d.angle < 2)
                               return 0;
