@@ -76,7 +76,7 @@ references https://www.youtube.com/watch?v=KAG5wNPdoTw */
 }
 
 .radar-container {
-    height: 40vh;
+    height: 100%;
     aspect-ratio: 1;
     justify-content: center;
     display: flex;

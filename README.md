@@ -236,8 +236,7 @@ What was changed (degree of change of code): I referenced this document to learn
 
 URL: https://github.com/jasondavies/d3-cloud/blob/master/examples/node.js \
 What it was used for: To figure out the usage of .on("end") with the d3-cloud library \
-What was changed (degree of change of code): Minor changes. To create word cloud, I built on top of their code block
-
+What was changed (degree of change of code): Minor changes. To create word cloud, I built on top of their code block \
 Original code block:
 
 ```
@@ -256,8 +255,7 @@ I changed the attributes (ex. size, words, paddings, etc.) so it suits our visua
 
 URL: https://observablehq.com/@contervis/clickable-word-cloud \
 What it was used for: To display a text with a specific font family \
-What was changed (degree of change of code): Unchanged
-
+What was changed (degree of change of code): Unchanged \
 The code used:
 
 ```
@@ -288,13 +286,9 @@ let uniqueWordObjs = vis.data.filter((value, index, self) =>
 );
 ```
 
-URL: https://stackoverflow.com/questions/45547504/counting-occurrences-of-particular-property-value-in-array-of-objects \
-What it was used for: \
-What was changed (degree of change of code): Minor changes in variable names
-
-Original: `const count = array.filter((obj) => obj.id === id).length;`
-
-Changed code used in our program: `let count = vis.data.filter(d => d.most_memorable_characteristic === word).length;`
+URL: https://stackoverflow.com/questions/36326683/d3-js-how-can-i-set-the-cursor-to-hand-when-mouseover-these-elements-on-svg-co \
+What it was used for: to add (prevent) cursor effect on hover \
+What was changed (degree of change of code): N/A
 
 ### js/radarChart.js and js/radarLegend.js
 
