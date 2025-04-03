@@ -150,7 +150,7 @@ class RadarChart {
                               return "start";
 
                   })
-                  .attr("font-size", 12)
+                  .attr("font-size", 11)
                   .text(d => d.name)
                   .attr("x", d => d.label_coord.x)
                   .attr("y", d => d.label_coord.y)

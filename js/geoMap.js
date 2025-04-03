@@ -58,7 +58,7 @@ class GeoMap {
         .text('Chocolate Importer & Exporter Map')
         .style('font-size', '20px')
         .style('font-weight', 'bold')
-        .style('stroke', '#3a170d');
+        .style('stroke-width', 0);
 
     // Append static legend group
     vis.legend = vis.chart.append('g')

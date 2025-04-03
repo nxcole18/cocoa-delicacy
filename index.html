@@ -9,7 +9,10 @@
     <!-- Searched fonts from Google Fonts and copied embed code https://fonts.google.com/selection/embed -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Ballet:opsz@16..72&family=Inria+Serif:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Mea+Culpa&display=swap" rel="stylesheet"></head>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Ballet:opsz@16..72&family=Inria+Serif:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Mea+Culpa&display=swap"
+        rel="stylesheet">
+</head>
 
 <body>
     <!-- Add HTML content, SVG drawing area, ... -->
@@ -23,18 +26,19 @@
                 <div class="title-box">
                     <h1 class="cocoa-title">COCOA</h1>
                     <h2 class="delicacy-title">Delicacy</h1>
-                    <div class="cocoa-img">
-                        <img src="images/cocoa2.png" width="110" height="90">
-                    </div>
+                        <div class="cocoa-img">
+                            <img src="images/cocoa2.png" width="110" height="90">
+                        </div>
                 </div>
                 <div class="desc-box">
                     <p class="landing-description" id="landing-output"></p>
                 </div>
                 <div class="longer-desc-box">
                     <!--Added hyperlink via https://www.w3schools.com/html/html_links.asp-->
-                    <p class="longer-description">1400+ chocolates were rated by chocolate experts, opinion leaders, and 
-                        innovators in the chocolate world. For more information, see 
-                        <a href="https://flavorsofcacao.com/index.html">Flavors of Cacao</a>.</p>
+                    <p class="longer-description">1400+ chocolates were rated by chocolate experts, opinion leaders, and
+                        innovators in the chocolate world. For more information, see
+                        <a href="https://flavorsofcacao.com/index.html">Flavors of Cacao</a>.
+                    </p>
                 </div>
             </div>
         </div>
@@ -42,28 +46,34 @@
         <!-- Narrative page -->
         <div class="dashboard" id="narrative-page">
             <div class="narr-box">
-               <p class="narrative-description" id="narrative-output"></p> 
+                <p class="narrative-description" id="narrative-output"></p>
             </div>
         </div>
 
         <!-- Dashboard 1 -->
         <div class="dashboard" id="dashboard1">
-            <div class="barchart-map-container">
-                <div id="barchart-container">
-                    <div id="barchart"></div>
-                    <div id="continent-select-label">Select an Importer Continent</div>
-                    <select id="continent-select">
-                        <option value="World">World: Top 10</option>
-                        <option value="Africa">Africa</option>
-                        <option value="Asia">Asia</option>
-                        <option value="Europe">Europe</option>
-                        <option value="North America">North America</option>
-                        <option value="South America">South America</option>
-                        <option value="Oceania">Oceania</option>
-                    </select>
+            <div class="vbox-db1">
+                <div class="longer-desc-box">
+                    <p class="longer-description">This is the narrative and/or question that Dashboard 1 aims to answer.
+                    </p>
                 </div>
-                <div id="map"></div>
-                <div id="tooltip"></div>
+                <div class="barchart-map-container">
+                    <div id="barchart-container">
+                        <div id="barchart"></div>
+                        <div id="continent-select-label">Select an Importer Continent</div>
+                        <select id="continent-select">
+                            <option value="World">World: Top 10</option>
+                            <option value="Africa">Africa</option>
+                            <option value="Asia">Asia</option>
+                            <option value="Europe">Europe</option>
+                            <option value="North America">North America</option>
+                            <option value="South America">South America</option>
+                            <option value="Oceania">Oceania</option>
+                        </select>
+                    </div>
+                    <div id="map"></div>
+                    <div id="tooltip"></div>
+                </div>
             </div>
         </div>
 
@@ -73,23 +83,29 @@
 
         <!-- Dashboard 3 -->
         <div class="dashboard" id="dashboard3">
-            <div class="hor-container1">
-                <div class="ver-container">
-                    <h1>TOP 30 MOST MEMORABLE CHARACTERISTICS</h1>
-                    <p>Select up to 3 flavours to start exploring ingredient compositions!</p>
-                    <h4><br>Average Cocoa % of Flavours</h4>
-                    <svg id="radarlegend"></svg>
+            <div class="vbox-db3">
+                <div class="hor-container1">
+                    <div class="ver-container">
+                        <h1>TOP 30 MOST MEMORABLE CHARACTERISTICS</h1>
+                        <p>Select up to 3 flavours to start exploring ingredient compositions!</p>
+                        <h4><br>Average Cocoa % of Flavours</h4>
+                        <svg id="radarlegend"></svg>
+                    </div>
+                    <div class="wordcloud-container">
+                        <svg id="wordcloud"></svg>
+                    </div>
                 </div>
-                <div class="wordcloud-container">
-                    <svg id="wordcloud"></svg>
-                </div>
-            </div>
-            <div class="hor-container2">
-                <div class="radar-container"><svg class="radarchart" id="radarchart1"></svg></div>
-                <div class="radar-container"><svg class="radarchart" id="radarchart2"></svg></div>
-                <div class="radar-container"><svg class="radarchart" id="radarchart3"></svg></div>
+                <div class="hor-container2">
+                    <div class="radar-container"><svg class="radarchart" id="radarchart1"></svg></div>
+                    <div class="radar-container"><svg class="radarchart" id="radarchart2"></svg></div>
+                    <div class="radar-container"><svg class="radarchart" id="radarchart3"></svg></div>
 
-                <div id="tooltip"></div>
+                    <div id="tooltip"></div>
+                </div>
+                <div class="dashboard3-dbox">
+                    <h5 id="dashboard3-dbox-text">This is the narrative and/or question that Dashboard 3 aims to answer.
+                    </h5>
+                </div>
             </div>
         </div>
     </div>
