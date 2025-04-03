@@ -53,12 +53,10 @@ class CirclePackedChart {
         vis.createHierarchyData();  // data processing
         vis.updateVis();
         vis.renderLegend();
-        vis.renderNarrBox();
     }
     updateVis() {
         let vis = this;
         vis.renderVis();
-        vis.renderNarrBox();
     }
 
     // modifed from https://observablehq.com/@d3/zoomable-circle-packing
@@ -249,20 +247,7 @@ class CirclePackedChart {
             .style('font-weight', 'bold')
             .text('Ratings (1 - 5)');
     }
-
-    renderNarrBox() {
-        let vis = this;
-
-        vis.narrboxText = vis.svg.append("text")
-            .attr("type", "text")
-            .attr("class", "dashboard2-nboxtext")
-            .attr("x", -vis.width / 2 + vis.config.margin.left)
-            .attr("y", -vis.height / 2 + vis.config.margin.top + 550)
-            .attr("text-anchor", "start")
-            .text("This is the narrative and/or question that Dashboard 2 aims to answer.");
-
-    }
-
+    
     // convert cvs data to hierarchy json data, company_continent -> company_location -> company maunfacture -> specific_bean_origin_or_bar_name
     // learned from tutorial but did not resue code: https://observablehq.com/d/5685044cf69fabd4
     createHierarchyData() {

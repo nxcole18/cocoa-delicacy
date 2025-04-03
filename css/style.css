@@ -151,6 +151,7 @@ a {
 #dashboard2 {
     background-color: #866557;
     color: whitesmoke;
+    position: relative;
 }
 
 #dashboard3 {
@@ -365,22 +366,25 @@ a {
 /* dashboard 2: circle packing chart */
 
 .dashboard2-nbox {
-    border: solid #8d5e4f;
+    align-items: center;
+    position: absolute;
+    border: solid #553930;
     border-radius: 15px;
     border-width: 2px;
-    padding: 5px 13px 5px 13px;
+    padding: 5px 5px 5px 5px;
     background-color: #faf9ec;
-    text-align: center;
+    left: 5%;
+    bottom: 15%;
+    z-index: 10;
+    max-width: 30%;
 }
 
-.dashboard2-nboxtext {
-    text-align: left;
+#dashboard2-nbox-text {
+    text-align: center;
     font-family: "Lucida Console", "Courier New", monospace;
     font-weight: 550;
     font-size: 20px;
-    fill: #fffbbf;
-    word-wrap: break-word;
-    margin-right: 50%;
+    color: #8d5e4f;
 }
 
 .circle-lable {
