@@ -72,7 +72,7 @@ class GeoMap {
         .attr('y', 0)
         .attr('width', 20)
         .attr('height', 20)
-        .attr('href', 'data/chocolate.png'); 
+        .attr('href', 'images/chocolate.png'); 
 
     vis.legend.append('text')
         .attr('x', 30)
@@ -86,7 +86,7 @@ class GeoMap {
         .attr('y', 30)
         .attr('width', 15)
         .attr('height', 15)
-        .attr('href', 'data/cocoa.png'); 
+        .attr('href', 'images/cocoa.png'); 
 
     vis.legend.append('text')
         .attr('x', 30)
@@ -210,7 +210,7 @@ class GeoMap {
         .attr('height', 30)
         // icon attribution:
         // <a href="https://www.flaticon.com/free-icons/chocolate" title="chocolate icons">Chocolate icons created by monkik - Flaticon</a>
-        .attr('href', 'data/chocolate.png') 
+        .attr('href', 'images/chocolate.png') 
         .style('cursor', 'pointer') 
         // event listner for clicking
         .on('click', (event, d) => {
@@ -233,7 +233,7 @@ class GeoMap {
         .attr('data-y', d => vis.projection(d.target)[1] - 5)
         // icon attribution
         // <a href="https://www.flaticon.com/free-icons/cacao" title="cacao icons">Cacao icons created by Erifqi Zetiawan - Flaticon</a>
-        .attr('href', 'data/cocoa.png') 
+        .attr('href', 'images/cocoa.png') 
         .attr('width', 10)  // Adjust sticker size
         .attr('height', 10)
         .attr('data-country', d => d.beanOrigin); // for barchart hover

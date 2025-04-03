@@ -45,13 +45,10 @@ class CirclePackedChart {
         // render title 
         vis.title = vis.svg.append("text")
             .attr("x", -vis.width / 2 + vis.config.margin.left)
-            .attr("y", -vis.height / 2 + vis.config.margin.top)
+            .attr("y", -vis.height / 2 + vis.config.margin.top + 100)
             .attr("text-anchor", "start")
             .attr("class", "dashboard2-title")
-            .style("font-size", "30px")
-            .style("font-weight", "bold")
-            .style("fill", "#ffffe5")
-            .text("Chocolate Companies and Bars")
+            .text("CHOCOLATE COMPANIES AND BARS")
         vis.title.raise(); // always on top
         vis.createHierarchyData();  // data processing
         vis.updateVis();
@@ -174,14 +171,14 @@ class CirclePackedChart {
         vis.levelTitle = vis.svg.append("text")
             .attr("class", "level-indicator")
             .attr("x", -vis.width / 2 + vis.config.margin.left)
-            .attr("y", -vis.height / 2 + vis.config.margin.top + 50)
+            .attr("y", -vis.height / 2 + vis.config.margin.top + 150)
             .style("font-size", "25px")
             .style("font-weight", "normal")
             .style("font-style", "italic")
-            .style("fill", "#f0f0f0")
+            .style("fill", "#fff9e5")
             .style("paint-order", "stroke")
-            .style("stroke", "black")
-            .style("stroke-width", "4px")
+            .style("stroke", "#391b13")
+            .style("stroke-width", "2px")
             .text("Current: World"); // default 
 
         vis.svg.on("click", (event) => vis.zoom(event, vis.rootNode));
@@ -196,7 +193,7 @@ class CirclePackedChart {
         let vis = this;
         // Position the legend
         vis.legend = vis.svg.append('g')
-            .attr('transform', `translate(${-vis.width / 2 + vis.config.margin.left}, ${-vis.height / 2 + vis.config.margin.top + 120})`);
+            .attr('transform', `translate(${-vis.width / 2 + vis.config.margin.left}, ${-vis.height / 2 + vis.config.margin.top + 220})`);
 
         // Create linear gradient
         vis.legendColorGradient = vis.legend.append('defs')
@@ -238,14 +235,14 @@ class CirclePackedChart {
             .call(vis.xlegendAxis)
             .selectAll('text')  // Select all text elements of the axis
             .style('font-size', '15px')  // Increase font size
-            .style('fill', 'white')  // Optional: change text color;
+            .style('fill', '#391b13') 
 
         // legend title
         vis.legend.append('text')
             .attr('x', 0)
             .attr('y', -10)
             .style('font-size', '16px')
-            .style('fill', 'white')
+            .style('fill', '#391b13')
             .style('font-weight', 'bold')
             .text('Ratings (1 - 5)');
     }
@@ -320,7 +317,7 @@ class CirclePackedChart {
                 return t => vis.zoomTo(i(t));
             });
 
-        // display label of currelty selected circle 
+        // display label of the currently selected circle 
         let curLevel = vis.curZoomedNode.data.name;
         vis.levelTitle
             .text(`Current: ${curLevel}`)

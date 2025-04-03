@@ -81,7 +81,7 @@ class RadarChart {
             // The vis.colorScale implementation eferences 
             // https://github.com/UBC-InfoVis/2021-436V-tutorials/blob/570c22b4ca0d42a02869c8e79e0579cf021129e9/5_D3_tutorial/README.md
             vis.colorScale = d3.scaleLinear()
-                  .range(['#dba75b', '#3a170d']); // Colour picked from https://www.color-hex.com/color-palette/22298
+                  .range(['#dba75b', '#451a0e']); // Colour picked from https://www.color-hex.com/color-palette/22298
 
 
             // The following implementation of radar chart 
@@ -95,7 +95,7 @@ class RadarChart {
                   .attr("cx", vis.config.containerWidth / 2)
                   .attr("cy", vis.config.containerHeight / 2)
                   .attr("fill", "none")
-                  .attr("stroke", "#9c8160")
+                  .attr("stroke", "#baa07d")
                   .attr("r", d => d);
 
             // put lables on the circles
@@ -106,7 +106,7 @@ class RadarChart {
                   .attr("x", (vis.config.containerWidth / 2) + 1.5)
                   .attr("y", d => vis.config.containerHeight / 2 - (vis.config.axisLength * (d * 0.01)))
                   .attr("font-size", 9)
-                  .attr("fill", "#54422b") // dark brown
+                  .attr("fill", "#a18662") 
                   .text(d => {
                         // format labels to percentage
                         let x = d.toString();
@@ -133,7 +133,7 @@ class RadarChart {
                   .attr("y1", vis.config.containerHeight / 2)
                   .attr("x2", d => d.line_coord.x)
                   .attr("y2", d => d.line_coord.y)
-                  .attr("stroke", "#9c8160");
+                  .attr("stroke", "#baa07d");
 
             // draw axis label
             vis.axisLabels = vis.svg.selectAll(".axislabel")
@@ -333,6 +333,6 @@ class RadarChart {
 
       unselected() {
             let vis = this;
-            vis.title.attr("fill", "lightgrey");
+            vis.title.attr("fill", "#ccaf89");
       }
 }

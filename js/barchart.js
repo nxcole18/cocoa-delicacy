@@ -57,10 +57,9 @@ class Barchart {
             .attr('x', vis.width - 200)
             .attr('y', vis.height + 30)
             .style('text-anchor', 'start')
-            .text('Times Selected in one specific continent')
+            .text('Times imported for the selected continent')
             .style('font-size', '14px')
-            .style('font-weight', 'bold')
-            .style('stroke', '#3a170d');
+            .style('font-weight', 'bold');
 
         vis.chart.append('text')
             .attr('class', 'y-axis-title')
@@ -69,8 +68,7 @@ class Barchart {
             .style('text-anchor', 'start')
             .text('Exporter Country')
             .style('font-size', '14px')
-            .style('font-weight', 'bold')
-            .style('stroke', '#3a170d');
+            .style('font-weight', 'bold');
 
         // Append chart title
         vis.chart.append('text')
@@ -80,8 +78,7 @@ class Barchart {
             .style('text-anchor', 'start')
             .text('Popularity of Exporter Countries')
             .style('font-size', '20px')
-            .style('font-weight', 'bold')
-            .style('stroke', '#3a170d');
+            .style('font-weight', 'bold');
 
 
         vis.updateVis();
@@ -141,7 +138,7 @@ class Barchart {
             .style('left', `${event.pageX + vis.config.tooltipPadding}px`)
             .style('top', `${event.pageY + vis.config.tooltipPadding}px`)
             .html(`
-                <div class="tooltip-title">Times selected: ${d.count}</div>
+                <div class="tooltip-title">Times imported: ${d.count}</div>
             `);
 
             // Highlight corresponding bean origin on the map

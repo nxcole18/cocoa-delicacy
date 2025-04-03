@@ -98,7 +98,7 @@ class WordCloud {
                                     .text(w.key)
                                     .attr("font-size", w.size)
                                     .attr("font", w.font)
-                                    .attr("font-family", "Lucida Console, Courier, monospace") // References https://observablehq.com/@contervis/clickable-word-cloud
+                                    .attr("font-family", "Lucida Console, Courier, monospace") 
                                     .attr("transform", `translate(${w.x + vis.config.width / 2 - 10},${w.y + vis.config.height / 2 + 10}) rotate(${w.rotate})`)
                                     .classed("word-default", true)
                                     .on("mouseover", handleHover)
