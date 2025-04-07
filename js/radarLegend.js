@@ -45,7 +45,7 @@ class RadarLegend {
             // https://github.com/UBC-InfoVis/2021-436V-tutorials/blob/570c22b4ca0d42a02869c8e79e0579cf021129e9/5_D3_tutorial/README.md
             vis.colorScale = d3.scaleLinear()
                   .domain([vis.minCocoa, vis.maxCocoa])
-                  .range(['#dba75b', '#3a170d']); // Colour picked from https://www.color-hex.com/color-palette/22298
+                  .range(['#dba75b', '#451a0e']); // Colour picked from https://www.color-hex.com/color-palette/22298
 
             // Legend
             vis.legend = vis.svg.append('g')

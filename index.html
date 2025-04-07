@@ -1,68 +1,128 @@
 <!DOCTYPE html>
 <html>
+
 <head>
     <title>Cocoa Delicacy</title>
     <meta charset="UTF-8">
     <link rel="icon" href="data:;base64,iVBORwOKGO=" />
     <link rel="stylesheet" href="css/style.css">
+    <!-- Searched fonts from Google Fonts and copied embed code https://fonts.google.com/selection/embed -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Ballet:opsz@16..72&family=Inria+Serif:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Mea+Culpa&display=swap"
+        rel="stylesheet">
 </head>
-<body>    
+
+<body>
     <!-- Add HTML content, SVG drawing area, ... -->
     <!-- The scroll functionality of this file (the div block below with class="dashboard-container" 
      and its structure inside) references https://www.youtube.com/watch?v=KAG5wNPdoTw -->
-     <div class="dashboard-container">
+    <div class="dashboard-container">
 
         <!-- Landing page -->
         <div class="dashboard" id="landing-page">
-            <p>The landing page</p>
-            <a href="#dashboard1">To dashboard 1</a>
+            <div class="landing-data">
+                <div class="title-box">
+                    <h1 class="cocoa-title">COCOA</h1>
+                    <h2 class="delicacy-title">Delicacy</h1>
+                        <div class="cocoa-img">
+                            <img src="images/cocoa2.png" width="110" height="90">
+                        </div>
+                </div>
+                <div class="desc-box">
+                    <p class="landing-description" id="landing-output"></p>
+                </div>
+                <div class="longer-desc-box">
+                    <!-- Added hyperlink via https://www.w3schools.com/html/html_links.asp -->
+                    <p class="longer-description">1400+ chocolates were rated by chocolate experts, opinion leaders, and
+                        innovators in the chocolate world. For more information, see
+                        <a href="https://flavorsofcacao.com/index.html">Flavors of Cacao</a>.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Narrative page -->
+        <div class="dashboard" id="narrative-page">
+            <div class="narr-box">
+                <p class="narrative-description">
+                    With so many chocolates in the world, how would one determine which product to buy?
+                </p>
+                <p class="narrative-description2">
+                    Embark on a global journey that explores trends in chocolate production.
+                </p>
+            </div>
         </div>
 
         <!-- Dashboard 1 -->
         <div class="dashboard" id="dashboard1">
-            <div class="barchart-map-container">
-                <div id="barchart-container">
-                    <div id="barchart"></div>
-                    <div id="continent-select-label">Select an Importer Continent</div>
-                    <select id="continent-select">
-                        <option value="World">World: Top 10</option>
-                        <option value="Africa">Africa</option>
-                        <option value="Asia">Asia</option>
-                        <option value="Europe">Europe</option>
-                        <option value="North America">North America</option>
-                        <option value="South America">South America</option>
-                        <option value="Oceania">Oceania</option>
-                    </select>
+            <div class="vbox-db1">
+                <div class="longer-desc-box">
+                    <p class="longer-description">
+                        Chocolate beans come from a variety of different origins. 
+                        Explore where chocolate importers source their beans!
+                    </p>
+
                 </div>
-                <div id="map"></div>
-                <div id="tooltip"></div>
+                <div class="barchart-map-container">
+                    <div id="barchart-container">
+                        <div id="barchart"></div>
+                        <div id="continent-select-label">Select an Importer Continent</div>
+                        <select id="continent-select">
+                            <option value="World">World: Top 10</option>
+                            <option value="Africa">Africa</option>
+                            <option value="Asia">Asia</option>
+                            <option value="Europe">Europe</option>
+                            <option value="North America">North America</option>
+                            <option value="South America">South America</option>
+                            <option value="Oceania">Oceania</option>
+                        </select>
+                    </div>
+                    <div id="map"></div>
+                    <div id="tooltip"></div>
+                </div>
             </div>
         </div>
 
         <!-- Dashboard 2 -->
         <div class="dashboard" id="dashboard2">
+            <div class="dashboard2-nbox">
+                <h5 id="dashboard2-nbox-text">
+                    We can also explore what chocolate companies exist in the world and what products they have.
+                </h5>
+            </div>
         </div>
 
         <!-- Dashboard 3 -->
         <div class="dashboard" id="dashboard3">
-            <div class="hor-container">
-                <div class="ver-container">
-                    <h1>Top 30 Memorable Characteristics</h1>
-                    <p>Select up to 3 Flavours to see associated ingredient compositions.</p>
-                    <h4><br>Average Cocoa % of Flavours</h4>
-                    <svg id="radarlegend"></svg>
+            <div class="vbox-db3">
+                <div class="hor-container1">
+                    <div class="ver-container">
+                        <h1>TOP 30 MOST MEMORABLE CHARACTERISTICS</h1>
+                        <p>Select up to 3 flavours to start exploring ingredient compositions!</p>
+                        <h4><br>Average Cocoa % of Flavours</h4>
+                        <svg id="radarlegend"></svg>
+                    </div>
+                    <div class="wordcloud-container">
+                        <svg id="wordcloud"></svg>
+                    </div>
                 </div>
-                <div class="wordcloud-container">
-                    <svg id="wordcloud"></svg>
+                <div class="hor-container2">
+                    <div class="radar-container"><svg class="radarchart" id="radarchart1"></svg></div>
+                    <div class="radar-container"><svg class="radarchart" id="radarchart2"></svg></div>
+                    <div class="radar-container"><svg class="radarchart" id="radarchart3"></svg></div>
+
+                    <div id="tooltip"></div>
                 </div>
-            </div>
-            <div class="hor-container">
-                <div class="radar-container"><svg class="radarchart" id="radarchart1"></svg></div>
-                <div class="radar-container"><svg class="radarchart" id="radarchart2"></svg></div>
-                <div class="radar-container"><svg class="radarchart" id="radarchart3"></svg></div>
-                <div id="tooltip"></div>
+                <div class="dashboard3-dbox">
+                    <h5 id="dashboard3-dbox-text">Of course, we can't forget about the taste. Explore the most common
+                        chocolate flavour notes and see their ingredient compositions!
+                    </h5>
+                </div>
             </div>
         </div>
+    </div>
 
     </div>
 
@@ -80,6 +140,8 @@
     <script src="js/topojson.v3.js"></script>
     <script src="js/geoMap.js"></script>
     <script src="js/barchart.js"></script>
+    <script src="js/typewriter.js"></script>
     <script type="module" src="./js/main.js"></script>
 </body>
+
 </html>

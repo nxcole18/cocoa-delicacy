@@ -78,41 +78,41 @@ class RadarChart {
         vis.radialScale = d3.scaleLinear()
             .range([0, vis.config.axisLength]);
 
-        // The vis.colorScale implementation eferences 
-        // https://github.com/UBC-InfoVis/2021-436V-tutorials/blob/570c22b4ca0d42a02869c8e79e0579cf021129e9/5_D3_tutorial/README.md
-        // The hex colours are picked from https://www.color-hex.com/color-palette/22298
-        vis.colorScale = d3.scaleLinear()
-            .range(['#dba75b', '#3a170d']); 
+            // The vis.colorScale implementation eferences 
+            // https://github.com/UBC-InfoVis/2021-436V-tutorials/blob/570c22b4ca0d42a02869c8e79e0579cf021129e9/5_D3_tutorial/README.md
+            vis.colorScale = d3.scaleLinear()
+                  .range(['#dba75b', '#451a0e']); // Colour picked from https://www.color-hex.com/color-palette/22298
+
 
         // The following implementation of radar chart 
         // including vis.circles, vis.labels, vis.labels, vis.axisData, vis.lines, and vis.axisLabels references
         // the implementation in https://yangdanny97.github.io/blog/2019/03/01/D3-Spider-Chart
 
-        // draw circles
-        vis.circles = vis.svg.selectAll("circle")
-            .data([vis.config.axisLength / 4, vis.config.axisLength / 4 * 2, vis.config.axisLength / 4 * 3, vis.config.axisLength])
-            .join('circle')
-            .attr("cx", vis.config.containerWidth / 2)
-            .attr("cy", vis.config.containerHeight / 2)
-            .attr("fill", "none")
-            .attr("stroke", "#9c8160")
-            .attr("r", d => d);
+            // draw circles
+            vis.circles = vis.svg.selectAll("circle")
+                  .data([vis.config.axisLength / 4, vis.config.axisLength / 4 * 2, vis.config.axisLength / 4 * 3, vis.config.axisLength])
+                  .join('circle')
+                  .attr("cx", vis.config.containerWidth / 2)
+                  .attr("cy", vis.config.containerHeight / 2)
+                  .attr("fill", "none")
+                  .attr("stroke", "#baa07d")
+                  .attr("r", d => d);
 
-        // put lables on the circles
-        vis.labels = vis.svg.selectAll(".ticklabel")
-            .data([25, 50, 75, 100])
-            .join('text')
-            .attr("class", "ticklabel")
-            .attr("x", (vis.config.containerWidth / 2) + 1.5)
-            .attr("y", d => vis.config.containerHeight / 2 - (vis.config.axisLength * (d * 0.01)))
-            .attr("font-size", 9)
-            .attr("fill", "#54422b") // dark brown
-            .text(d => {
-                // format labels to percentage
-                let x = d.toString();
-                x = x + "%";
-                return x;
-            });
+            // put lables on the circles
+            vis.labels = vis.svg.selectAll(".ticklabel")
+                  .data([25, 50, 75, 100])
+                  .join('text')
+                  .attr("class", "ticklabel")
+                  .attr("x", (vis.config.containerWidth / 2) + 1.5)
+                  .attr("y", d => vis.config.containerHeight / 2 - (vis.config.axisLength * (d * 0.01)))
+                  .attr("font-size", 9)
+                  .attr("fill", "#a18662") 
+                  .text(d => {
+                        // format labels to percentage
+                        let x = d.toString();
+                        x = x + "%";
+                        return x;
+                  })
 
         // draw axes
         vis.axisData = Object.keys(vis.counts).map((f, i) => {
@@ -125,15 +125,15 @@ class RadarChart {
                 };
         });
 
-        // draw axis line
-        vis.lines = vis.svg.selectAll("line")
-            .data(vis.axisData)
-            .join('line')
-                .attr("x1", vis.config.containerWidth / 2)
-                .attr("y1", vis.config.containerHeight / 2)
-                .attr("x2", d => d.line_coord.x)
-                .attr("y2", d => d.line_coord.y)
-                .attr("stroke", "#9c8160");
+            // draw axis line
+            vis.lines = vis.svg.selectAll("line")
+                  .data(vis.axisData)
+                  .join('line')
+                  .attr("x1", vis.config.containerWidth / 2)
+                  .attr("y1", vis.config.containerHeight / 2)
+                  .attr("x2", d => d.line_coord.x)
+                  .attr("y2", d => d.line_coord.y)
+                  .attr("stroke", "#baa07d");
 
         // draw axis label
         vis.axisLabels = vis.svg.selectAll(".axislabel")
@@ -149,18 +149,18 @@ class RadarChart {
                     else
                             return "start";
 
-                })
-                .attr("font-size", 12)
-                .text(d => d.name)
-                .attr("x", d => d.label_coord.x)
-                .attr("y", d => d.label_coord.y)
-                .attr("text-anchor", d => {
-                    if (d.angle < 2)
-                            return "middle";
-                    else if (d.angle < 5)
-                            return "end";
-                    else
-                            return "start";
+                  })
+                  .attr("font-size", 11)
+                  .text(d => d.name)
+                  .attr("x", d => d.label_coord.x)
+                  .attr("y", d => d.label_coord.y)
+                  .attr("text-anchor", d => {
+                        if (d.angle < 2)
+                              return "middle";
+                        else if (d.angle < 5)
+                              return "end";
+                        else
+                              return "start";
 
                 })
                 .attr("dx", d => {
@@ -354,6 +354,6 @@ class RadarChart {
          * Handles deselection of the flavour from the word cloud
          */
         let vis = this;
-        vis.title.attr("fill", "lightgrey");
+        vis.title.attr("fill", "#ccaf89");
     }
 }
