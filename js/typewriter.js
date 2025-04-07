@@ -12,9 +12,5 @@ function typeWriter(text, output) {
 }
 
 let landingText = "A data visualization that explores the creation of the familiar and well-loved delicacy, chocolate.";
-let narrativeText = "With so many chocolates in the world, how would one determine which one to buy?"; // TODO: Change!
 
 typeWriter(landingText, "landing-output");
-
-// TODO: figure out how to tie this into when we scroll into narrative page
-typeWriter(narrativeText, "narrative-output");
