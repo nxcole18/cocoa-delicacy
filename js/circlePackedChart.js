@@ -7,7 +7,7 @@ class CirclePackedChart {
      * @param {Array}
      */
     constructor(_config, _data) {
-        // ask chatgpt4.0 about how to get the size of parent ellement 
+        // ask chatgpt4.0 about how to get the size of parent element 
         this.parentElement = document.querySelector(_config.parentElement);
         this.boundingBox = this.parentElement.getBoundingClientRect();
         this.config = {
@@ -33,12 +33,12 @@ class CirclePackedChart {
         vis.height = vis.config.containerHeight - vis.config.margin.top - vis.config.margin.bottom;
         vis.width = vis.config.containerWidth - vis.config.margin.left - vis.config.margin.right;
 
-        // corlor scale 
+        // color scale 
         vis.colorScale = d3.scaleLinear().domain(vis.config.colorscaleBreaks).range(vis.config.legendColor);
 
         // initialize svg 
         vis.svg = d3.select(vis.config.parentElement).append('svg')
-            .attr("viewBox", `-${vis.width / 2} -${vis.height / 2} ${vis.width} ${vis.height}`) // cordinate system , (0,0) is at the ceter of svg 
+            .attr("viewBox", `-${vis.width / 2} -${vis.height / 2} ${vis.width} ${vis.height}`) // coordinate system , (0,0) is at the center of svg 
             .attr('width', vis.width)
             .attr('height', vis.height);
 
@@ -59,11 +59,11 @@ class CirclePackedChart {
         vis.renderVis();
     }
 
-    // modifed from https://observablehq.com/@d3/zoomable-circle-packing
+    // modified from https://observablehq.com/@d3/zoomable-circle-packing
     // Copyright 2021-2023 Observable, Inc.
     renderVis() {
         let vis = this;
-        // zoom area is sqare 
+        // zoom area is square 
         vis.zoomArea = {
             width: vis.height,
             height: vis.height
@@ -155,7 +155,7 @@ class CirclePackedChart {
                 }
             });
 
-        // generate lables for each continemt 
+        // generate labels for each continent 
         vis.label = vis.node.append("g")
             .attr("pointer-events", "none")
             .attr("text-anchor", "middle")
@@ -167,7 +167,7 @@ class CirclePackedChart {
             .style("display", d => d.parent === vis.rootNode ? "inline" : "none")
             .text(d => d.data.name);
 
-        // a title to indicate the level (lable) of selected circle
+        // a title to indicate the level (label) of selected circle
         vis.levelTitle = vis.svg.append("text")
             .attr("class", "level-indicator")
             .attr("x", -vis.width / 2 + vis.config.margin.left)
@@ -183,7 +183,7 @@ class CirclePackedChart {
 
         vis.svg.on("click", (event) => vis.zoom(event, vis.rootNode));
         vis.curZoomedNode = vis.rootNode; // initialized
-        // zoom to the postion of current node 
+        // zoom to the position of current node 
         vis.zoomTo([vis.curZoomedNode.x, vis.curZoomedNode.y, vis.curZoomedNode.r * 2])
     };
 
@@ -248,14 +248,14 @@ class CirclePackedChart {
             .text('Ratings (1 - 5)');
     }
     
-    // convert cvs data to hierarchy json data, company_continent -> company_location -> company maunfacture -> specific_bean_origin_or_bar_name
-    // learned from tutorial but did not resue code: https://observablehq.com/d/5685044cf69fabd4
+    // convert cvs data to hierarchy json data, company_continent -> company_location -> company manufacture -> specific_bean_origin_or_bar_name
+    // learned from tutorial but did not reuse code: https://observablehq.com/d/5685044cf69fabd4
     createHierarchyData() {
         let vis = this;
         vis.hierarchyData = { name: "World", children: [] };
         // group data into nested groups
         vis.groupeData = d3.groups(vis.data, d => d.company_continent, d => d.company_location, d => d.company_manufacturer);
-        // reformat data into nest object with name and childen 
+        // reformat data into nest object with name and children 
         vis.groupeData.forEach(([continent, country]) => {
             // continent node
             vis.continentNode = {
@@ -293,20 +293,20 @@ class CirclePackedChart {
         })
     }
 
-    // modifed from https://observablehq.com/@d3/zoomable-circle-packing
+    // modified from https://observablehq.com/@d3/zoomable-circle-packing
     // Copyright 2021-2023 Observable, Inc.
-    // zoom mechinsm
+    // zoom mechanism
     zoomTo(v) {
         let vis = this;
         // v = {focus.x, focus.y, focus.r * 2}
-        const k = (vis.height) / v[2]; // scaling factor based on radius and height so that zoomed in circle is fully visable 
+        const k = (vis.height) / v[2]; // scaling factor based on radius and height so that zoomed in circle is fully visible 
         vis.curZoomedView = v;
-        // tranform position of circles and labels 
+        // transform position of circles and labels 
         vis.circles.attr("transform", d => `translate(${(d.x - v[0]) * k},${(d.y - v[1]) * k})`);
         vis.circles.attr("r", d => d.r * k);
         vis.label.attr("transform", d => `translate(${(d.x - v[0]) * k},${(d.y - v[1]) * k})`);
     }
-    // the zoom interaction of circle and lables 
+    // the zoom interaction of circle and labels 
     zoom(event, d) {
         let vis = this;
         vis.curZoomedNode = d;
@@ -327,10 +327,10 @@ class CirclePackedChart {
             .duration(500) // also use transition 
             .style("opacity", 1);
 
-        // lables are displayed for circles that is  1 level below the curret zoomed ones 
+        // labels are displayed for circles that is  1 level below the current zoomed ones 
         vis.label
             .filter(function (d) {
-                // if have more neighbours than numNbthreshold
+                // if have more neighbors than numNbthreshold
                 if (d.parent && d.parent.children.length > vis.config.numNbthreshold) {
                     // only display label if its children is more than numChircleLabeliDsplayed 
                     if (d.children.length >= vis.config.numChildCircleThreshold) {
@@ -342,7 +342,7 @@ class CirclePackedChart {
             })
             .text(function (d) {
                 const label = d.data.name;
-                // if not root note and length smaller than max length, display the lable 
+                // if not root note and length smaller than max length, display the label 
                 return label.length > vis.config.maxLength && d.depth > 0 ? "" : label;
             })
             .transition(transition)
