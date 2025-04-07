@@ -14,8 +14,16 @@ What was changed (degree of change of code): Minor changes
 -   Replaced contents inside slide/dashboard to our own
 
 URL: https://d3-graph-gallery.com/graph/wordcloud_size.html \
-What it was used for: loading the d3-cloud library \
+What it was used for: Loading the d3-cloud library \
 What was changed (degree of change of code): Unchanged
+
+URL: https://fonts.google.com/selection/embed \
+What it was used for: Searching for and importing of Google Fonts \
+What was changed (degree of change of code): Used exact code given by the link to import the fonts we chose into our project
+
+URL: https://www.w3schools.com/html/html_links.asp \
+What it was used for: Learning to add hyperlink in HTML text sections \
+What was changed (degree of change of code): Adapted the following code for use in our specific project `<a href="url">link text</a>`
 
 ### css/style.css
 
@@ -43,12 +51,42 @@ URL: https://codesandbox.io/p/sandbox/github/UBC-InfoVis/2021-436V-examples/tree
 What it was used for: Tooltip and map css \
 What was changed (degree of change of code): Minor changes in map color
 
+URL: https://developer.mozilla.org/en-US/docs/Web/CSS/background \
+What it was used for: Adding in a background image for a page \
+What was changed (degree of change of code): Adapted code to use our own image
+
+URL: https://developer.mozilla.org/en-US/docs/Web/CSS/letter-spacing \
+What it was used for: Letter spacing \
+What was changed (degree of change of code): Adapted specific spacing values to look appropriate for our page titles
+
+URL: https://www.w3schools.com/css/css3_borders.asp \
+What it was used for: Box border styling \
+What was changed (degree of change of code): Adapted code to create a box style that is suitable for our project (changed border design values)
+
+URL: https://www.w3schools.com/css/css_link.asp \
+What it was used for: Adding colour to a hyperlink \
+What was changed (degree of change of code): Changed specific colour value to suit our project
+
 ### js/main.js
 
 URL: https://codesandbox.io/p/sandbox/github/UBC-InfoVis/2021-436V-examples/tree/master/d3-static-bar-chart?file=%2Fjs%2Fmain.js \
 https://codesandbox.io/p/sandbox/github/UBC-InfoVis/2021-436V-examples/tree/master/d3-symbol-map?file=%2Fjs%2Fmain.js \
 What it was used for: General code structure of main.js \
 What was changed (degree of change of code): Only used the structure and implemented the actual data processing based on this project
+
+## Landing Page and Narrative Page
+
+URL: https://www.students.cs.ubc.ca/~cs-447/23Sep/fame/projects/g15/index.html \
+What it was used for: Layout inspiration for landing page and narrative page \
+What was changed (degree of change of code): Layout structure/positioning of the landing page and narrative page was closely inspired by the first and second page of the Loneliness project. However, actual elements of design such as font, background, use of colour, etc. are original.
+
+URL: https://www.geeksforgeeks.org/typewriter-effect-in-js/ \
+What it was used for: Function for typewriter effect \
+What was changed (degree of change of code): Minor changes to function from source; changed specific values used in the function and also abstracted out the output to be a parameter
+
+URL: https://www.canva.com/ \
+What it was used for: Creating background images \
+What was changed (degree of change of code): Used free elements and design platform from Canva to create background images we used in our landing and narrative page
 
 ## Dashboard 1
 
@@ -111,6 +149,10 @@ What was changed (degree of change of code): NA
 ## Dashboard 3
 
 ### js/wordCloud.js
+
+URL: https://observablehq.com/@panningforbacon/word-cloud \
+What it was used for: Classed notation and idea for using separate "handle" functions \
+What was changed (degree of change of code): Idea to use classed notation and separate handle functions was inspired by the source. Specific code used within the handle functions and areas to use "classed" is original to our project
 
 URL: https://observablehq.com/@contervis/clickable-word-cloud \
 What it was used for: To implement the word cloud visualization \
