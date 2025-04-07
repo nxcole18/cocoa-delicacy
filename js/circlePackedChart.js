@@ -18,7 +18,7 @@ class CirclePackedChart {
             margin: { top: 30, right: 40, bottom: 10, left: 40 },
             legendWidth: 300,
             legendBarHeight: 10,
-            legendColor: ["#ffffe5", "#ffffe5", "#fee391", "#fec44f", "#fe9929", "#ec7014", "#993404", "#662506", "#401703"], //light yellow -> dart brown
+            legendColor: ["#ffffe5", "#ffffe5", "#fee391", "#fec44f", "#fe9929", "#ec7014", "#993404", "#662506", "#401703"], // light yellow -> dart brown
             colorscaleBreaks: [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5],
             numChildCircleThreshold: 6, // number of child node threshold that decide label display 
             numNbthreshold: 20, // number of neighbor nodes  threshold that decide label display 
@@ -123,13 +123,13 @@ class CirclePackedChart {
                             <div class="tooltip-title">${tooltipData.barName}</div>
                             <div><i>Rating: ${tooltipData.rating}</i></div>
                             <ul>
-                                <li>Manufacturer: ${tooltipData.manuf}</li>
-                                <li>Manufacturer Location: ${tooltipData.manufCountry}, ${tooltipData.manufContinent}</li>
+                                <li>Company: ${tooltipData.manuf}</li>
+                                <li>Company Location: ${tooltipData.manufCountry}, ${tooltipData.manufContinent}</li>
                                 <li>Cocoa Percentage: ${(+tooltipData.percentage * 100).toFixed(0)}%</li>             
                             </ul>`;
                             } else if (d.depth === vis.maxDepth - 1) {
                                 return `
-                            <div class="tooltip-title">Manufacturer : ${tooltipData.name}</div>`;
+                            <div class="tooltip-title">Company : ${tooltipData.name}</div>`;
                             } else if (d.depth === vis.maxDepth - 2) {
                                 return `
                             <div class="tooltip-title">Country: ${tooltipData.name}</div>`;
