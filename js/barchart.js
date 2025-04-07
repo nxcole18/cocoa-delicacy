@@ -116,15 +116,14 @@ class Barchart {
         const bars = vis.chart.selectAll('.bar')
             .data(vis.filteredData, d => d.country);
 
+        // enter-update-exit pattern from tutorial 2
         // ENTER
-        // Left to right transition
-        // Transition code referenced chatgpt
         const barsEnter = bars.enter()
             .append('rect')
             .attr('class', 'bar')
-            .attr('x', 0)  // Start bars from the left
+            .attr('x', 0)
             .attr('y', d => vis.yScale(d.country))
-            .attr('width', 0)  // Start with zero width
+            .attr('width', 0)
             .attr('height', vis.yScale.bandwidth())
 
         // on hover
@@ -132,7 +131,7 @@ class Barchart {
             d3.select(this)
             .attr('stroke', 'black')
             .attr('stroke-width', 2)
-            // tooltip code referenced tutorial 6
+            // tooltip code referenced tutorial 6 d3-symbol-map
             d3.select('#tooltip')
             .style('display', 'block')
             .style('left', `${event.pageX + vis.config.tooltipPadding}px`)
@@ -176,6 +175,7 @@ class Barchart {
         bars.exit().remove();
 
         // Update axes
+        // Transition referenced: https://d3js.org/d3-axis
         vis.xAxisG.transition().duration(800).call(vis.xAxis);
         vis.yAxisG.transition().duration(800).call(vis.yAxis);
     }

@@ -16,7 +16,6 @@ Promise.all([
   // Create bar chart 
   const barChart = new Barchart({ parentElement: '#barchart' }, continentCountryPair);
   // Create the geo map
-  // Idea to pass in the barchart referenced chatgpt
   const geoMap = new GeoMap({ parentElement: '#map' }, map, companyBeanMap, barChart);
 
   // Barchart+map filtering listener

@@ -167,9 +167,11 @@ class GeoMap {
         .data(vis.filteredMap, d => d.beanOrigin); 
   
     // ENTER
+    // Referenced d3 library: https://d3js.org/d3-geo/path
     const linesEnter = lines.enter().append('path')
         .attr('class', 'geo-line')
         .attr('fill', 'none')
+        // make the lines curved, adapted from chatgpt
         .attr('d', d => {
           const [x, y] = vis.projection(d.source);
           return `M ${x},${y} Q ${x},${y} ${x},${y}`;
@@ -239,6 +241,7 @@ class GeoMap {
         .attr('data-country', d => d.beanOrigin); // for barchart hover
 
     // Tooltip event listeners for companies
+    // Tooltip code from tutorial 6 d3-symbol-map
     geoContinentSymbols
         .on('mousemove', function (event, d) {
             d3.select('#tooltip')
@@ -269,6 +272,7 @@ class GeoMap {
         });
 
     // Tooltip event listeners for bean origins
+    // Tooltip code from tutorial 6 d3-symbol-map
     geoBeanSymbols
       .on('mousemove', function (event, d) {
         d3.select('#tooltip')

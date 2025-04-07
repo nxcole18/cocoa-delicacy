@@ -49,7 +49,7 @@ What was changed (degree of change of code): Unchanged
 
 URL: https://codesandbox.io/p/sandbox/github/UBC-InfoVis/2021-436V-examples/tree/master/d3-symbol-map \
 What it was used for: Tooltip and map css \
-What was changed (degree of change of code): Minor changes in map color
+What was changed (degree of change of code): Minor changes in styling
 
 URL: https://developer.mozilla.org/en-US/docs/Web/CSS/background \
 What it was used for: Adding in a background image for a page \
@@ -69,8 +69,7 @@ What was changed (degree of change of code): Changed specific colour value to su
 
 ### js/main.js
 
-URL: https://codesandbox.io/p/sandbox/github/UBC-InfoVis/2021-436V-examples/tree/master/d3-static-bar-chart?file=%2Fjs%2Fmain.js \
-https://codesandbox.io/p/sandbox/github/UBC-InfoVis/2021-436V-examples/tree/master/d3-symbol-map?file=%2Fjs%2Fmain.js \
+URL: Tutorial 6 d3-symbol-map: https://codesandbox.io/p/sandbox/github/UBC-InfoVis/2021-436V-examples/tree/master/d3-symbol-map?file=%2Fjs%2Fmain.js \
 What it was used for: General code structure of main.js \
 What was changed (degree of change of code): Only used the structure and implemented the actual data processing based on this project
 
@@ -92,32 +91,73 @@ What was changed (degree of change of code): Used free elements and design platf
 
 ### js/barchart.js
 
-URL: https://codesandbox.io/p/sandbox/github/UBC-InfoVis/2021-436V-examples/tree/master/d3-static-bar-chart?file=%2Fjs%2Fbarchart.js%3A1%2C1-123%2C2 \
+URL: Tutorial 2 d3-static-barchart: https://codesandbox.io/p/sandbox/github/UBC-InfoVis/2021-436V-examples/tree/master/d3-static-bar-chart?file=%2Fjs%2Fbarchart.js%3A1%2C1-123%2C2 \
 What it was used for: Template of the bar chart \
 What was changed (degree of change of code): Adapted to fit this project's data, title, color scheme, and interactivity
+
+URL: Tutorial 6 d3-symbol-map: https://codesandbox.io/p/sandbox/github/UBC-InfoVis/2021-436V-examples/tree/master/d3-symbol-map?file=%2Fjs%2Fmain.js \
+What it was used for: Tooltip code \
+What was changed (degree of change of code): Adapted to the actual text the tooltip needs to display
+
+Source: Chatgpt \
+What it was used for: Map icon recentering for on hover icon enlargement \
+What was changed (degree of change of code): Unchanged
+
+URL: Tutorial 3: https://github.com/UBC-InfoVis/447-materials/tree/25Jan/tutorials/3_D3_Tutorial_Datajoin#enter-update-exit \
+What it was used for: Enter-update-exit pattern \
+What was changed (degree of change of code): Only referenced the pattern for the barchart
+
+URL: https://d3js.org/d3-axis
+```
+gx.transition()
+    .duration(750)
+    .call(d3.axisBottom(x));
+```
+What it was used for: Axis transition \
+What was changed (degree of change of code): Updated with own duration length and axis
 
 ### js/barchartAndMapDataProcessing.js
 
 Source: _ChatGPT_ \
-What it was used for: Data processing of importer-exporter pairs and bean origins \
+What it was used for: Remove duplicates of importer-exporter pairs and format the grouped data \
 What was changed (degree of change of code): Minor tweaks to fit this project's data
 
 ### js/geoMap.js
 
-URL: https://codesandbox.io/p/sandbox/github/UBC-InfoVis/2021-436V-examples/tree/master/d3-symbol-map?file=%2Fdata%2Fworld_wonders.csv%3A8%2C47 \
+URL: Tutorial 6 d3-symbol-map: https://codesandbox.io/p/sandbox/github/UBC-InfoVis/2021-436V-examples/tree/master/d3-symbol-map?file=%2Fdata%2Fworld_wonders.csv%3A8%2C47 \
 What it was used for: Template of the geoMap \
 What was changed (degree of change of code): Adapted to fit this project's data, title, color scheme, and interactivity
+
+URL: Tutorial 6 d3-symbol-map: https://codesandbox.io/p/sandbox/github/UBC-InfoVis/2021-436V-examples/tree/master/d3-symbol-map?file=%2Fdata%2Fworld_wonders.csv%3A8%2C47 \
+What it was used for: topojson.v3.js, d3.v6.min.js \
+What was changed (degree of change of code): Copied directly from the sandbox
 
 URL: https://d3js.org/d3-geo/path \
 What it was used for: Lines that connect between exporters and importers on the map \
 What was changed (degree of change of code): Unchanged
 
 Source: _ChatGPT_ \
-What it was used for: Make the lines curved on the map \
-What was changed (degree of change of code): Minor tweaks to fit this project's data
+What it was used for: Tooltip positioning \
+What was changed (degree of change of code): Minor tweaks to work as a helper in the code
 
-Source: https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json \
+URL: Tutorial 6 d3-symbol-map: https://codesandbox.io/p/sandbox/github/UBC-InfoVis/2021-436V-examples/tree/master/d3-symbol-map?file=%2Fjs%2Fmain.js \
+What it was used for: Tooltip code \
+What was changed (degree of change of code): Adapted to the actual text the tooltip needs to display
+
+Source: _ChatGPT_ \
+What it was used for: Make the lines curved on the map and the shooting out effect of the lines \
+What was changed (degree of change of code): Unchanged
+
+URL: https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json \
 What it was used for: TopoJson file for the map \
+What was changed (degree of change of code): Unchanged
+
+URL: Chocolate icons created by monkik - Flaticon: https://www.flaticon.com/free-icons/chocolate \
+What it was used for: Chocolate icon on the map \
+What was changed (degree of change of code): Unchanged
+
+URL: Cacao icons created by Erifqi Zetiawan - Flaticon: https://www.flaticon.com/free-icons/cacao \
+What it was used for: Cocoa bean icon on the map \
 What was changed (degree of change of code): Unchanged
 
 ## Dashboard 2

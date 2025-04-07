@@ -29,7 +29,6 @@ export function processChocolateData(chocolate) {
 }
 
 export function getTopBeanOriginCountries(chocolate, topN = 10) {
-    // code partially adapted from chatgpt
     const groupedData = d3.rollups(
         chocolate,
         v => v.length,  // Count occurrences
@@ -46,6 +45,7 @@ export function getTopBeanOriginCountries(chocolate, topN = 10) {
     .sort((a, b) => d3.descending(a.count, b.count)) // Sort by count descending
     .slice(0, topN); // Take the top 10
 
+    // Formatting adapted from chatgpt
     const formattedData = groupedData.map(([continent, origins]) => ({
         continent: continent,
         beanOrigins: origins
