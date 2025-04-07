@@ -98,7 +98,7 @@ class WordCloud {
                                     .text(w.key)
                                     .attr("font-size", w.size)
                                     .attr("font", w.font)
-                                    .attr("font-family", "Lucida Console, Courier, monospace") 
+                                    .attr("font-family", "Lucida Console, Courier, monospace") // References https://observablehq.com/@contervis/clickable-word-cloud
                                     .attr("transform", `translate(${w.x + vis.config.width / 2 - 10},${w.y + vis.config.height / 2 + 10}) rotate(${w.rotate})`)
                                     .classed("word-default", true)
                                     // The cursor style below references https://stackoverflow.com/questions/36326683/d3-js-how-can-i-set-the-cursor-to-hand-when-mouseover-these-elements-on-svg-co
