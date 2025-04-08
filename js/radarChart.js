@@ -1,238 +1,362 @@
-class radarChart {
+class RadarChart {
 
-      // Class structure adapted from programming assignment 3
-      // https://github.com/UBC-InfoVis/447-materials/blob/25Jan/programming-assignments/skeletons/p2/js/barChart.js
+    // Class structure adapted from programming assignment 3
+    // https://github.com/UBC-InfoVis/447-materials/blob/25Jan/programming-assignments/skeletons/p2/js/barChart.js
 
-      // The implementation of radar chart references
-      // https://yangdanny97.github.io/blog/2019/03/01/D3-Spider-Chart
+    // The implementation of radar chart references
+    // https://yangdanny97.github.io/blog/2019/03/01/D3-Spider-Chart
 
-      /**
-       * Class constructor with initial configuration
-       * @param {Object}
-       */
-      constructor(_config, _data, _flavour, _mincocoa, _maxcocoa) {
-            this.config = {
-                  parentElement: _config.parentElement,
-                  containerWidth: 250,
-                  containerHeight: 250,
-                  margin: {
-                        top: 30,
-                        right: 5,
-                        bottom: 20,
-                        left: 30
-                  },
-            }
-            this.ingredients = [];
-            this.flavour = _flavour;
-            this.data = _data;
-            this.counts = {};
-            this.avgCocoa = 0;
-            this.minCocoa = _mincocoa;
-            this.maxCocoa = _maxcocoa;
-            this.updateCounts();
-            this.initVis();
-      }
+    /**
+     * Class constructor with initial configuration
+     * @param {Object}
+     */
+    constructor(_config, _data, _flavour, _mincocoa, _maxcocoa) {
+        this.config = {
+                parentElement: _config.parentElement,
+                containerWidth: document.getElementsByClassName('radar-container')[0].offsetWidth,
+                containerHeight: document.getElementsByClassName('radar-container')[0].offsetHeight,
+                margin: {
+                    top: 50,
+                    right: 30,
+                    bottom: 30,
+                    left: 40
+                },
+            // The following line is from https://codesandbox.io/p/sandbox/github/UBC-InfoVis/2021-436V-examples/tree/master/d3-linked-charts-basic?file=%2Fjs%2Fscatterplot.js%3A1%2C1
+            tooltipPadding: _config.tooltipPadding || 15,
+        }
 
-      initVis() {
-            let vis = this;
+        // global info across flavours
+        this.data = _data;
+        this.minCocoa = _mincocoa;
+        this.maxCocoa = _maxcocoa;
 
-            // Calculate inner chart size. Margin specifies the space around the actual chart.
-            vis.config.width = vis.config.containerWidth - vis.config.margin.left - vis.config.margin.right;
-            vis.config.height = vis.config.containerHeight - vis.config.margin.top - vis.config.margin.bottom;
+        // flavour-specific info, need to be updated/used in updateVis() and further
+        this.flavour = _flavour;
+        this.counts = {
+                Beans: 0,
+                Sugar: 0,
+                Sweetener: 0,
+                CocoaButter: 0,
+                Vanilla: 0,
+                Salt: 0,
+                Lecithin: 0
+        };
+        this.avgCocoa = 0;
 
-            // Define size of SVG drawing area
-            vis.svg = d3.select(vis.config.parentElement)
-                  .attr('width', vis.config.containerWidth)
-                  .attr('height', vis.config.containerHeight);
+        this.initVis();
+    }
 
-            // Append group element that will contain our actual chart
-            // and position it according to the given margin config
-            vis.chartArea = vis.svg.append('g')
-                  .attr('transform', `translate(${vis.config.margin.left},${vis.config.margin.top})`);
+    initVis() {
+        let vis = this;
 
-            // This vis.title implementation references https://observablehq.com/@contervis/clickable-word-cloud
-            vis.title = vis.svg.append("text")
-                  .attr("font-family", "Lucida Console, Courier, monospace")
-                  .attr("text-anchor", "start")
-                  .attr("alignment-baseline", "hanging")
-                  .attr("x", 10)
-                  .attr("y", 10)
-                  .text(vis.flavour);
+        // Calculate inner chart size. Margin specifies the space around the actual chart.
+        vis.config.width = vis.config.containerWidth - vis.config.margin.left - vis.config.margin.right;
+        vis.config.height = vis.config.containerHeight - vis.config.margin.top - vis.config.margin.bottom;
 
-            // The implementation of vis.radialScale and vis.ticks references
-            // https://yangdanny97.github.io/blog/2019/03/01/D3-Spider-Chart
-            vis.radialScale = d3.scaleLinear()
-                  .domain([0, vis.data.length])
-                  .range([0, vis.config.containerWidth/2 - 25]);
-            vis.ticks = [vis.data.length/4, (vis.data.length/4)*2, (vis.data.length/4)*3, vis.data.length];
+        vis.config.axisLength = vis.config.width * 0.4;
 
-            // The vis.colorScale implementation eferences 
-            // https://github.com/UBC-InfoVis/2021-436V-tutorials/blob/570c22b4ca0d42a02869c8e79e0579cf021129e9/5_D3_tutorial/README.md
-            vis.colorScale = d3.scaleLinear()
-                  .domain([vis.minCocoa, vis.maxCocoa])
-                  .range(['#dba75b', '#3a170d']); // Colour picked from https://www.color-hex.com/color-palette/22298
-            
-            vis.updateVis();
-      }
+        // Define size of SVG drawing area
+        vis.svg = d3.select(vis.config.parentElement)
+            .attr('width', vis.config.containerWidth)
+            .attr('height', vis.config.containerHeight);
 
-      updateVis() {
-            let vis = this;
-            
-            // The implementation of radar chart references
-            // https://yangdanny97.github.io/blog/2019/03/01/D3-Spider-Chart
-            vis.radialScale.domain([0, vis.data.length]);
-            vis.ticks = [vis.data.length/4, (vis.data.length/4)*2, (vis.data.length/4)*3, vis.data.length];
+        // Append group element that will contain our actual chart
+        // and position it according to the given margin config
+        vis.chartArea = vis.svg.append('g')
+            .attr('transform', `translate(${vis.config.margin.left},${vis.config.margin.top})`);
 
-            vis.colorScale.domain([vis.minCocoa, vis.maxCocoa]);
-            
-            vis.renderVis();
-      }
+        // This vis.title implementation references https://observablehq.com/@contervis/clickable-word-cloud
+        vis.title = vis.svg.append("text")
+            .attr("text-anchor", "start")
+            .attr("alignment-baseline", "hanging")
+            .attr("font-size", 20)
+            .attr("x", 10)
+            .attr("y", 10);
 
-      renderVis() {
-            let vis = this;
+        // The implementation of vis.radialScale references
+        // https://yangdanny97.github.io/blog/2019/03/01/D3-Spider-Chart
+        vis.radialScale = d3.scaleLinear()
+            .range([0, vis.config.axisLength]);
 
-            // The following implementation of radar chart 
-            // including vis.circles, vis.labels, vis.featureData, vis.lines, vis.axisLabels, line, and path references
-            // the implementation in https://yangdanny97.github.io/blog/2019/03/01/D3-Spider-Chart
-            
-            vis.circles = vis.svg.selectAll("circle")
-                  .data(vis.ticks)
-                  .join('circle')
-                        .attr("cx", vis.config.containerWidth / 2)
-                        .attr("cy", vis.config.containerHeight / 2)
-                        .attr("fill", "none")
-                        .attr("stroke", "#9c8160")
-                        .attr("r", d => vis.radialScale(d));
+        // The vis.colorScale implementation references 
+        // https://github.com/UBC-InfoVis/2021-436V-tutorials/blob/570c22b4ca0d42a02869c8e79e0579cf021129e9/5_D3_tutorial/README.md
+        vis.colorScale = d3.scaleLinear()
+            .range(['#dba75b', '#451a0e']); // The first colour picked from https://www.color-hex.com/color-palette/22298
 
-            vis.labels = vis.svg.selectAll(".ticklabel")
-                  .data([25, 50, 75, 100])
-                  .join('text')
-                        .attr("class", "ticklabel")
-                        .attr("x", (vis.config.containerWidth / 2) + 1.5)
-                        .attr("y", d => vis.config.containerHeight / 2 - d)
-                        .attr("font-size", 8)
-                        .attr("fill", "#54422b") // dark brown
-                        .text(d => { 
-                              // format labels to percentage
-                              let x = d.toString();
-                              x = x + "%";
-                              return x; 
-                        })
 
-            vis.featureData = Object.keys(vis.counts).map((f, i) => {
-                  let angle = (Math.PI / 2) + (2 * Math.PI * i / Object.keys(vis.counts).length);
-                  return {
-                        "name": f,
-                        "angle": angle,
-                        "line_coord": vis.angleToCoordinate(angle, vis.data.length), 
-                        "label_coord": vis.angleToCoordinate(angle, vis.data.length + 12) // TODO test with all flavours
-                  };
-            });
+        // The following implementation of radar chart (rest of this function)
+        // including vis.circles, vis.labels, vis.axisData, vis.lines, and vis.axisLabels references
+        // the implementation in https://yangdanny97.github.io/blog/2019/03/01/D3-Spider-Chart
 
-            // draw axis line
-            vis.lines = vis.svg.selectAll("line")
-                  .data(vis.featureData)
-                  .join('line')
-                        .attr("x1", vis.config.containerWidth / 2)
-                        .attr("y1", vis.config.containerHeight / 2)
-                        .attr("x2", d => d.line_coord.x)
-                        .attr("y2", d => d.line_coord.y)
-                        .attr("stroke", "#9c8160");
+        // draw circles
+        vis.circles = vis.svg.selectAll("circle")
+                .data([vis.config.axisLength / 4, vis.config.axisLength / 4 * 2, vis.config.axisLength / 4 * 3, vis.config.axisLength])
+                .join('circle')
+                .attr("cx", vis.config.containerWidth / 2)
+                .attr("cy", vis.config.containerHeight / 2)
+                .attr("fill", "none")
+                .attr("stroke", "#baa07d")
+                .attr("r", d => d);
 
-            // draw axis label
-            vis.axisLabels = vis.svg.selectAll(".axislabel")
-                  .data(vis.featureData) // [{name: 'Beans', angle: x, line_coord: {…}, label_coord: {…}} ...]
-                  .join('text')
-                        .attr("x", d => d.label_coord.x - 17)
-                        .attr("font-size", 13)
-                        .attr("y", d => d.label_coord.y - 2)
-                        .text(d => d.name);
+        // put lables on the circles
+        vis.labels = vis.svg.selectAll(".ticklabel")
+                .data([25, 50, 75, 100])
+                .join('text')
+                .attr("class", "ticklabel")
+                .attr("x", (vis.config.containerWidth / 2) + 1.5)
+                .attr("y", d => vis.config.containerHeight / 2 - (vis.config.axisLength * (d * 0.01)))
+                .attr("font-size", 9)
+                .attr("fill", "#a18662") 
+                .text(d => {
+                    // format labels to percentage
+                    let x = d.toString();
+                    x = x + "%";
+                    return x;
+                })
 
-            let line = d3.line()
-                  .x(d => d.x)
-                  .y(d => d.y);
+        // draw axes
+        vis.axisData = Object.keys(vis.counts).map((f, i) => {
+                let angle = (Math.PI / 2) + (2 * Math.PI * i / Object.keys(vis.counts).length);
+                return {
+                    "name": f,
+                    "angle": angle,
+                    "line_coord": vis.axisAngleToCoordinate(angle),
+                    "label_coord": vis.axisAngleToCoordinate(angle)
+                };
+        });
 
-            // draw the path element
-            const path = vis.svg.selectAll("path")
-                  .data([vis.counts])
-                  .join('path')
-                        .datum(d => vis.getPathCoordinates(d))
-                        .attr("d", line)
-                        .attr("fill", vis.colorScale(vis.avgCocoa))
-                        .attr("stroke-opacity", 1)
-                        .attr("opacity", 0.9);
-      }
+        // draw axis line
+        vis.lines = vis.svg.selectAll("line")
+                .data(vis.axisData)
+                .join('line')
+                .attr("x1", vis.config.containerWidth / 2)
+                .attr("y1", vis.config.containerHeight / 2)
+                .attr("x2", d => d.line_coord.x)
+                .attr("y2", d => d.line_coord.y)
+                .attr("stroke", "#baa07d");
 
-      updateCounts() {
-            let vis = this;
-            /**
-             * Update counts for the flavour and
-             * calculate its average cocoa percentage
-             */
-            let counts = {
-                  Beans: 0,
-                  Sugar: 0,
-                  Sweetener: 0,
-                  CocoaButter: 0,
-                  Vanilla: 0,
-                  Salt: 0,
-                  Lecithin: 0
+        // draw axis label
+        vis.axisLabels = vis.svg.selectAll(".axislabel")
+            .data(vis.axisData)
+            .join('text')
+                .attr("x", d => d.label_coord.x)
+                .attr("y", d => d.label_coord.y)
+                .attr("text-anchor", d => {
+                    if (d.angle < 2)
+                            return "middle";
+                    else if (d.angle < 5)
+                            return "end";
+                    else
+                            return "start";
+                })
+                .attr("font-size", 11)
+                .text(d => d.name)
+                .attr("x", d => d.label_coord.x)
+                .attr("y", d => d.label_coord.y)
+                .attr("text-anchor", d => {
+                    if (d.angle < 2)
+                            return "middle";
+                    else if (d.angle < 5)
+                            return "end";
+                    else
+                            return "start";
+
+                })
+                .attr("dx", d => {
+                    if (d.angle < 2)
+                            return 0;
+                    else if (d.angle < 5)
+                            return -5;
+                    else
+                            return +5;
+
+                })
+                .attr("dy", d => {
+                    if (d.angle < 2)
+                            return -10;
+                    else if (4 < d.angle && d.angle < 6)
+                            return 10;
+                    else
+                            return 0;
+
+                })
+                .text(d => d.name);
+
+        vis.updateVis();
+    }
+
+    updateVis() {
+        let vis = this;
+
+        vis.flavourData = vis.data.filter(d => d.most_memorable_characteristic == vis.flavour);
+        vis.updateCounts();
+
+        // The implementation of radar chart references
+        // https://yangdanny97.github.io/blog/2019/03/01/D3-Spider-Chart
+        vis.radialScale.domain([0, vis.flavourData.length]);
+
+        // The vis.colorScale implementation references 
+        // https://github.com/UBC-InfoVis/2021-436V-tutorials/blob/570c22b4ca0d42a02869c8e79e0579cf021129e9/5_D3_tutorial/README.md
+        vis.colorScale.domain([vis.minCocoa, vis.maxCocoa]);
+
+        vis.renderVis();
+    }
+
+    renderVis() {
+        let vis = this;
+
+        vis.title
+            .text(vis.flavour)
+            .attr("fill", "black");
+
+        // The following implementation of radar chart (rest of this function)
+        // including vis.featureData, line, and paths references
+        // the implementation in https://yangdanny97.github.io/blog/2019/03/01/D3-Spider-Chart
+
+        vis.featureData = Object.keys(vis.counts).map((f, i) => {
+            let angle = (Math.PI / 2) + (2 * Math.PI * i / Object.keys(vis.counts).length);
+            return {
+                "name": f,
+                "angle": angle,
+                "line_coord": vis.angleToCoordinate(angle, vis.flavourData.length),
+                "label_coord": vis.angleToCoordinate(angle, vis.flavourData.length)
             };
+        });
 
-            let totalCocoa = 0;
-            let cocoaCounter = 0;
+        let line = d3.line()
+            .x(d => d.x)
+            .y(d => d.y);
 
-            vis.data.forEach(d => {
-                  if (d.contains_beans) {
-                        counts['Beans'] += 1;
-                  }
-                  if (d.contains_sugar) {
-                        counts['Sugar'] += 1;
-                  }
-                  if (d.contains_sweetener) {
-                        counts['Sweetener'] += 1;
-                  }
-                  if (d.contains_cocoa_butter) {
-                        counts['CocoaButter'] += 1;
-                  }
-                  if (d.contains_vanilla) {
-                        counts['Vanilla'] += 1;
-                  }
-                  if (d.contains_salt) {
-                        counts['Salt'] += 1;
-                  }
-                  if (d.contains_lecithin) {
-                        counts['Lecithin'] += 1;
-                  }
-                  if (d.cocoa_percent != 0) {
-                        totalCocoa += d.cocoa_percent;
-                        cocoaCounter += 1;
-                  }
+        // draw the path element
+        const paths = vis.svg.selectAll("path")
+            .data([vis.counts])
+            .join('path')
+            .datum(d => vis.getPathCoordinates(d))
+            .attr("d", line)
+            .attr("fill", vis.colorScale(vis.avgCocoa))
+            .attr("stroke-opacity", 1)
+            .attr("opacity", 0.9);
+
+        // add tooltip on the poly
+        // References tooltip implementation of https://codesandbox.io/p/sandbox/github/UBC-InfoVis/2021-436V-examples/tree/master/d3-linked-charts-basic?file=%2Fjs%2Fscatterplot.js%3A1%2C1
+        paths
+            .on('mouseover', function (event, d) {
+                const tooltip = d3.select('#tooltip');
+                tooltip
+                    .style('display', 'block')
+                    .style('left', (event.pageX + vis.config.tooltipPadding) + 'px')
+                    .style('top', (event.pageY + vis.config.tooltipPadding) + 'px')
+                    .html(`<div>Average cocoa: ${(Math.round(vis.avgCocoa * 1000) / 10)}%</div>`);
+            })
+            .on('mouseleave', function () {
+                d3.select('#tooltip').style('display', 'none');
+                d3.select(this).attr('stroke', 'none');
             });
+    }
 
-            vis.avgCocoa = totalCocoa / cocoaCounter;
-            vis.counts = counts; // {Beans: 79, Sugar: 78, Sweetener: 1, CocoaButter: 57, Vanilla: 9, …}
-      }
+    updateCounts() {
+        let vis = this;
+        /**
+         * Update counts for the flavour and
+         * calculate its average cocoa percentage
+         */
 
-      // The following function references
-      // https://yangdanny97.github.io/blog/2019/03/01/D3-Spider-Chart
-      angleToCoordinate(angle, value) {
-            let vis = this;
-            let x = Math.cos(angle) * vis.radialScale(value);
-            let y = Math.sin(angle) * vis.radialScale(value);
-            return { "x": vis.config.containerWidth / 2 + x, "y": vis.config.containerHeight / 2 - y };
-      }
+        // clean the count
+        Object.keys(vis.counts).forEach(key => { vis.counts[key] = 0 });
 
-      // The following function references
-      // https://yangdanny97.github.io/blog/2019/03/01/D3-Spider-Chart
-      getPathCoordinates(dataPoint) {
-            let vis = this;
-            let coordinates = [];
-            for (var i = 0; i < Object.keys(vis.counts).length; i++) {
-                  let ft_name = Object.keys(vis.counts)[i];
-                  let angle = (Math.PI / 2) + (2 * Math.PI * i / Object.keys(vis.counts).length);
-                  coordinates.push(vis.angleToCoordinate(angle, dataPoint[ft_name]));
+        let totalCocoa = 0;
+        let cocoaCounter = 0;
+
+        vis.flavourData.forEach(d => {
+
+            // count each ingredients
+            if (d.contains_beans) {
+                vis.counts['Beans'] += 1;
             }
-            return coordinates;
-      }
+            if (d.contains_sugar) {
+                vis.counts['Sugar'] += 1;
+            }
+            if (d.contains_sweetener) {
+                vis.counts['Sweetener'] += 1;
+            }
+            if (d.contains_cocoa_butter) {
+                vis.counts['CocoaButter'] += 1;
+            }
+            if (d.contains_vanilla) {
+                vis.counts['Vanilla'] += 1;
+            }
+            if (d.contains_salt) {
+                vis.counts['Salt'] += 1;
+            }
+            if (d.contains_lecithin) {
+                vis.counts['Lecithin'] += 1;
+            }
+
+            // calculate cocoa percent
+            if (d.cocoa_percent != 0) {
+                totalCocoa += d.cocoa_percent;
+                cocoaCounter += 1;
+            }
+
+        });
+
+        vis.avgCocoa = totalCocoa / cocoaCounter;
+    }
+
+    // The following function references
+    // https://yangdanny97.github.io/blog/2019/03/01/D3-Spider-Chart
+    axisAngleToCoordinate(angle) {
+        /**
+         * Get the x and y coordinates of the axis given the angle of the axis
+         */
+        let vis = this;
+        let x = Math.cos(angle) * vis.config.axisLength;
+        let y = Math.sin(angle) * vis.config.axisLength;
+        return { "x": vis.config.containerWidth / 2 + x, "y": vis.config.containerHeight / 2 - y };
+    }
+
+    // The following function references
+    // https://yangdanny97.github.io/blog/2019/03/01/D3-Spider-Chart
+    angleToCoordinate(angle, value) {
+        /**
+         * Get the x and y coordinates of the point with value given the angle of the point
+         */
+        let vis = this;
+        let x = Math.cos(angle) * vis.radialScale(value);
+        let y = Math.sin(angle) * vis.radialScale(value);
+        return { "x": vis.config.containerWidth / 2 + x, "y": vis.config.containerHeight / 2 - y };
+    }
+
+    // The following function references
+    // https://yangdanny97.github.io/blog/2019/03/01/D3-Spider-Chart
+    getPathCoordinates(dataPoint) {
+        /**
+         * Get the x and y coordinates of the paths given the data points
+         */
+        let vis = this;
+        let coordinates = [];
+        for (var i = 0; i < Object.keys(vis.counts).length; i++) {
+            let ft_name = Object.keys(vis.counts)[i];
+            let angle = (Math.PI / 2) + (2 * Math.PI * i / Object.keys(vis.counts).length);
+            coordinates.push(vis.angleToCoordinate(angle, dataPoint[ft_name]));
+        }
+        return coordinates;
+    }
+
+    updateFlavour(_flavour) {
+        /**
+         * Handles flavour change from the word cloud's word selection
+         */
+        let vis = this;
+        vis.flavour = _flavour;
+        vis.updateVis();
+    }
+
+    unselected() {
+        /**
+         * Handles deselection of the flavour from the word cloud
+         */
+        let vis = this;
+        vis.title.attr("fill", "#ccaf89");
+    }
 }
