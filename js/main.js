@@ -16,6 +16,7 @@ Promise.all([
   // Create bar chart 
   const barChart = new Barchart({ parentElement: '#barchart' }, continentCountryPair);
   // Create the geo map
+  // idea to pass in the barchart referenced ChatGPT
   const geoMap = new GeoMap({ parentElement: '#map' }, map, companyBeanMap, barChart);
 
   // Barchart+map filtering listener
@@ -63,6 +64,7 @@ Promise.all([
   const radar3 = new RadarChart({ parentElement: '#radarchart3' }, chocolate, "fruity", mincocoa, maxcocoa);
 
   // Create wordCloud
+  // idea to pass in class objects referenced ChatGPT
   const wordCloud = new WordCloud({ parentElement: '#wordcloud' }, chocolate, [radar1, radar2, radar3]);
   const radarLegend = new RadarLegend({ parentElement: '#radarlegend' }, chocolate, mincocoa, maxcocoa);
 

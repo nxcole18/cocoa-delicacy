@@ -80,6 +80,10 @@ URL: https://d3js.org/d3-array/group \
 What it was used for: To learn how to group data elemnets with d3.group \
 What was changed (degree of change of code): Minor changes in variable names
 
+Source: ChatGPT \
+What it was used for: The idea to pass in the barchart and radar chart reference to geoMap and wordCloud initialization respectively \
+What was changed (degree of change of code): Only got the idea from ChatGPT
+
 
 ## Landing Page and Narrative Page
 
@@ -239,7 +243,7 @@ What it was used for: to add (prevent) cursor effect on hover \
 What was changed (degree of change of code): Not changed
 
 #### Word cloud implementation references
-To implement the word cloud using using the [d3-cloud library](https://github.com/jasondavies/d3-cloud). I learned how to implement the word cloud by reading different implementations listed below. My implementation is based on code blocks in the following sources and my understanding gained from the implementations and by logging infromation while develping. \
+To implement the word cloud using the [d3-cloud library](https://github.com/jasondavies/d3-cloud), I learned how to implement the word cloud by reading different implementations listed below. My implementation is based on code blocks in the following sources and my understanding gained from the implementations and by logging infromation while developing. \
 
 URL: https://observablehq.com/@contervis/clickable-word-cloud \
 What it was used for: To implement the word cloud visualization \
