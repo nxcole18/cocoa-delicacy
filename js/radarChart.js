@@ -21,7 +21,7 @@ class RadarChart {
                     bottom: 30,
                     left: 40
                 },
-            // The following line is from the file https://codesandbox.io/p/sandbox/github/UBC-InfoVis/2021-436V-examples/tree/master/d3-linked-charts-basic?file=%2Fjs%2Fscatterplot.js%3A1%2C1
+            // The following line is from https://codesandbox.io/p/sandbox/github/UBC-InfoVis/2021-436V-examples/tree/master/d3-linked-charts-basic?file=%2Fjs%2Fscatterplot.js%3A1%2C1
             tooltipPadding: _config.tooltipPadding || 15,
         }
 
@@ -78,41 +78,41 @@ class RadarChart {
         vis.radialScale = d3.scaleLinear()
             .range([0, vis.config.axisLength]);
 
-            // The vis.colorScale implementation eferences 
-            // https://github.com/UBC-InfoVis/2021-436V-tutorials/blob/570c22b4ca0d42a02869c8e79e0579cf021129e9/5_D3_tutorial/README.md
-            vis.colorScale = d3.scaleLinear()
-                  .range(['#dba75b', '#451a0e']); // Colour picked from https://www.color-hex.com/color-palette/22298
+        // The vis.colorScale implementation references 
+        // https://github.com/UBC-InfoVis/2021-436V-tutorials/blob/570c22b4ca0d42a02869c8e79e0579cf021129e9/5_D3_tutorial/README.md
+        vis.colorScale = d3.scaleLinear()
+            .range(['#dba75b', '#451a0e']); // The first colour picked from https://www.color-hex.com/color-palette/22298
 
 
-        // The following implementation of radar chart 
-        // including vis.circles, vis.labels, vis.labels, vis.axisData, vis.lines, and vis.axisLabels references
+        // The following implementation of radar chart (rest of this function)
+        // including vis.circles, vis.labels, vis.axisData, vis.lines, and vis.axisLabels references
         // the implementation in https://yangdanny97.github.io/blog/2019/03/01/D3-Spider-Chart
 
-            // draw circles
-            vis.circles = vis.svg.selectAll("circle")
-                  .data([vis.config.axisLength / 4, vis.config.axisLength / 4 * 2, vis.config.axisLength / 4 * 3, vis.config.axisLength])
-                  .join('circle')
-                  .attr("cx", vis.config.containerWidth / 2)
-                  .attr("cy", vis.config.containerHeight / 2)
-                  .attr("fill", "none")
-                  .attr("stroke", "#baa07d")
-                  .attr("r", d => d);
+        // draw circles
+        vis.circles = vis.svg.selectAll("circle")
+                .data([vis.config.axisLength / 4, vis.config.axisLength / 4 * 2, vis.config.axisLength / 4 * 3, vis.config.axisLength])
+                .join('circle')
+                .attr("cx", vis.config.containerWidth / 2)
+                .attr("cy", vis.config.containerHeight / 2)
+                .attr("fill", "none")
+                .attr("stroke", "#baa07d")
+                .attr("r", d => d);
 
-            // put lables on the circles
-            vis.labels = vis.svg.selectAll(".ticklabel")
-                  .data([25, 50, 75, 100])
-                  .join('text')
-                  .attr("class", "ticklabel")
-                  .attr("x", (vis.config.containerWidth / 2) + 1.5)
-                  .attr("y", d => vis.config.containerHeight / 2 - (vis.config.axisLength * (d * 0.01)))
-                  .attr("font-size", 9)
-                  .attr("fill", "#a18662") 
-                  .text(d => {
-                        // format labels to percentage
-                        let x = d.toString();
-                        x = x + "%";
-                        return x;
-                  })
+        // put lables on the circles
+        vis.labels = vis.svg.selectAll(".ticklabel")
+                .data([25, 50, 75, 100])
+                .join('text')
+                .attr("class", "ticklabel")
+                .attr("x", (vis.config.containerWidth / 2) + 1.5)
+                .attr("y", d => vis.config.containerHeight / 2 - (vis.config.axisLength * (d * 0.01)))
+                .attr("font-size", 9)
+                .attr("fill", "#a18662") 
+                .text(d => {
+                    // format labels to percentage
+                    let x = d.toString();
+                    x = x + "%";
+                    return x;
+                })
 
         // draw axes
         vis.axisData = Object.keys(vis.counts).map((f, i) => {
@@ -125,15 +125,15 @@ class RadarChart {
                 };
         });
 
-            // draw axis line
-            vis.lines = vis.svg.selectAll("line")
-                  .data(vis.axisData)
-                  .join('line')
-                  .attr("x1", vis.config.containerWidth / 2)
-                  .attr("y1", vis.config.containerHeight / 2)
-                  .attr("x2", d => d.line_coord.x)
-                  .attr("y2", d => d.line_coord.y)
-                  .attr("stroke", "#baa07d");
+        // draw axis line
+        vis.lines = vis.svg.selectAll("line")
+                .data(vis.axisData)
+                .join('line')
+                .attr("x1", vis.config.containerWidth / 2)
+                .attr("y1", vis.config.containerHeight / 2)
+                .attr("x2", d => d.line_coord.x)
+                .attr("y2", d => d.line_coord.y)
+                .attr("stroke", "#baa07d");
 
         // draw axis label
         vis.axisLabels = vis.svg.selectAll(".axislabel")
@@ -148,19 +148,18 @@ class RadarChart {
                             return "end";
                     else
                             return "start";
-
-                  })
-                  .attr("font-size", 11)
-                  .text(d => d.name)
-                  .attr("x", d => d.label_coord.x)
-                  .attr("y", d => d.label_coord.y)
-                  .attr("text-anchor", d => {
-                        if (d.angle < 2)
-                              return "middle";
-                        else if (d.angle < 5)
-                              return "end";
-                        else
-                              return "start";
+                })
+                .attr("font-size", 11)
+                .text(d => d.name)
+                .attr("x", d => d.label_coord.x)
+                .attr("y", d => d.label_coord.y)
+                .attr("text-anchor", d => {
+                    if (d.angle < 2)
+                            return "middle";
+                    else if (d.angle < 5)
+                            return "end";
+                    else
+                            return "start";
 
                 })
                 .attr("dx", d => {
@@ -195,6 +194,9 @@ class RadarChart {
         // The implementation of radar chart references
         // https://yangdanny97.github.io/blog/2019/03/01/D3-Spider-Chart
         vis.radialScale.domain([0, vis.flavourData.length]);
+
+        // The vis.colorScale implementation references 
+        // https://github.com/UBC-InfoVis/2021-436V-tutorials/blob/570c22b4ca0d42a02869c8e79e0579cf021129e9/5_D3_tutorial/README.md
         vis.colorScale.domain([vis.minCocoa, vis.maxCocoa]);
 
         vis.renderVis();
@@ -207,7 +209,7 @@ class RadarChart {
             .text(vis.flavour)
             .attr("fill", "black");
 
-        // The following implementation of radar chart 
+        // The following implementation of radar chart (rest of this function)
         // including vis.featureData, line, and paths references
         // the implementation in https://yangdanny97.github.io/blog/2019/03/01/D3-Spider-Chart
 
@@ -236,14 +238,15 @@ class RadarChart {
             .attr("opacity", 0.9);
 
         // add tooltip on the poly
+        // References tooltip implementation of https://codesandbox.io/p/sandbox/github/UBC-InfoVis/2021-436V-examples/tree/master/d3-linked-charts-basic?file=%2Fjs%2Fscatterplot.js%3A1%2C1
         paths
             .on('mouseover', function (event, d) {
                 const tooltip = d3.select('#tooltip');
                 tooltip
-                        .style('display', 'block')
-                        .style('left', (event.pageX + vis.config.tooltipPadding) + 'px')
-                        .style('top', (event.pageY + vis.config.tooltipPadding) + 'px')
-                        .html(`<div>Average cocoa: ${(Math.round(vis.avgCocoa * 1000) / 10)}%</div>`);
+                    .style('display', 'block')
+                    .style('left', (event.pageX + vis.config.tooltipPadding) + 'px')
+                    .style('top', (event.pageY + vis.config.tooltipPadding) + 'px')
+                    .html(`<div>Average cocoa: ${(Math.round(vis.avgCocoa * 1000) / 10)}%</div>`);
             })
             .on('mouseleave', function () {
                 d3.select('#tooltip').style('display', 'none');

@@ -241,7 +241,7 @@ class GeoMap {
         .attr('data-country', d => d.beanOrigin); // for barchart hover
 
     // Tooltip event listeners for companies
-    // Tooltip code from tutorial 6 d3-symbol-map
+    // Tooltip code from tutorial 6 d3-symbol-map https://codesandbox.io/p/sandbox/github/UBC-InfoVis/2021-436V-examples/tree/master/d3-symbol-map?file=%2Fjs%2FgeoMap.js%3A96%2C15
     geoContinentSymbols
         .on('mousemove', function (event, d) {
             d3.select('#tooltip')

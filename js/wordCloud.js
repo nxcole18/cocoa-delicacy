@@ -53,7 +53,7 @@ class WordCloud {
                   .attr("text-anchor", "middle");;
 
 
-            // References https://observablehq.com/@contervis/clickable-word-cloud
+            // Font scale references https://observablehq.com/@contervis/clickable-word-cloud
             vis.fontScale = d3.scaleSqrt()
                   .range([vis.config.fontMin, vis.config.fontMax]);
 
@@ -67,6 +67,7 @@ class WordCloud {
              */
             let vis = this;
             vis.updateWords();
+            // Font scale references https://observablehq.com/@contervis/clickable-word-cloud
             vis.fontScale.domain([1, d3.max(vis.words.map(d => d.count))])
             vis.renderVis();
       }
@@ -79,9 +80,9 @@ class WordCloud {
             let vis = this;
 
             // The following cloud implementation references
-            // https://d3-graph-gallery.com/graph/wordcloud_size.html
+            // https://d3-graph-gallery.com/graph/wordcloud_size.html ,
             // https://observablehq.com/@d3/word-cloud
-            // https://observablehq.com/@contervis/clickable-word-cloud
+            // https://observablehq.com/@contervis/clickable-word-cloud ,
             // https://using-d3js.com/07_01_word_clouds.html
             // https://github.com/jasondavies/d3-cloud/blob/master/examples/node.js
             // Classed notation and idea for using separate "handle" functions https://observablehq.com/@panningforbacon/word-cloud

@@ -1,5 +1,5 @@
 // Code structure adapted from tutorial 6 d3-symbol-map:
-// https://codesandbox.io/p/sandbox/github/UBC-InfoVis/2021-436V-examples/tree/master/d3-symbol-map?file=%2Fdata%2Fworld_wonders.csv%3A8%2C47
+// https://codesandbox.io/p/sandbox/github/UBC-InfoVis/2021-436V-examples/tree/master/d3-symbol-map?file=%2Fjs%2Fmain.js
 import { processChocolateData, getTopBeanOriginCountries } from './barchartAndMapDataProcessing.js';
 let selectedFlavours = new Set();
 
@@ -46,7 +46,7 @@ Promise.all([
   });
 
   // Take min and max averaged cocoa percents per flavour
-  // https://d3js.org/d3-array/group
+  // Learned the group functionality at https://d3js.org/d3-array/group
   const flavourGroups = d3.group(chocolate, d => d.most_memorable_characteristic);
   var cocoaPercentPerFlavourGroup = [];
   flavourGroups.keys().forEach(flavour => {

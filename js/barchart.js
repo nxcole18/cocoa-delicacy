@@ -1,5 +1,8 @@
 // Code structure adapted from tutorial 2 d3-static-barchart:
 // https://codesandbox.io/p/sandbox/github/UBC-InfoVis/2021-436V-examples/tree/master/d3-static-bar-chart?file=%2Fjs%2Fbarchart.js%3A1%2C1-123%2C2
+
+// Enter-update-exit pattern references Tutorial 3: 
+// https://github.com/UBC-InfoVis/447-materials/tree/25Jan/tutorials/3_D3_Tutorial_Datajoin#enter-update-exit
 class Barchart {
 
     /**
@@ -131,7 +134,7 @@ class Barchart {
             d3.select(this)
             .attr('stroke', 'black')
             .attr('stroke-width', 2)
-            // tooltip code referenced tutorial 6 d3-symbol-map
+            // tooltip code referenced tutorial 6 d3-symbol-map at https://codesandbox.io/p/sandbox/github/UBC-InfoVis/2021-436V-examples/tree/master/d3-symbol-map?file=%2Fjs%2FgeoMap.js%3A95%2C8-95%2C15
             d3.select('#tooltip')
             .style('display', 'block')
             .style('left', `${event.pageX + vis.config.tooltipPadding}px`)
